@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../../core/theme/app_colors.dart';
+import '../../../core/utils/brand_text.dart';
 import '../../../core/utils/time_format.dart';
 
 enum NotificationType {
@@ -70,8 +71,8 @@ class AppNotification {
     return AppNotification(
       id: (json['id'] ?? '').toString(),
       type: _displayTypeFrom(rawType),
-      title: (json['title'] ?? '').toString(),
-      body: (json['body'] ?? '').toString(),
+      title: rebrandText((json['title'] ?? '').toString()),
+      body: rebrandText((json['body'] ?? '').toString()),
       time: created != null && created.isNotEmpty
           ? (TimeFormat.parseServerTime(created) ?? DateTime.now())
           : DateTime.now(),

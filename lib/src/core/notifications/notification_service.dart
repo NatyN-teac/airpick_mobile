@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
+import '../utils/brand_text.dart';
 
 class NotificationService {
   NotificationService._();
@@ -66,8 +67,8 @@ class NotificationService {
   }) async {
     await _plugin.show(
       id,
-      title,
-      body,
+      rebrandText(title),
+      rebrandText(body),
       const NotificationDetails(
         android: AndroidNotificationDetails(
           _channelId,
