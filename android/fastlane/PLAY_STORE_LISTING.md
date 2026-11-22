@@ -57,9 +57,8 @@ Suggested phone screenshots, in order, each with a short caption:
 ## 4. App content (Policy section)
 
 ### Privacy policy
-Play requires a public URL. The app currently links to a Google Doc
-(`lib/src/features/auth/screens/auth_screen.dart:251`). That works, but a page on your own domain
-(for example `https://guzomy.com/privacy`) is strongly recommended.
+`https://guzomy.com/privacy-policy` (the same URL the app opens, see
+`lib/src/core/config/legal_links.dart`). The Terms of Service are bundled in the app.
 
 ### App access
 **All or some functionality is restricted.** Sign-in is required, and on Android the only option is Google.

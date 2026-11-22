@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:package_info_plus/package_info_plus.dart';
+import '../../../core/config/legal_links.dart';
 import '../../../core/l10n/l10n.dart';
 import '../../../core/theme/app_colors.dart';
+import '../../legal/terms_of_service_screen.dart';
 import '../widgets/profile_sub_screen_app_bar.dart';
 
 class AboutScreen extends StatefulWidget {
@@ -150,7 +152,91 @@ class _AboutScreenState extends State<AboutScreen> {
                 ],
               ),
             ),
+            const SizedBox(height: 16),
+            _LegalRow(
+              icon: Icons.description_outlined,
+              label: l.termsOfService,
+              cardBg: cardBg,
+              isDark: isDark,
+              onTap: () => TermsOfServiceScreen.open(context),
+            ),
+            const SizedBox(height: 10),
+            _LegalRow(
+              icon: Icons.privacy_tip_outlined,
+              label: l.privacyPolicy,
+              cardBg: cardBg,
+              isDark: isDark,
+              external: true,
+              onTap: LegalLinks.openPrivacyPolicy,
+            ),
           ],
+        ),
+      ),
+    );
+  }
+}
+
+class _LegalRow extends StatelessWidget {
+  final IconData icon;
+  final String label;
+  final Color cardBg;
+  final bool isDark;
+  final bool external;
+  final VoidCallback onTap;
+
+  const _LegalRow({
+    required this.icon,
+    required this.label,
+    required this.cardBg,
+    required this.isDark,
+    required this.onTap,
+    this.external = false,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final textPrimary =
+        isDark ? AppColors.darkTextPrimary : AppColors.textPrimary;
+    final textSecondary =
+        isDark ? AppColors.darkTextSecondary : AppColors.textSecondary;
+    return Material(
+      color: cardBg,
+      borderRadius: BorderRadius.circular(14),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(14),
+        onTap: onTap,
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(14),
+            border: Border.all(
+              color: isDark ? AppColors.darkBorder : AppColors.border,
+            ),
+          ),
+          child: Row(
+            children: [
+              Icon(icon, size: 20, color: AppColors.primary),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Text(
+                  label,
+                  style: TextStyle(
+                    fontFamily: 'Manrope',
+                    fontSize: 14,
+                    fontWeight: FontWeight.w600,
+                    color: textPrimary,
+                  ),
+                ),
+              ),
+              Icon(
+                external
+                    ? Icons.open_in_new_rounded
+                    : Icons.chevron_right_rounded,
+                size: 18,
+                color: textSecondary,
+              ),
+            ],
+          ),
         ),
       ),
     );

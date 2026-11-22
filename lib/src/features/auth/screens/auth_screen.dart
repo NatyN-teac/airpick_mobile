@@ -1,12 +1,13 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:url_launcher/url_launcher.dart';
 import 'dart:io' show Platform;
 import '../bloc/auth_bloc.dart';
+import '../../legal/terms_of_service_screen.dart';
 import '../widgets/social_sign_in_button.dart';
 import '../widgets/cancelled_sheet.dart' show CancelledDialog;
 import '../widgets/error_sheet.dart' show ErrorDialog;
+import '../../../core/config/legal_links.dart';
 import '../../../core/l10n/l10n.dart';
 import '../../../core/theme/app_colors.dart';
 
@@ -214,14 +215,6 @@ class _GoogleIcon extends StatelessWidget {
 }
 
 class _TermsText extends StatelessWidget {
-  Future<void> _launch(String url, BuildContext context) async {
-    try {
-      final uri = Uri.parse(url);
-      if (await canLaunchUrl(uri)) {
-        await launchUrl(uri, mode: LaunchMode.externalApplication);
-      }
-    } catch (_) {}
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -247,20 +240,14 @@ class _TermsText extends StatelessWidget {
           TextSpan(text: l.termsPrefix),
           WidgetSpan(
             child: GestureDetector(
-              onTap: () => _launch(
-                'https://docs.google.com/document/d/1AF9gD_FQsQw1BUQCysla-drK_lYR32oqDb5k2ekbGGo/edit',
-                context,
-              ),
+              onTap: () => TermsOfServiceScreen.open(context),
               child: Text(l.termsOfService, style: linkStyle),
             ),
           ),
           TextSpan(text: l.and),
           WidgetSpan(
             child: GestureDetector(
-              onTap: () => _launch(
-                'https://docs.google.com/document/d/1AF9gD_FQsQw1BUQCysla-drK_lYR32oqDb5k2ekbGGo/edit',
-                context,
-              ),
+              onTap: LegalLinks.openPrivacyPolicy,
               child: Text(l.privacyPolicy, style: linkStyle),
             ),
           ),
