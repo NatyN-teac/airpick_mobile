@@ -511,6 +511,19 @@ class AppLocalizationsAr extends AppLocalizations {
   String get countryRequired => 'الدولة مطلوبة.';
 
   @override
+  String get phoneNumber => 'رقم الهاتف';
+
+  @override
+  String get phoneNumberRequired => 'رقم الهاتف مطلوب.';
+
+  @override
+  String get phoneNumberInvalid =>
+      'أدخل رقم هاتف صالحًا مع رمز الدولة، مثال +251911234567.';
+
+  @override
+  String get udPhoneStillEditable => 'لا يزال بإمكانك تحديث رقم هاتفك.';
+
+  @override
   String get dobRequired => 'تاريخ الميلاد مطلوب.';
 
   @override

@@ -30,6 +30,7 @@ class _UserDetailScreenState extends State<UserDetailScreen>
   final _state = TextEditingController();
   final _country = TextEditingController();
   final _bio = TextEditingController();
+  final _phone = TextEditingController();
 
   late final AnimationController _enterCtrl;
   bool _loading = true;
@@ -53,6 +54,7 @@ class _UserDetailScreenState extends State<UserDetailScreen>
     _state,
     _country,
     _bio,
+    _phone,
   ];
 
   @override
@@ -94,6 +96,7 @@ class _UserDetailScreenState extends State<UserDetailScreen>
     _state.dispose();
     _country.dispose();
     _bio.dispose();
+    _phone.dispose();
     super.dispose();
   }
 
@@ -108,6 +111,7 @@ class _UserDetailScreenState extends State<UserDetailScreen>
     _state.text = snap.state ?? '';
     _country.text = snap.country ?? '';
     _bio.text = snap.bio ?? '';
+    _phone.text = snap.phoneNumber ?? '';
     _dob = parseProfileDob(snap.dob);
     _ignoreFormChanges = false;
   }
@@ -122,6 +126,7 @@ class _UserDetailScreenState extends State<UserDetailScreen>
     _state.text = detail.state ?? fallback?.state ?? '';
     _country.text = detail.country ?? fallback?.country ?? '';
     _bio.text = detail.bio ?? fallback?.bio ?? '';
+    _phone.text = detail.phoneNumber ?? fallback?.phoneNumber ?? '';
     _dob = parseProfileDob(detail.dob) ?? parseProfileDob(fallback?.dob);
     _ignoreFormChanges = false;
   }
@@ -134,6 +139,7 @@ class _UserDetailScreenState extends State<UserDetailScreen>
     state: _state.text.trim(),
     country: _country.text.trim(),
     bio: _bio.text.trim(),
+    phone: _phone.text.trim(),
     dob: _dob,
   );
 
@@ -222,12 +228,18 @@ class _UserDetailScreenState extends State<UserDetailScreen>
     }
   }
 
-  // Verified users can't change their details — the fields are read-only and
-  // there's no Save bar. Set from CurrentUserCubit on every build.
+  // Verified users can't change their identity details — those fields are
+  // read-only. The phone number stays editable, so the Save bar remains.
+  // Set from CurrentUserCubit on every build.
   bool _locked = false;
 
+  // Strips spaces, dashes, dots and parentheses: "+251 91-123 4567" →
+  // "+251911234567".
+  String get _normalizedPhone =>
+      _phone.text.trim().replaceAll(RegExp(r'[\s\-().]'), '');
+
   Future<void> _save() async {
-    if (_locked || !_hasChanges || _saving) return;
+    if (!_hasChanges || _saving) return;
 
     final validationError = _validateRequiredFields();
     if (validationError != null) {
@@ -255,6 +267,7 @@ class _UserDetailScreenState extends State<UserDetailScreen>
         bio: _bio.text.trim(),
         profilePictureUrl: _snapshot?.profilePictureUrl,
         dob: formatProfileDob(_dob!),
+        phoneNumber: _normalizedPhone,
       );
       final detail = await context.read<UserRepository>().updateUserProfile(
         request,
@@ -306,6 +319,12 @@ class _UserDetailScreenState extends State<UserDetailScreen>
     }
     if (_dob == null) {
       return l.dobRequired;
+    }
+    if (_normalizedPhone.isEmpty) {
+      return l.phoneNumberRequired;
+    }
+    if (!RegExp(r'^\+?[0-9]{7,15}$').hasMatch(_normalizedPhone)) {
+      return l.phoneNumberInvalid;
     }
     return null;
   }
@@ -410,7 +429,8 @@ class _UserDetailScreenState extends State<UserDetailScreen>
                                     animation: _enterCtrl,
                                     interval: const Interval(0.1, 0.3),
                                     child: _LockedNotice(
-                                      text: l.udVerifiedLocked,
+                                      text:
+                                          '${l.udVerifiedLocked} ${l.udPhoneStillEditable}',
                                     ),
                                   ),
                                 ],
@@ -445,6 +465,15 @@ class _UserDetailScreenState extends State<UserDetailScreen>
                                   '${l.lastName} *',
                                   _lastName,
                                   hint: l.lastName,
+                                ),
+                                _field(
+                                  0.31,
+                                  isDark,
+                                  '${l.phoneNumber} *',
+                                  _phone,
+                                  hint: '+251911234567',
+                                  keyboardType: TextInputType.phone,
+                                  editableWhenLocked: true,
                                 ),
                                 _AnimatedBlock(
                                   animation: _enterCtrl,
@@ -554,13 +583,12 @@ class _UserDetailScreenState extends State<UserDetailScreen>
                             ),
                           ),
                         ),
-                        if (!_locked)
-                          _SaveBar(
-                            saving: _saving,
-                            hasChanges: _hasChanges,
-                            onSave: _save,
-                            isDark: isDark,
-                          ),
+                        _SaveBar(
+                          saving: _saving,
+                          hasChanges: _hasChanges,
+                          onSave: _save,
+                          isDark: isDark,
+                        ),
                       ],
                     ),
             ),
@@ -603,6 +631,8 @@ class _UserDetailScreenState extends State<UserDetailScreen>
     String label,
     TextEditingController controller, {
     required String hint,
+    TextInputType? keyboardType,
+    bool editableWhenLocked = false,
   }) {
     return _AnimatedBlock(
       animation: _enterCtrl,
@@ -615,11 +645,12 @@ class _UserDetailScreenState extends State<UserDetailScreen>
             FormLabel(label, isDark: isDark),
             const SizedBox(height: 6),
             AbsorbPointer(
-              absorbing: _locked,
+              absorbing: _locked && !editableWhenLocked,
               child: FormTextField(
                 isDark: isDark,
                 hint: hint,
                 controller: controller,
+                keyboardType: keyboardType,
                 onChanged: (_) {},
               ),
             ),
@@ -843,6 +874,7 @@ class _FormBaseline {
   final String state;
   final String country;
   final String bio;
+  final String phone;
   final DateTime? dob;
 
   const _FormBaseline({
@@ -853,6 +885,7 @@ class _FormBaseline {
     required this.state,
     required this.country,
     required this.bio,
+    required this.phone,
     required this.dob,
   });
 
@@ -866,6 +899,7 @@ class _FormBaseline {
         state == other.state &&
         country == other.country &&
         bio == other.bio &&
+        phone == other.phone &&
         dob == other.dob;
   }
 
@@ -878,6 +912,7 @@ class _FormBaseline {
     state,
     country,
     bio,
+    phone,
     dob,
   );
 }

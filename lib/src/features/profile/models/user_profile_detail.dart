@@ -11,6 +11,7 @@ class UserProfileDetail {
   final String? bio;
   final String? dob;
   final String? email;
+  final String? phoneNumber;
   final String? profilePictureUrl;
   final String? createdAt;
   final String? updatedAt;
@@ -28,6 +29,7 @@ class UserProfileDetail {
     this.bio,
     this.dob,
     this.email,
+    this.phoneNumber,
     this.profilePictureUrl,
     this.createdAt,
     this.updatedAt,
@@ -54,6 +56,11 @@ class UserProfileDetail {
       bio: profile['bio'] as String?,
       dob: profile['dob'] as String? ?? profile['dateOfBirth'] as String?,
       email: (profile['email'] ?? json['email']) as String?,
+      phoneNumber: (profile['phoneNumber'] ??
+              json['phoneNumber'] ??
+              profile['phone'] ??
+              json['phone'])
+          ?.toString(),
       profilePictureUrl:
           profile['profilePictureUrl'] as String? ??
           profile['profilePicUrl'] as String?,
@@ -73,6 +80,7 @@ class UpdateUserProfileRequest {
   final String? state;
   final String? bio;
   final String? profilePictureUrl;
+  final String? phoneNumber;
 
   const UpdateUserProfileRequest({
     required this.firstName,
@@ -84,6 +92,7 @@ class UpdateUserProfileRequest {
     this.state,
     this.bio,
     this.profilePictureUrl,
+    this.phoneNumber,
   });
 
   Map<String, dynamic> toJson() => {
@@ -96,6 +105,10 @@ class UpdateUserProfileRequest {
     'bio': _nullableTrim(bio),
     'profilePictureUrl': _nullableTrim(profilePictureUrl),
     'dob': dob.trim(),
+    // Left out when the caller doesn't collect it (complete-profile dialog), so
+    // a saved number isn't cleared.
+    if (_nullableTrim(phoneNumber) != null)
+      'phoneNumber': _nullableTrim(phoneNumber),
   };
 
   static String? _nullableTrim(String? value) {

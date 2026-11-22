@@ -1056,6 +1056,30 @@ abstract class AppLocalizations {
   /// **'Country is required.'**
   String get countryRequired;
 
+  /// No description provided for @phoneNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone number'**
+  String get phoneNumber;
+
+  /// No description provided for @phoneNumberRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone number is required.'**
+  String get phoneNumberRequired;
+
+  /// No description provided for @phoneNumberInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid phone number with country code, e.g. +251911234567.'**
+  String get phoneNumberInvalid;
+
+  /// No description provided for @udPhoneStillEditable.
+  ///
+  /// In en, this message translates to:
+  /// **'You can still update your phone number.'**
+  String get udPhoneStillEditable;
+
   /// No description provided for @dobRequired.
   ///
   /// In en, this message translates to:

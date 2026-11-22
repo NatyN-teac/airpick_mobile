@@ -508,6 +508,19 @@ class AppLocalizationsAm extends AppLocalizations {
   String get countryRequired => 'ሀገር ያስፈልጋል።';
 
   @override
+  String get phoneNumber => 'ስልክ ቁጥር';
+
+  @override
+  String get phoneNumberRequired => 'ስልክ ቁጥር ያስፈልጋል።';
+
+  @override
+  String get phoneNumberInvalid =>
+      'ትክክለኛ ስልክ ቁጥር ከሀገር ኮድ ጋር ያስገቡ፣ ለምሳሌ +251911234567።';
+
+  @override
+  String get udPhoneStillEditable => 'ስልክ ቁጥርዎን አሁንም ማዘመን ይችላሉ።';
+
+  @override
   String get dobRequired => 'የልደት ቀን ያስፈልጋል።';
 
   @override

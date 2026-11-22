@@ -13,6 +13,7 @@ class ProfileSnapshot {
   final String? country;
   final String? bio;
   final String? dob;
+  final String? phoneNumber;
   final String? profilePictureUrl;
   final bool isVerified;
   final String? verificationStatus;
@@ -27,6 +28,7 @@ class ProfileSnapshot {
     this.country,
     this.bio,
     this.dob,
+    this.phoneNumber,
     this.profilePictureUrl,
     this.isVerified = false,
     this.verificationStatus,
@@ -59,6 +61,7 @@ class ProfileSnapshot {
     country: detail.country ?? current.country,
     bio: detail.bio ?? current.bio,
     dob: detail.dob ?? current.dob,
+    phoneNumber: detail.phoneNumber ?? current.phoneNumber,
     profilePictureUrl: detail.profilePictureUrl ?? current.profilePictureUrl,
     isVerified: detail.isVerified,
     verificationStatus: current.verificationStatus,
@@ -83,6 +86,7 @@ class ProfileSnapshot {
       country: request.country.trim(),
       bio: _trimOrNull(request.bio),
       dob: request.dob.trim(),
+      phoneNumber: _trimOrNull(request.phoneNumber) ?? merged.phoneNumber,
       profilePictureUrl:
           _trimOrNull(request.profilePictureUrl) ?? merged.profilePictureUrl,
     );
@@ -105,6 +109,7 @@ class ProfileSnapshot {
         country: json['country'] as String?,
         bio: json['bio'] as String?,
         dob: json['dob'] as String?,
+        phoneNumber: json['phoneNumber'] as String?,
         profilePictureUrl: json['profilePictureUrl'] as String?,
         isVerified: json['isVerified'] as bool? ?? false,
         verificationStatus: json['verificationStatus'] as String?,
@@ -120,6 +125,7 @@ class ProfileSnapshot {
     'country': country,
     'bio': bio,
     'dob': dob,
+    'phoneNumber': phoneNumber,
     'profilePictureUrl': profilePictureUrl,
     'isVerified': isVerified,
     'verificationStatus': verificationStatus,
@@ -135,6 +141,7 @@ class ProfileSnapshot {
     String? country,
     String? bio,
     String? dob,
+    String? phoneNumber,
     String? profilePictureUrl,
     bool? isVerified,
     String? verificationStatus,
@@ -148,6 +155,7 @@ class ProfileSnapshot {
     country: country ?? this.country,
     bio: bio ?? this.bio,
     dob: dob ?? this.dob,
+    phoneNumber: phoneNumber ?? this.phoneNumber,
     profilePictureUrl: profilePictureUrl ?? this.profilePictureUrl,
     isVerified: isVerified ?? this.isVerified,
     verificationStatus: verificationStatus ?? this.verificationStatus,

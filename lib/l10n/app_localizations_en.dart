@@ -515,6 +515,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get countryRequired => 'Country is required.';
 
   @override
+  String get phoneNumber => 'Phone number';
+
+  @override
+  String get phoneNumberRequired => 'Phone number is required.';
+
+  @override
+  String get phoneNumberInvalid =>
+      'Enter a valid phone number with country code, e.g. +251911234567.';
+
+  @override
+  String get udPhoneStillEditable => 'You can still update your phone number.';
+
+  @override
   String get dobRequired => 'Date of birth is required.';
 
   @override

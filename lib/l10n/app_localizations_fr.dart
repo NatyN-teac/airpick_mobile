@@ -522,6 +522,20 @@ class AppLocalizationsFr extends AppLocalizations {
   String get countryRequired => 'Le pays est requis.';
 
   @override
+  String get phoneNumber => 'Numéro de téléphone';
+
+  @override
+  String get phoneNumberRequired => 'Le numéro de téléphone est requis.';
+
+  @override
+  String get phoneNumberInvalid =>
+      'Saisissez un numéro valide avec l\'indicatif du pays, ex. +251911234567.';
+
+  @override
+  String get udPhoneStillEditable =>
+      'Vous pouvez toujours modifier votre numéro de téléphone.';
+
+  @override
   String get dobRequired => 'La date de naissance est requise.';
 
   @override
