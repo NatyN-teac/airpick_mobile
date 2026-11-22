@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../core/navigation/app_navigator.dart';
+import '../../../core/storage/token_storage.dart';
 import '../../chat/screens/chat_screen.dart';
 import '../../home/cubit/engagement_cubit.dart';
 import '../../home/cubit/user_mode_cubit.dart';
@@ -26,10 +27,13 @@ import '../../profile/screens/account_verification_screen.dart';
 ///   MATCH + (MATCH_IN_PROGRESS|MATCH_DELIVERED) → delivery tracking
 ///   MATCH + chat-eligible (accepted/in-delivery/…) → chat
 ///   MATCH + not-yet-eligible (pending/rejected/cancelled) → engagement activity
-///   OFFER_REQUEST                               → offer-request detail
+///   OFFER_REQUEST                               → offer-request detail (with
+///                                                  its proposals, to accept or
+///                                                  reject, when the viewer owns it)
+///   PROPOSAL                                    → the proposal's offer request
 ///   OFFER                                       → offer detail
 ///   VERIFICATION_* (no ref needed)              → account verification
-///   PROPOSAL / USER / none                      → no navigation
+///   USER / none                                 → no navigation
 Future<void> routeNotification(
   BuildContext ctx, {
   String? type,
@@ -60,10 +64,13 @@ Future<void> routeNotification(
     case 'OFFER_REQUEST':
       await _openOfferRequest(ctx, id);
       return;
+    case 'PROPOSAL':
+      await _openProposal(ctx, id);
+      return;
     case 'OFFER':
       await _openOffer(ctx, id);
       return;
-    // PROPOSAL, USER, or unknown → no navigation target.
+    // USER or unknown → no navigation target.
     default:
       return;
   }
@@ -159,12 +166,36 @@ void _openDeliveryTracking(BuildContext ctx) {
   );
 }
 
+/// Opens the request. When the viewer owns it (e.g. a NEW_PROPOSAL alert), the
+/// detail screen lists its proposals so they can accept or reject right there.
 Future<void> _openOfferRequest(BuildContext ctx, String id) async {
   try {
+    final tokenStorage = ctx.read<TokenStorage>();
     final request =
         await ctx.read<OfferRequestRepository>().fetchOfferRequestById(id);
-    if (ctx.mounted) openOfferRequestDetail(ctx, request);
+    final userId = await tokenStorage.getUserId();
+    final isOwner = userId != null &&
+        userId.isNotEmpty &&
+        request.shipperId == userId;
+    if (ctx.mounted) {
+      openOfferRequestDetail(ctx, request, showProposals: isOwner);
+    }
   } catch (_) {/* request may have been removed — nothing to open */}
+}
+
+/// There's no single-proposal endpoint, so find the proposal in the user's
+/// engagements to learn which request it belongs to, then open that request.
+Future<void> _openProposal(BuildContext ctx, String proposalId) async {
+  try {
+    final engagement = await ctx.read<UserRepository>().fetchEngagement();
+    final proposal = [
+      ...engagement.proposalsReceived,
+      ...engagement.proposalsSent,
+    ].where((p) => p.id == proposalId).firstOrNull;
+    final requestId = proposal?.offerRequestId ?? '';
+    if (requestId.isEmpty || !ctx.mounted) return;
+    await _openOfferRequest(ctx, requestId);
+  } catch (_) {/* proposal may have been removed — nothing to open */}
 }
 
 Future<void> _openOffer(BuildContext ctx, String id) async {

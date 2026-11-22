@@ -7,6 +7,8 @@ import '../../../core/widgets/skeleton_list.dart';
 import '../../../core/widgets/state_message.dart';
 import '../../home/cubit/engagement_cubit.dart';
 import '../../home/cubit/nav_cubit.dart';
+import '../../matches/repository/match_repository.dart';
+import '../../profile/repository/user_repository.dart';
 import '../cubit/offer_requests_cubit.dart';
 import '../models/offer_request_models.dart';
 import '../repository/offer_request_repository.dart';
@@ -216,15 +218,40 @@ Future<void> openOfferRequestDetail(
   }
   // The proposal accept/reject flow (ProposalEngagementDialog) reads EngagementCubit
   // and NavCubit from context; the pushed route sits above the home subtree that
-  // owns them, so hand them down explicitly.
-  final engagementCubit = context.read<EngagementCubit>();
-  final navCubit = context.read<NavCubit>();
+  // owns them, so hand them down explicitly. A push notification tapped while
+  // the app was in the background routes from the root navigator, where home's
+  // cubits aren't in scope, so build route-local ones in that case.
+  EngagementCubit? engagementCubit;
+  NavCubit? navCubit;
+  try {
+    engagementCubit = context.read<EngagementCubit>();
+  } catch (_) {}
+  try {
+    navCubit = context.read<NavCubit>();
+  } catch (_) {}
+  final engagement = engagementCubit;
+  final nav = navCubit;
+  final userRepository = context.read<UserRepository>();
+  final offerRequestRepository = context.read<OfferRequestRepository>();
+  final matchRepository = context.read<MatchRepository>();
   return Navigator.of(context).push(
     MaterialPageRoute(
       builder: (_) => MultiBlocProvider(
         providers: [
-          BlocProvider.value(value: engagementCubit),
-          BlocProvider.value(value: navCubit),
+          if (engagement != null)
+            BlocProvider.value(value: engagement)
+          else
+            BlocProvider(
+              create: (_) => EngagementCubit(
+                userRepository,
+                offerRequestRepository,
+                matchRepository,
+              ),
+            ),
+          if (nav != null)
+            BlocProvider.value(value: nav)
+          else
+            BlocProvider(create: (_) => NavCubit()),
         ],
         child: screen,
       ),

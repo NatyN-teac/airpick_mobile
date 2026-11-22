@@ -3,14 +3,17 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../core/l10n/l10n.dart';
 import '../../../core/theme/app_colors.dart';
+import '../../../core/utils/app_refresh_bus.dart';
 import '../../chat/screens/chat_screen.dart';
+import '../../home/cubit/engagement_cubit.dart';
 import '../../home/models/engagement_models.dart';
 import '../../home/widgets/proposal_engagement_dialog.dart';
 import '../repository/offer_request_repository.dart';
 import '../models/offer_request_models.dart';
 
 // Detail screen. When the owner opens their own request (`showProposals`), it
-// lists the proposals received — tap PENDING to accept/reject, ACCEPTED to chat.
+// lists the proposals received — PENDING ones carry Accept / Reject buttons
+// (tap the card to review details), ACCEPTED ones open the chat.
 class OfferRequestDetailScreen extends StatefulWidget {
   final OfferRequestResponse request;
   final bool showProposals;
@@ -57,6 +60,72 @@ class _OfferRequestDetailScreenState extends State<OfferRequestDetailScreen> {
         _loadingProposals = false;
         _proposalsError = e.toString().replaceFirst('Exception: ', '');
       });
+    }
+  }
+
+  // Proposal currently being rejected inline (shows a spinner on its row).
+  String? _rejectingId;
+
+  Future<void> _rejectProposal(ProposalEngagement proposal) async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: const Text(
+          'Reject proposal?',
+          style: TextStyle(fontFamily: 'Manrope', fontWeight: FontWeight.w800),
+        ),
+        content: const Text(
+          'The carrier will be notified that you declined this offer.',
+          style: TextStyle(fontFamily: 'Manrope', fontSize: 13, height: 1.5),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop(false),
+            child:
+                const Text('Cancel', style: TextStyle(fontFamily: 'Manrope')),
+          ),
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop(true),
+            child: const Text(
+              'Reject',
+              style: TextStyle(
+                fontFamily: 'Manrope',
+                color: AppColors.error,
+                fontWeight: FontWeight.w700,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true || !mounted) return;
+
+    setState(() => _rejectingId = proposal.id);
+    final messenger = ScaffoldMessenger.of(context);
+    try {
+      await context.read<EngagementCubit>().rejectProposal(proposal.id);
+      // Keep the home engagements list in step, even when this screen was
+      // opened from a push and uses its own EngagementCubit.
+      AppRefreshBus.instance.emit(RefreshTopic.engagements);
+      messenger.showSnackBar(
+        const SnackBar(
+          content: Text('Proposal rejected',
+              style: TextStyle(fontFamily: 'Manrope')),
+        ),
+      );
+    } catch (e) {
+      messenger.showSnackBar(
+        SnackBar(
+          content: Text(e.toString().replaceFirst('Exception: ', ''),
+              style: const TextStyle(fontFamily: 'Manrope')),
+          backgroundColor: AppColors.error,
+        ),
+      );
+    } finally {
+      if (mounted) {
+        setState(() => _rejectingId = null);
+        _loadProposals();
+      }
     }
   }
 
@@ -364,7 +433,12 @@ class _OfferRequestDetailScreenState extends State<OfferRequestDetailScreen> {
             (p) => _ProposalRow(
               proposal: p,
               isDark: isDark,
+              rejecting: _rejectingId == p.id,
               onTap: () => _onProposalTap(p),
+              // Accept opens the full flow (optional receiver details +
+              // confirmation); reject only needs a confirmation.
+              onAccept: () => _onProposalTap(p),
+              onReject: () => _rejectProposal(p),
             ),
           ),
       ],
@@ -643,12 +717,18 @@ class _ItemTile extends StatelessWidget {
 class _ProposalRow extends StatelessWidget {
   final ProposalEngagement proposal;
   final bool isDark;
+  final bool rejecting;
   final VoidCallback onTap;
+  final VoidCallback onAccept;
+  final VoidCallback onReject;
 
   const _ProposalRow({
     required this.proposal,
     required this.isDark,
+    required this.rejecting,
     required this.onTap,
+    required this.onAccept,
+    required this.onReject,
   });
 
   static String _fmtQty(double n) =>
@@ -685,67 +765,138 @@ class _ProposalRow extends StatelessWidget {
               borderRadius: BorderRadius.circular(14),
               border: Border.all(color: border),
             ),
-            child: Row(
+            child: Column(
               children: [
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        _itemsSummary,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                          fontFamily: 'Manrope',
-                          fontSize: 14,
-                          fontWeight: FontWeight.w700,
-                          color: textPrimary,
-                        ),
-                      ),
-                      const SizedBox(height: 4),
-                      Row(
-                        children: [
-                          _ProposalStatusChip(status: proposal.status),
-                          if (proposal.totalPrice > 0) ...[
-                            const SizedBox(width: 8),
-                            Text(
-                              _fmtQty(proposal.totalPrice),
-                              style: TextStyle(
-                                fontFamily: 'Manrope',
-                                fontSize: 12,
-                                fontWeight: FontWeight.w600,
-                                color: textSecondary,
-                              ),
-                            ),
-                          ],
-                        ],
-                      ),
-                    ],
-                  ),
-                ),
-                const SizedBox(width: 8),
-                if (proposal.hasAvailableChat)
-                  const Icon(Icons.chat_bubble_outline_rounded,
-                      size: 18, color: AppColors.primary)
-                else if (isPending)
-                  Row(
-                    children: const [
-                      Text('Review',
-                          style: TextStyle(
-                            fontFamily: 'Manrope',
-                            fontSize: 12,
-                            fontWeight: FontWeight.w700,
-                            color: AppColors.primary,
-                          )),
-                      Icon(Icons.chevron_right_rounded,
-                          size: 18, color: AppColors.primary),
-                    ],
-                  ),
+                _summaryRow(textPrimary, textSecondary, isPending),
+                if (isPending) ...[
+                  const SizedBox(height: 12),
+                  _actionButtons(),
+                ],
               ],
             ),
           ),
         ),
       ),
+    );
+  }
+
+  Widget _summaryRow(Color textPrimary, Color textSecondary, bool isPending) {
+    return Row(
+      children: [
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                _itemsSummary,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  fontFamily: 'Manrope',
+                  fontSize: 14,
+                  fontWeight: FontWeight.w700,
+                  color: textPrimary,
+                ),
+              ),
+              const SizedBox(height: 4),
+              Row(
+                children: [
+                  _ProposalStatusChip(status: proposal.status),
+                  if (proposal.totalPrice > 0) ...[
+                    const SizedBox(width: 8),
+                    Text(
+                      _fmtQty(proposal.totalPrice),
+                      style: TextStyle(
+                        fontFamily: 'Manrope',
+                        fontSize: 12,
+                        fontWeight: FontWeight.w600,
+                        color: textSecondary,
+                      ),
+                    ),
+                  ],
+                ],
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(width: 8),
+        if (proposal.hasAvailableChat)
+          const Icon(Icons.chat_bubble_outline_rounded,
+              size: 18, color: AppColors.primary)
+        else if (isPending)
+          Row(
+            children: const [
+              Text('Review',
+                  style: TextStyle(
+                    fontFamily: 'Manrope',
+                    fontSize: 12,
+                    fontWeight: FontWeight.w700,
+                    color: AppColors.primary,
+                  )),
+              Icon(Icons.chevron_right_rounded,
+                  size: 18, color: AppColors.primary),
+            ],
+          ),
+      ],
+    );
+  }
+
+  Widget _actionButtons() {
+    return Row(
+      children: [
+        Expanded(
+          child: OutlinedButton(
+            onPressed: rejecting ? null : onReject,
+            style: OutlinedButton.styleFrom(
+              foregroundColor: AppColors.error,
+              side: BorderSide(color: AppColors.error.withValues(alpha: 0.5)),
+              padding: const EdgeInsets.symmetric(vertical: 10),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(10),
+              ),
+            ),
+            child: rejecting
+                ? const SizedBox(
+                    width: 16,
+                    height: 16,
+                    child: CircularProgressIndicator(
+                      strokeWidth: 2,
+                      color: AppColors.error,
+                    ),
+                  )
+                : const Text(
+                    'Reject',
+                    style: TextStyle(
+                      fontFamily: 'Manrope',
+                      fontSize: 13,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+          ),
+        ),
+        const SizedBox(width: 10),
+        Expanded(
+          child: FilledButton(
+            onPressed: rejecting ? null : onAccept,
+            style: FilledButton.styleFrom(
+              backgroundColor: AppColors.primary,
+              foregroundColor: Colors.white,
+              padding: const EdgeInsets.symmetric(vertical: 10),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(10),
+              ),
+            ),
+            child: const Text(
+              'Accept',
+              style: TextStyle(
+                fontFamily: 'Manrope',
+                fontSize: 13,
+                fontWeight: FontWeight.w700,
+              ),
+            ),
+          ),
+        ),
+      ],
     );
   }
 }
