@@ -1,1 +1,4 @@
-Welcome to GuzoMy! Send packages with verified travelers or earn by carrying items on your trips. Includes identity verification, offers and requests, proposals, in-app chat, delivery tracking, and support for English, Amharic, French, and Arabic.
+Accept or reject proposals right from the request page, including when you open it from a notification.
+Add or update your phone number in Edit Profile.
+Read the Terms of Service inside the app, and find our updated privacy policy at guzomy.com.
+Notifications now always show the GuzoMy name, plus bug fixes.

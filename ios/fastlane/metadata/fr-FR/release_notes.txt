@@ -1,1 +1,4 @@
-Bienvenue sur GuzoMy ! Envoyez des colis avec des voyageurs vérifiés ou gagnez de l'argent en transportant des articles. Vérification d'identité, offres et demandes, propositions, messagerie, suivi des livraisons, en 4 langues.
+Acceptez ou refusez les propositions directement depuis la page de la demande, y compris depuis une notification.
+Ajoutez ou modifiez votre numéro de téléphone dans Modifier le profil.
+Lisez les Conditions d'utilisation dans l'application et retrouvez notre politique de confidentialité mise à jour sur guzomy.com.
+Les notifications affichent désormais toujours le nom GuzoMy, et diverses corrections.

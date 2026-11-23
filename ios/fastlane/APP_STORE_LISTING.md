@@ -69,7 +69,7 @@ Words in the name and subtitle are already indexed, so the keywords leave them o
 | Content rights | Contains no third-party content: **No** (users upload their own photos and messages) |
 | Copyright | 2026 Merkavah Labs, LLC |
 | Privacy policy URL | `https://guzomy.com/privacy-policy` |
-| Support URL | `https://www.airdashapp.com/` |
+| Support URL | `https://guzomy.com` |
 | Price | Free, all territories |
 
 ## 3. Age rating (questionnaire)
