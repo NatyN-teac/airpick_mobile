@@ -48,6 +48,38 @@ class CurrentUserCubit extends Cubit<ProfileSnapshot?> {
     );
   }
 
+  /// Saves [phoneNumber] (already normalized) through PUT /users/update, the
+  /// only endpoint that stores it. That call also needs the basic profile
+  /// fields, so they're sent back unchanged from the saved snapshot. Throws
+  /// [ProfileIncompleteException] when those fields are missing, so the caller
+  /// can send the user to complete their profile first. A no-op when the
+  /// number is already saved.
+  Future<void> savePhoneNumber(UserRepository users, String phoneNumber) async {
+    final current = state;
+    if (current != null && current.phoneNumber?.trim() == phoneNumber) return;
+    if (current == null || current.needsBasicInfo) {
+      throw const ProfileIncompleteException();
+    }
+    final dob = parseProfileDob(current.dob);
+    if (dob == null) throw const ProfileIncompleteException();
+
+    final request = UpdateUserProfileRequest(
+      firstName: current.firstName!,
+      middleName: current.middleName,
+      lastName: current.lastName!,
+      city: current.city ?? '',
+      state: current.state,
+      country: current.country!,
+      bio: current.bio,
+      profilePictureUrl: current.profilePictureUrl,
+      dob: formatProfileDob(dob),
+      phoneNumber: phoneNumber,
+    );
+    final detail = await users.updateUserProfile(request);
+    if (isClosed) return;
+    applySavedDetails(request: request, detail: detail);
+  }
+
   void updateVerification({required bool isVerified, String? status}) {
     final current = state;
     if (current == null) return;
@@ -102,4 +134,10 @@ class CurrentUserCubit extends Cubit<ProfileSnapshot?> {
       // Keep whatever local snapshot we already have.
     }
   }
+}
+
+/// The basic profile fields PUT /users/update requires (name, date of birth,
+/// country) aren't saved yet, so a phone number can't be stored on its own.
+class ProfileIncompleteException implements Exception {
+  const ProfileIncompleteException();
 }

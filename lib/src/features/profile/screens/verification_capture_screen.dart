@@ -10,14 +10,19 @@ import 'package:guzomy/l10n/app_localizations.dart';
 import '../../../core/l10n/l10n.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/utils/app_logger.dart';
+import '../../../core/utils/phone_number.dart';
 import '../../countries/models/country.dart';
 import '../../countries/models/iso3_country_codes.dart';
 import '../../countries/repository/country_repository.dart';
 import '../../countries/widgets/country_picker_field.dart';
+import '../../offers/widgets/form_widgets.dart';
 import '../cubit/account_verification_cubit.dart';
+import '../cubit/current_user_cubit.dart';
 import '../models/account_verification.dart';
+import '../repository/user_repository.dart';
 import '../widgets/profile_sub_screen_app_bar.dart';
 import '../widgets/verification_widgets.dart';
+import 'user_detail_screen.dart';
 
 /// Capture flow: choose a document, take each photo the server asks for with
 /// the camera, accept the consent and submit. Pops with `true` once submitted.
@@ -81,7 +86,7 @@ void _showIssue(BuildContext context, AccountVerificationState state) {
   }
 }
 
-// ── Step 1: document type + issuing country ──────────────────────────────────
+// ── Step 1: document type, issuing country + phone number ────────────────────
 
 class _DocumentStep extends StatefulWidget {
   const _DocumentStep({super.key});
@@ -96,10 +101,23 @@ class _DocumentStepState extends State<_DocumentStep> {
   Country? _country;
   bool _loadingCountries = true;
 
+  /// Required: it's revealed to the other party once both agree on a match's
+  /// price. Saved to the profile (PUT /users/update) before the session starts.
+  final _phone = TextEditingController();
+  String? _phoneError;
+  bool _savingPhone = false;
+
   @override
   void initState() {
     super.initState();
+    _phone.text = context.read<CurrentUserCubit>().state?.phoneNumber ?? '';
     _loadCountries();
+  }
+
+  @override
+  void dispose() {
+    _phone.dispose();
+    super.dispose();
   }
 
   Future<void> _loadCountries() async {
@@ -124,23 +142,72 @@ class _DocumentStepState extends State<_DocumentStep> {
     }
   }
 
-  void _continue() {
+  Future<void> _continue() async {
     final country = _country;
     if (country == null) return;
-    context.read<AccountVerificationCubit>().startSession(
+    final l = l10n(context);
+    final phone = normalizePhoneNumber(_phone.text);
+    final phoneError = phone.isEmpty
+        ? l.phoneNumberRequired
+        : (isValidPhoneNumber(phone) ? null : l.phoneNumberInvalid);
+    setState(() => _phoneError = phoneError);
+    if (phoneError != null) return;
+
+    final cubit = context.read<AccountVerificationCubit>();
+    if (!await _savePhone(phone) || !mounted) return;
+    cubit.startSession(
       documentType: _type,
       issuingCountry: iso3CountryCode(country.countryCode)!,
     );
+  }
+
+  Future<bool> _savePhone(String phone) async {
+    final l = l10n(context);
+    final messenger = ScaffoldMessenger.of(context);
+    setState(() => _savingPhone = true);
+    try {
+      await context.read<CurrentUserCubit>().savePhoneNumber(
+        context.read<UserRepository>(),
+        phone,
+      );
+      return true;
+    } on ProfileIncompleteException {
+      messenger.showSnackBar(
+        SnackBar(
+          content: Text(l.phoneProfileIncomplete),
+          behavior: SnackBarBehavior.floating,
+          action: SnackBarAction(
+            label: l.profileUserDetails,
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute(builder: (_) => const UserDetailScreen()),
+            ),
+          ),
+        ),
+      );
+      return false;
+    } catch (e, st) {
+      appLogger.e('[VerificationCapture] phone save failed', e, st);
+      messenger.showSnackBar(
+        SnackBar(
+          content: Text(e.toString().replaceFirst('Exception: ', '')),
+          behavior: SnackBarBehavior.floating,
+        ),
+      );
+      return false;
+    } finally {
+      if (mounted) setState(() => _savingPhone = false);
+    }
   }
 
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final l = l10n(context);
-    final starting = context.select(
-      (AccountVerificationCubit c) =>
-          c.state.action == VerificationAction.starting,
-    );
+    final starting = _savingPhone ||
+        context.select(
+          (AccountVerificationCubit c) =>
+              c.state.action == VerificationAction.starting,
+        );
 
     return Column(
       children: [
@@ -173,6 +240,26 @@ class _DocumentStepState extends State<_DocumentStep> {
                 loading: _loadingCountries,
                 locked: starting,
                 onSelected: (c) => setState(() => _country = c),
+              ),
+              const SizedBox(height: 20),
+              Text(l.phoneNumber, style: _labelStyle(isDark)),
+              const SizedBox(height: 4),
+              Text(l.avPhoneHint, style: _hintStyle(isDark)),
+              const SizedBox(height: 8),
+              AbsorbPointer(
+                absorbing: starting,
+                child: FormTextField(
+                  isDark: isDark,
+                  hint: '+251911234567',
+                  controller: _phone,
+                  keyboardType: TextInputType.phone,
+                  errorText: _phoneError,
+                  onChanged: (_) {
+                    if (_phoneError != null) {
+                      setState(() => _phoneError = null);
+                    }
+                  },
+                ),
               ),
             ],
           ),
@@ -597,6 +684,13 @@ TextStyle _labelStyle(bool isDark) => TextStyle(
   fontSize: 13,
   fontWeight: FontWeight.w700,
   color: isDark ? AppColors.darkTextPrimary : AppColors.textPrimary,
+);
+
+TextStyle _hintStyle(bool isDark) => TextStyle(
+  fontFamily: 'Manrope',
+  fontSize: 11,
+  height: 1.4,
+  color: isDark ? AppColors.darkTextSecondary : AppColors.textSecondary,
 );
 
 class _SectionTitle extends StatelessWidget {

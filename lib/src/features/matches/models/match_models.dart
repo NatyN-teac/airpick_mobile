@@ -149,6 +149,11 @@ class MatchResponse {
   final String? updatedAt;
   final FlightResponse? flight;
   final DateTime? expectedDeliveryAt;
+  // Each side confirms the (fixed, never-changing) total price once; contact
+  // details are revealed when both have.
+  final bool shipperAgreedPrice;
+  final bool carrierAgreedPrice;
+  final String? priceAgreedAt;
 
   const MatchResponse({
     required this.id,
@@ -171,6 +176,9 @@ class MatchResponse {
     this.updatedAt,
     this.flight,
     this.expectedDeliveryAt,
+    this.shipperAgreedPrice = false,
+    this.carrierAgreedPrice = false,
+    this.priceAgreedAt,
   });
 
   factory MatchResponse.fromJson(Map<String, dynamic> json) {
@@ -199,11 +207,48 @@ class MatchResponse {
       deliveryPhotoUploadedAt: json['deliveryPhotoUploadedAt']?.toString(),
       flight: flight,
       expectedDeliveryAt: _parseExpectedDelivery(flight, json),
+      shipperAgreedPrice: json['shipperAgreedPrice'] as bool? ?? false,
+      carrierAgreedPrice: json['carrierAgreedPrice'] as bool? ?? false,
+      priceAgreedAt: json['priceAgreedAt']?.toString(),
       matchedItems: (json['matchedItems'] as List<dynamic>? ?? [])
           .map((e) => MatchedItemResponse.fromJson(e as Map<String, dynamic>))
           .toList(),
     );
   }
+
+  bool get priceAgreed => shipperAgreedPrice && carrierAgreedPrice;
+
+  /// Applies a PRICE_AGREEMENT_UPDATED / PRICE_AGREED socket event. Flags only
+  /// ever go from false to true.
+  MatchResponse withPriceAgreement({
+    bool? shipperAgreed,
+    bool? carrierAgreed,
+    String? agreedAt,
+  }) => MatchResponse(
+    id: id,
+    offerId: offerId,
+    status: status,
+    totalPrice: totalPrice,
+    receiverNeeded: receiverNeeded,
+    matchedItems: matchedItems,
+    receiver: receiver,
+    chatId: chatId,
+    pickupArea: pickupArea,
+    deliveryArea: deliveryArea,
+    hasPickupPhoto: hasPickupPhoto,
+    pickupPhotoUploadedAt: pickupPhotoUploadedAt,
+    hasDeliveryPhoto: hasDeliveryPhoto,
+    deliveryPhotoUploadedAt: deliveryPhotoUploadedAt,
+    carrierId: carrierId,
+    shipperId: shipperId,
+    createdAt: createdAt,
+    updatedAt: updatedAt,
+    flight: flight,
+    expectedDeliveryAt: expectedDeliveryAt,
+    shipperAgreedPrice: shipperAgreedPrice || (shipperAgreed ?? false),
+    carrierAgreedPrice: carrierAgreedPrice || (carrierAgreed ?? false),
+    priceAgreedAt: priceAgreedAt ?? agreedAt,
+  );
 
   bool get hasAvailableChat =>
       chatId?.trim().isNotEmpty == true &&

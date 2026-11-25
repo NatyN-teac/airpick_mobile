@@ -18,6 +18,7 @@ class ChatState extends Equatable {
   final MatchResponse? match;
   final bool isCarrier;
   final bool pickingUp;
+  final bool agreeingPrice;
 
   const ChatState({
     this.status = ChatStatus.loading,
@@ -30,16 +31,49 @@ class ChatState extends Equatable {
     this.match,
     this.isCarrier = false,
     this.pickingUp = false,
+    this.agreeingPrice = false,
   });
 
   bool isMine(ChatMessage m) => m.senderId == currentUserId;
 
-  // Carrier can confirm pickup once — match is accepted and no photo yet.
+  // Carrier can confirm pickup once — match is accepted, both sides agreed on
+  // the price (else the server answers BIZ_020) and no photo yet.
   bool get canPickUp =>
       isCarrier &&
       match != null &&
       match!.status == 'ACCEPTED' &&
+      !match!.hasPickupPhoto &&
+      priceAgreed;
+
+  /// Carrier is ready to pick up except for the price agreement — shows the
+  /// locked pickup row.
+  bool get pickupLockedByPrice =>
+      isCarrier &&
+      match != null &&
+      match!.status == 'ACCEPTED' &&
+      !match!.hasPickupPhoto &&
+      !priceAgreed;
+
+  bool get priceAgreed => match?.priceAgreed ?? false;
+
+  bool get iAgreedOnPrice => isCarrier
+      ? (match?.carrierAgreedPrice ?? false)
+      : (match?.shipperAgreedPrice ?? false);
+
+  bool get otherPartyAgreedOnPrice => isCarrier
+      ? (match?.shipperAgreedPrice ?? false)
+      : (match?.carrierAgreedPrice ?? false);
+
+  /// The price can still be agreed on: accepted, nothing picked up yet. Older
+  /// matches already in delivery never show the prompt.
+  bool get canAgreeOnPrice =>
+      match != null &&
+      !priceAgreed &&
+      match!.status.toUpperCase() == 'ACCEPTED' &&
       !match!.hasPickupPhoto;
+
+  /// Set once GET /chats/match/{matchId} returns it after both agreed.
+  String? get otherPartyPhone => context?.otherPartyPhone;
 
   bool get pickupComplete => match?.hasPickupPhoto ?? false;
 
@@ -113,6 +147,7 @@ class ChatState extends Equatable {
     MatchResponse? match,
     bool? isCarrier,
     bool? pickingUp,
+    bool? agreeingPrice,
     bool clearError = false,
   }) =>
       ChatState(
@@ -126,11 +161,12 @@ class ChatState extends Equatable {
         match: match ?? this.match,
         isCarrier: isCarrier ?? this.isCarrier,
         pickingUp: pickingUp ?? this.pickingUp,
+        agreeingPrice: agreeingPrice ?? this.agreeingPrice,
       );
 
   @override
   List<Object?> get props => [
         status, error, chatId, currentUserId, messages, context, connState,
-        match, isCarrier, pickingUp,
+        match, isCarrier, pickingUp, agreeingPrice,
       ];
 }

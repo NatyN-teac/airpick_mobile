@@ -1370,4 +1370,82 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get udVerifiedLocked => 'تم التحقق من بياناتك، لذا لا يمكن تغييرها.';
+
+  @override
+  String get avPhoneHint =>
+      'لا تتم مشاركته مع الطرف الآخر إلا بعد أن تتفقا كلاكما على سعر المطابقة.';
+
+  @override
+  String get phoneProfileIncomplete =>
+      'أضف اسمك وتاريخ ميلادك وبلدك في تفاصيل المستخدم أولاً.';
+
+  @override
+  String get addPhoneTitle => 'أضف رقم هاتفك';
+
+  @override
+  String get addPhoneBody =>
+      'بمجرد أن تتفقا على السعر، تتم مشاركة رقمك مع الطرف الآخر لترتيب الاستلام.';
+
+  @override
+  String get addPhoneSave => 'حفظ والموافقة';
+
+  @override
+  String get priceAgreementFinalPrice => 'السعر النهائي';
+
+  @override
+  String get priceAgreementNote =>
+      'لا تتم مشاركة أرقام الهواتف إلا بعد موافقتكما معاً';
+
+  @override
+  String get priceAgreementYou => 'أنت';
+
+  @override
+  String get priceAgreementAgreeButton => 'الموافقة على هذا السعر';
+
+  @override
+  String get priceAgreementYouAgreed => 'لقد وافقت';
+
+  @override
+  String get priceAgreementTheyAgreed => 'وافق';
+
+  @override
+  String priceAgreementWaitingFor(String name) {
+    return 'في انتظار $name…';
+  }
+
+  @override
+  String get priceAgreementHasntAgreed => 'لم يوافق بعد';
+
+  @override
+  String get priceAgreementContactUnlocked => 'تم فتح جهة الاتصال';
+
+  @override
+  String priceAgreementBothAgreedOn(String price) {
+    return 'اتفقتما كلاكما على $price';
+  }
+
+  @override
+  String get priceAgreementCopy => 'نسخ';
+
+  @override
+  String get priceAgreementCopied => 'تم نسخ رقم الهاتف';
+
+  @override
+  String get priceAgreementCall => 'اتصال';
+
+  @override
+  String get priceAgreementPhoneLoading => 'جارٍ تحميل الرقم…';
+
+  @override
+  String get priceAgreementNoPhone => 'لا يوجد رقم هاتف مسجل';
+
+  @override
+  String get priceAgreementSystemMessage =>
+      'تم الاتفاق على السعر — أرقام الهواتف ظاهرة الآن';
+
+  @override
+  String get pickupLockedTitle => 'الاستلام';
+
+  @override
+  String get pickupLockedNote => 'يُفتح بعد أن تتفقا على السعر';
 }

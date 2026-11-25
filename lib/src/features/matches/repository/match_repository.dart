@@ -38,6 +38,14 @@ class MatchRepository {
     return MatchResponse.fromJson(_payload(response));
   }
 
+  // PATCH /api/v1/matches/{matchId}/agree-price — the caller agrees to the
+  // match's fixed price. Idempotent (200, no change if already agreed).
+  Future<MatchResponse> agreePrice(String matchId) async {
+    final response =
+        await _client.patch('/matches/$matchId/agree-price', const {});
+    return MatchResponse.fromJson(_payload(response));
+  }
+
   // PATCH /api/v1/matches/{matchId}/reject — carrier rejects a PENDING match.
   // The backend requires a rejection reason.
   Future<MatchResponse> rejectMatch(String matchId, String reason) async {

@@ -9,6 +9,8 @@ import '../../../core/widgets/state_message.dart';
 import '../../matches/models/match_models.dart';
 import '../../matches/repository/match_repository.dart';
 import '../../matches/widgets/proof_photo_sheet.dart';
+import '../../profile/widgets/add_phone_sheet.dart';
+import '../widgets/price_agreement_card.dart';
 import '../service/chat_socket.dart';
 import '../cubit/chat_cubit.dart';
 import '../cubit/chat_state.dart';
@@ -174,6 +176,17 @@ class _ChatScreenState extends State<ChatScreen> {
                 isDark: isDark,
                 onTap: () => _showMatchSheet(context, state),
               ),
+              // Hidden while typing so the thread keeps room on small phones.
+              if (state.status == ChatStatus.ready &&
+                  !state.isReadOnly &&
+                  MediaQuery.of(context).viewInsets.bottom == 0)
+                PriceAgreementCard(
+                  state: state,
+                  isDark: isDark,
+                  onAgree: () => _agreeToPrice(context),
+                  onRetryReveal: () =>
+                      context.read<ChatCubit>().retryContactReveal(),
+                ),
               if (state.inDelivery && !state.isCarrier)
                 _DeliveryNotice(isDark: isDark, forCarrier: false),
               if (state.inDelivery && state.isCarrier)
@@ -196,7 +209,10 @@ class _ChatScreenState extends State<ChatScreen> {
                   isDark: isDark,
                   busy: state.pickingUp,
                   onPickUp: () => _confirmPickup(context),
-                ),
+                )
+              else if (state.status == ChatStatus.ready &&
+                  state.pickupLockedByPrice)
+                LockedPickupBar(isDark: isDark),
               if (state.status == ChatStatus.ready && state.isReadOnly)
                 _ReadOnlyNotice(status: state.displayStatus, isDark: isDark)
               else
@@ -266,11 +282,21 @@ class _ChatScreenState extends State<ChatScreen> {
         return Column(
           children: [
             if (showDay) _DaySeparator(date: m.sentAt, isDark: isDark),
-            _Bubble(message: m, mine: state.isMine(m), isDark: isDark),
+            if (m.isSystemNotice)
+              PriceAgreedNotice(isDark: isDark)
+            else
+              _Bubble(message: m, mine: state.isMine(m), isDark: isDark),
           ],
         );
       },
     );
+  }
+
+  // Agreeing reveals our number, so make sure the profile has one first.
+  Future<void> _agreeToPrice(BuildContext context) async {
+    final cubit = context.read<ChatCubit>();
+    if (!await ensurePhoneNumber(context)) return;
+    await cubit.agreeToPrice();
   }
 
   Future<void> _confirmPickup(BuildContext context) async {

@@ -1412,4 +1412,83 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get udVerifiedLocked =>
       'Vos informations sont vérifiées et ne peuvent plus être modifiées.';
+
+  @override
+  String get avPhoneHint =>
+      'Partagé avec l\'autre personne seulement après que vous ayez tous deux accepté le prix.';
+
+  @override
+  String get phoneProfileIncomplete =>
+      'Ajoutez d\'abord votre nom, date de naissance et pays dans Détails de l’utilisateur.';
+
+  @override
+  String get addPhoneTitle => 'Ajoutez votre numéro de téléphone';
+
+  @override
+  String get addPhoneBody =>
+      'Une fois le prix accepté par vous deux, votre numéro est partagé avec l\'autre personne pour organiser la remise.';
+
+  @override
+  String get addPhoneSave => 'Enregistrer et accepter';
+
+  @override
+  String get priceAgreementFinalPrice => 'Prix final';
+
+  @override
+  String get priceAgreementNote =>
+      'Les numéros ne sont partagés qu\'une fois que vous êtes tous deux d\'accord';
+
+  @override
+  String get priceAgreementYou => 'Vous';
+
+  @override
+  String get priceAgreementAgreeButton => 'Accepter ce prix';
+
+  @override
+  String get priceAgreementYouAgreed => 'Vous avez accepté';
+
+  @override
+  String get priceAgreementTheyAgreed => 'A accepté';
+
+  @override
+  String priceAgreementWaitingFor(String name) {
+    return 'En attente de $name…';
+  }
+
+  @override
+  String get priceAgreementHasntAgreed => 'Pas encore accepté';
+
+  @override
+  String get priceAgreementContactUnlocked => 'Contact débloqué';
+
+  @override
+  String priceAgreementBothAgreedOn(String price) {
+    return 'Vous avez tous deux accepté $price';
+  }
+
+  @override
+  String get priceAgreementCopy => 'Copier';
+
+  @override
+  String get priceAgreementCopied => 'Numéro copié';
+
+  @override
+  String get priceAgreementCall => 'Appeler';
+
+  @override
+  String get priceAgreementPhoneLoading => 'Chargement du numéro…';
+
+  @override
+  String get priceAgreementNoPhone => 'Aucun numéro enregistré';
+
+  @override
+  String get priceAgreementSystemMessage =>
+      'Prix accepté — les numéros sont maintenant visibles';
+
+  @override
+  String get pickupLockedTitle => 'Récupérer';
+
+  @override
+  String get pickupLockedNote =>
+      'Se débloque une fois le prix accepté par vous deux';
 }

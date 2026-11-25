@@ -2615,6 +2615,144 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your details are verified, so they can\'t be changed.'**
   String get udVerifiedLocked;
+
+  /// No description provided for @avPhoneHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Shared with the other person only after you both agree on a match\'s price.'**
+  String get avPhoneHint;
+
+  /// No description provided for @phoneProfileIncomplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your name, date of birth and country in User details first.'**
+  String get phoneProfileIncomplete;
+
+  /// No description provided for @addPhoneTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your phone number'**
+  String get addPhoneTitle;
+
+  /// No description provided for @addPhoneBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Once you both agree on the price, your number is shared with the other person so you can arrange pickup.'**
+  String get addPhoneBody;
+
+  /// No description provided for @addPhoneSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save and agree'**
+  String get addPhoneSave;
+
+  /// No description provided for @priceAgreementFinalPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Final price'**
+  String get priceAgreementFinalPrice;
+
+  /// No description provided for @priceAgreementNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone numbers are shared only once you both agree'**
+  String get priceAgreementNote;
+
+  /// No description provided for @priceAgreementYou.
+  ///
+  /// In en, this message translates to:
+  /// **'You'**
+  String get priceAgreementYou;
+
+  /// No description provided for @priceAgreementAgreeButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Agree to this price'**
+  String get priceAgreementAgreeButton;
+
+  /// No description provided for @priceAgreementYouAgreed.
+  ///
+  /// In en, this message translates to:
+  /// **'You agreed'**
+  String get priceAgreementYouAgreed;
+
+  /// No description provided for @priceAgreementTheyAgreed.
+  ///
+  /// In en, this message translates to:
+  /// **'Agreed'**
+  String get priceAgreementTheyAgreed;
+
+  /// Price agreement: you agreed, the other party hasn't
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for {name}…'**
+  String priceAgreementWaitingFor(String name);
+
+  /// No description provided for @priceAgreementHasntAgreed.
+  ///
+  /// In en, this message translates to:
+  /// **'Hasn\'t agreed yet'**
+  String get priceAgreementHasntAgreed;
+
+  /// No description provided for @priceAgreementContactUnlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact unlocked'**
+  String get priceAgreementContactUnlocked;
+
+  /// Contact unlocked panel; {price} is the formatted total
+  ///
+  /// In en, this message translates to:
+  /// **'You both agreed on {price}'**
+  String priceAgreementBothAgreedOn(String price);
+
+  /// No description provided for @priceAgreementCopy.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy'**
+  String get priceAgreementCopy;
+
+  /// No description provided for @priceAgreementCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone number copied'**
+  String get priceAgreementCopied;
+
+  /// No description provided for @priceAgreementCall.
+  ///
+  /// In en, this message translates to:
+  /// **'Call'**
+  String get priceAgreementCall;
+
+  /// No description provided for @priceAgreementPhoneLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading number…'**
+  String get priceAgreementPhoneLoading;
+
+  /// No description provided for @priceAgreementNoPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'No phone number on file'**
+  String get priceAgreementNoPhone;
+
+  /// No description provided for @priceAgreementSystemMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Price agreed — phone numbers are now visible'**
+  String get priceAgreementSystemMessage;
+
+  /// No description provided for @pickupLockedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick up'**
+  String get pickupLockedTitle;
+
+  /// No description provided for @pickupLockedNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlocks once you both agree on the price'**
+  String get pickupLockedNote;
 }
 
 class _AppLocalizationsDelegate

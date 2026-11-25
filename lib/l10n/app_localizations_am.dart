@@ -1350,4 +1350,80 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get udVerifiedLocked => 'መረጃዎ ስለተረጋገጠ ሊቀየር አይችልም።';
+
+  @override
+  String get avPhoneHint =>
+      'በአንድ ጉዞ ዋጋ ላይ ሁለታችሁም ከተስማማችሁ በኋላ ብቻ ለሌላው ወገን ይጋራል።';
+
+  @override
+  String get phoneProfileIncomplete =>
+      'መጀመሪያ ስምዎን፣ የትውልድ ቀንዎን እና ሀገርዎን በተጠቃሚ ዝርዝሮች ውስጥ ያስገቡ።';
+
+  @override
+  String get addPhoneTitle => 'ስልክ ቁጥርዎን ያስገቡ';
+
+  @override
+  String get addPhoneBody =>
+      'በዋጋው ላይ ሁለታችሁም ስትስማሙ ቁጥርዎ ለሌላው ወገን ይጋራል፣ ስለዚህ የመረከቢያ ጊዜ ማቀናጀት ትችላላችሁ።';
+
+  @override
+  String get addPhoneSave => 'አስቀምጥ እና ተስማማ';
+
+  @override
+  String get priceAgreementFinalPrice => 'የመጨረሻ ዋጋ';
+
+  @override
+  String get priceAgreementNote => 'ስልክ ቁጥሮች የሚጋሩት ሁለታችሁም ስትስማሙ ብቻ ነው';
+
+  @override
+  String get priceAgreementYou => 'እርስዎ';
+
+  @override
+  String get priceAgreementAgreeButton => 'በዚህ ዋጋ እስማማለሁ';
+
+  @override
+  String get priceAgreementYouAgreed => 'ተስማምተዋል';
+
+  @override
+  String get priceAgreementTheyAgreed => 'ተስማምቷል';
+
+  @override
+  String priceAgreementWaitingFor(String name) {
+    return '$nameን በመጠበቅ ላይ…';
+  }
+
+  @override
+  String get priceAgreementHasntAgreed => 'ገና አልተስማማም';
+
+  @override
+  String get priceAgreementContactUnlocked => 'አድራሻ ተከፍቷል';
+
+  @override
+  String priceAgreementBothAgreedOn(String price) {
+    return 'ሁለታችሁም በ$price ተስማምታችኋል';
+  }
+
+  @override
+  String get priceAgreementCopy => 'ቅዳ';
+
+  @override
+  String get priceAgreementCopied => 'ስልክ ቁጥሩ ተቀድቷል';
+
+  @override
+  String get priceAgreementCall => 'ደውል';
+
+  @override
+  String get priceAgreementPhoneLoading => 'ቁጥሩን በመጫን ላይ…';
+
+  @override
+  String get priceAgreementNoPhone => 'ስልክ ቁጥር አልተመዘገበም';
+
+  @override
+  String get priceAgreementSystemMessage => 'ዋጋ ተስማምታችኋል — ስልክ ቁጥሮች አሁን ይታያሉ';
+
+  @override
+  String get pickupLockedTitle => 'መረከብ';
+
+  @override
+  String get pickupLockedNote => 'በዋጋው ላይ ሁለታችሁም ስትስማሙ ይከፈታል';
 }

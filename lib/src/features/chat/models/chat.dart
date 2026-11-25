@@ -6,6 +6,8 @@ class ChatParticipant {
   final String lastName;
   final String email;
   final String? profilePictureUrl;
+  // Null until both sides agree on the price — the server does the gating.
+  final String? phoneNumber;
 
   const ChatParticipant({
     required this.id,
@@ -13,6 +15,7 @@ class ChatParticipant {
     required this.lastName,
     required this.email,
     this.profilePictureUrl,
+    this.phoneNumber,
   });
 
   factory ChatParticipant.fromJson(Map<String, dynamic> json) =>
@@ -22,7 +25,13 @@ class ChatParticipant {
         lastName: (json['lastName'] ?? '').toString(),
         email: (json['email'] ?? '').toString(),
         profilePictureUrl: json['profilePictureUrl'] as String?,
+        phoneNumber: _nonBlank(json['phoneNumber']),
       );
+
+  static String? _nonBlank(dynamic v) {
+    final s = v?.toString().trim();
+    return s == null || s.isEmpty ? null : s;
+  }
 
   String get displayName {
     final name =
@@ -63,6 +72,10 @@ class ChatReceiverInfo {
 class MatchContext {
   final String? otherPartyName;
   final String? otherPartyAvatarUrl;
+  // Revealed once both sides agree on the price; null before that.
+  final String? otherPartyPhone;
+  // The server may also send back our own number; the profile is the fallback.
+  final String? myPhone;
   final String? fromLabel;
   final String? toLabel;
   final String? status;
@@ -71,6 +84,8 @@ class MatchContext {
   const MatchContext({
     this.otherPartyName,
     this.otherPartyAvatarUrl,
+    this.otherPartyPhone,
+    this.myPhone,
     this.fromLabel,
     this.toLabel,
     this.status,
@@ -80,6 +95,8 @@ class MatchContext {
   MatchContext copyWith({
     String? otherPartyName,
     String? otherPartyAvatarUrl,
+    String? otherPartyPhone,
+    String? myPhone,
     String? fromLabel,
     String? toLabel,
     String? status,
@@ -88,6 +105,8 @@ class MatchContext {
       MatchContext(
         otherPartyName: otherPartyName ?? this.otherPartyName,
         otherPartyAvatarUrl: otherPartyAvatarUrl ?? this.otherPartyAvatarUrl,
+        otherPartyPhone: otherPartyPhone ?? this.otherPartyPhone,
+        myPhone: myPhone ?? this.myPhone,
         fromLabel: fromLabel ?? this.fromLabel,
         toLabel: toLabel ?? this.toLabel,
         status: status ?? this.status,
@@ -146,10 +165,13 @@ class Chat {
 
   MatchContext contextForUser(String currentUserId) {
     ChatParticipant? other;
+    ChatParticipant? me;
     if (carrier != null && carrier!.id == currentUserId) {
       other = shipper;
+      me = carrier;
     } else if (shipper != null && shipper!.id == currentUserId) {
       other = carrier;
+      me = shipper;
     } else {
       other = shipper ?? carrier;
     }
@@ -157,6 +179,8 @@ class Chat {
     return MatchContext(
       otherPartyName: other?.displayName,
       otherPartyAvatarUrl: other?.profilePictureUrl,
+      otherPartyPhone: other?.phoneNumber,
+      myPhone: me?.phoneNumber,
       status: matchStatus.isNotEmpty ? matchStatus : null,
     );
   }

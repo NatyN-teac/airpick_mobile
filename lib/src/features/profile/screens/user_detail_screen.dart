@@ -4,6 +4,7 @@ import 'package:intl/intl.dart';
 import '../../../core/l10n/l10n.dart';
 import '../../../core/storage/token_storage.dart';
 import '../../../core/theme/app_colors.dart';
+import '../../../core/utils/phone_number.dart';
 import '../../../core/widgets/state_message.dart';
 import '../../countries/widgets/country_name_field.dart';
 import '../../offers/widgets/airpick_bubble_shell.dart';
@@ -233,10 +234,7 @@ class _UserDetailScreenState extends State<UserDetailScreen>
   // Set from CurrentUserCubit on every build.
   bool _locked = false;
 
-  // Strips spaces, dashes, dots and parentheses: "+251 91-123 4567" →
-  // "+251911234567".
-  String get _normalizedPhone =>
-      _phone.text.trim().replaceAll(RegExp(r'[\s\-().]'), '');
+  String get _normalizedPhone => normalizePhoneNumber(_phone.text);
 
   Future<void> _save() async {
     if (!_hasChanges || _saving) return;
@@ -323,7 +321,7 @@ class _UserDetailScreenState extends State<UserDetailScreen>
     if (_normalizedPhone.isEmpty) {
       return l.phoneNumberRequired;
     }
-    if (!RegExp(r'^\+?[0-9]{7,15}$').hasMatch(_normalizedPhone)) {
+    if (!isValidPhoneNumber(_normalizedPhone)) {
       return l.phoneNumberInvalid;
     }
     return null;

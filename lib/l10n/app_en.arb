@@ -892,5 +892,65 @@
   "udVerifiedLocked": "Your details are verified, so they can't be changed.",
   "@udVerifiedLocked": {
     "description": "User details: shown to verified users, whose details are read-only"
-  }
+  },
+  "avPhoneHint": "Shared with the other person only after you both agree on a match's price.",
+  "@avPhoneHint": {},
+  "phoneProfileIncomplete": "Add your name, date of birth and country in User details first.",
+  "@phoneProfileIncomplete": {},
+  "addPhoneTitle": "Add your phone number",
+  "@addPhoneTitle": {},
+  "addPhoneBody": "Once you both agree on the price, your number is shared with the other person so you can arrange pickup.",
+  "@addPhoneBody": {},
+  "addPhoneSave": "Save and agree",
+  "@addPhoneSave": {},
+  "priceAgreementFinalPrice": "Final price",
+  "@priceAgreementFinalPrice": {},
+  "priceAgreementNote": "Phone numbers are shared only once you both agree",
+  "@priceAgreementNote": {},
+  "priceAgreementYou": "You",
+  "@priceAgreementYou": {},
+  "priceAgreementAgreeButton": "Agree to this price",
+  "@priceAgreementAgreeButton": {},
+  "priceAgreementYouAgreed": "You agreed",
+  "@priceAgreementYouAgreed": {},
+  "priceAgreementTheyAgreed": "Agreed",
+  "@priceAgreementTheyAgreed": {},
+  "priceAgreementWaitingFor": "Waiting for {name}…",
+  "@priceAgreementWaitingFor": {
+    "description": "Price agreement: you agreed, the other party hasn't",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "priceAgreementHasntAgreed": "Hasn't agreed yet",
+  "@priceAgreementHasntAgreed": {},
+  "priceAgreementContactUnlocked": "Contact unlocked",
+  "@priceAgreementContactUnlocked": {},
+  "priceAgreementBothAgreedOn": "You both agreed on {price}",
+  "@priceAgreementBothAgreedOn": {
+    "description": "Contact unlocked panel; {price} is the formatted total",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "priceAgreementCopy": "Copy",
+  "@priceAgreementCopy": {},
+  "priceAgreementCopied": "Phone number copied",
+  "@priceAgreementCopied": {},
+  "priceAgreementCall": "Call",
+  "@priceAgreementCall": {},
+  "priceAgreementPhoneLoading": "Loading number…",
+  "@priceAgreementPhoneLoading": {},
+  "priceAgreementNoPhone": "No phone number on file",
+  "@priceAgreementNoPhone": {},
+  "priceAgreementSystemMessage": "Price agreed — phone numbers are now visible",
+  "@priceAgreementSystemMessage": {},
+  "pickupLockedTitle": "Pick up",
+  "@pickupLockedTitle": {},
+  "pickupLockedNote": "Unlocks once you both agree on the price",
+  "@pickupLockedNote": {}
 }

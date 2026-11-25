@@ -22,6 +22,8 @@ class ChatCubit extends Cubit<ChatState> {
   final String? welcomeMessage;
   final MatchResponse? initialMatch;
   final _uuid = const Uuid();
+  // Contact reveal runs once per screen, whichever signal arrives first.
+  bool _revealRequested = false;
 
   ChatCubit({
     required ChatRepository repo,
@@ -94,7 +96,8 @@ class ChatCubit extends Cubit<ChatState> {
       await _socket.connect(
         matchId: matchId,
         onMessage: _onIncoming,
-        onState: (s) => emit(state.copyWith(connState: s)),
+        onState: _onConnState,
+        onPriceEvent: _onPriceEvent,
       );
       await _sendWelcomeIfNeeded();
     } catch (e) {
@@ -104,14 +107,29 @@ class ChatCubit extends Cubit<ChatState> {
     }
   }
 
+  void _onConnState(ChatConnState s) {
+    if (isClosed) return;
+    final wasReconnecting = state.connState == ChatConnState.reconnecting;
+    emit(state.copyWith(connState: s));
+    // Price events sent while the socket was down are lost — re-read the
+    // match so the agreement card doesn't stay stale.
+    if (wasReconnecting && s == ChatConnState.connected && !state.priceAgreed) {
+      _loadMatch();
+    }
+  }
+
   Future<void> _loadMatch() async {
     try {
       final match = await _matches.getMatch(matchId);
       if (isClosed) return;
+      final newlyAgreed = match.priceAgreed && !state.priceAgreed;
       emit(state.copyWith(
         match: match,
         context: _enrichedContext(state.context, match),
       ));
+      // Agreed while we weren't listening (cached snapshot or a dropped
+      // socket): fetch the numbers, but skip the live "just agreed" notice.
+      if (newlyAgreed) _revealContact(withNotice: false);
     } catch (e, st) {
       appLogger.e('[Chat] could not load match', e, st);
       if (!isClosed && state.match == null) {
@@ -134,6 +152,88 @@ class ChatCubit extends Cubit<ChatState> {
           ? match.deliveryArea
           : ctx.toLabel,
     );
+  }
+
+  // PRICE_AGREEMENT_UPDATED (one side agreed) or PRICE_AGREED (both did).
+  void _onPriceEvent(Map<String, dynamic> data) {
+    if (isClosed) return;
+    final current = state.match;
+    if (current == null) return;
+    final eventMatch = data['matchId']?.toString();
+    if (eventMatch != null && eventMatch.isNotEmpty && eventMatch != matchId) {
+      return;
+    }
+    final both = data['type'] == 'PRICE_AGREED';
+    final updated = current.withPriceAgreement(
+      shipperAgreed: both || data['shipperAgreedPrice'] == true,
+      carrierAgreed: both || data['carrierAgreedPrice'] == true,
+      agreedAt: data['priceAgreedAt']?.toString(),
+    );
+    emit(state.copyWith(match: updated));
+    if (updated.priceAgreed) _revealContact();
+  }
+
+  /// Both sides agreed: re-read the chat room, which now carries the phone
+  /// numbers, and add the local "price agreed" notice to the thread.
+  Future<void> _revealContact({bool withNotice = true}) async {
+    if (_revealRequested) return;
+    _revealRequested = true;
+    if (withNotice &&
+        !state.messages.any((m) => m.id == ChatMessage.priceAgreedNoticeId)) {
+      emit(state.copyWith(
+        messages: [...state.messages, ChatMessage.priceAgreedNotice()],
+      ));
+    }
+    try {
+      final chat = await _repo.getChatByMatch(matchId);
+      if (isClosed) return;
+      emit(state.copyWith(
+        context: _enrichedContext(
+          chat.contextForUser(state.currentUserId),
+          state.match,
+        ),
+      ));
+    } catch (e, st) {
+      appLogger.e('[Chat] could not refresh chat after price agreement', e, st);
+      _revealRequested = false; // a later event or reconnect can retry
+    }
+  }
+
+  /// The panel shows "loading number…" when the reveal fetch failed; tapping
+  /// it tries again.
+  Future<void> retryContactReveal() async {
+    if (!state.priceAgreed || state.otherPartyPhone != null) return;
+    _revealRequested = false;
+    await _revealContact(withNotice: false);
+  }
+
+  /// One-way, per side: there's no way to take an agreement back.
+  Future<void> agreeToPrice() async {
+    if (state.iAgreedOnPrice || state.agreeingPrice) return;
+    emit(state.copyWith(agreeingPrice: true, clearError: true));
+    try {
+      final updated = await _matches.agreePrice(matchId);
+      if (isClosed) return;
+      // The response can lag a PRICE_AGREED event that already arrived, so
+      // keep any flags we've already seen.
+      final merged = updated.withPriceAgreement(
+        shipperAgreed: state.match?.shipperAgreedPrice,
+        carrierAgreed: state.match?.carrierAgreedPrice,
+        agreedAt: state.match?.priceAgreedAt,
+      );
+      emit(state.copyWith(
+        match: merged,
+        context: _enrichedContext(state.context, merged),
+        agreeingPrice: false,
+      ));
+      if (merged.priceAgreed) _revealContact();
+    } catch (e) {
+      if (isClosed) return;
+      emit(state.copyWith(
+        agreeingPrice: false,
+        error: e.toString().replaceFirst('Exception: ', ''),
+      ));
+    }
   }
 
   // Carrier confirms pickup with a photo — once per match.

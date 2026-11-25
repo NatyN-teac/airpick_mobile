@@ -18,6 +18,19 @@ class ChatMessage extends Equatable {
     this.pending = false,
   });
 
+  /// Id of the local-only "price agreed" notice. It isn't sent by the server
+  /// or stored, so it only shows in the session where the agreement happened.
+  static const priceAgreedNoticeId = 'sys_price_agreed';
+
+  factory ChatMessage.priceAgreedNotice() => ChatMessage(
+        id: priceAgreedNoticeId,
+        content: '',
+        senderId: '',
+        sentAt: DateTime.now(),
+      );
+
+  bool get isSystemNotice => id.startsWith('sys_');
+
   // Parsed defensively — the REST history and the STOMP payload may differ.
   factory ChatMessage.fromJson(Map<String, dynamic> json) {
     final sender = json['senderId'] ??

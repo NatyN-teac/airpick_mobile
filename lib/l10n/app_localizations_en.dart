@@ -1390,4 +1390,82 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get udVerifiedLocked =>
       'Your details are verified, so they can\'t be changed.';
+
+  @override
+  String get avPhoneHint =>
+      'Shared with the other person only after you both agree on a match\'s price.';
+
+  @override
+  String get phoneProfileIncomplete =>
+      'Add your name, date of birth and country in User details first.';
+
+  @override
+  String get addPhoneTitle => 'Add your phone number';
+
+  @override
+  String get addPhoneBody =>
+      'Once you both agree on the price, your number is shared with the other person so you can arrange pickup.';
+
+  @override
+  String get addPhoneSave => 'Save and agree';
+
+  @override
+  String get priceAgreementFinalPrice => 'Final price';
+
+  @override
+  String get priceAgreementNote =>
+      'Phone numbers are shared only once you both agree';
+
+  @override
+  String get priceAgreementYou => 'You';
+
+  @override
+  String get priceAgreementAgreeButton => 'Agree to this price';
+
+  @override
+  String get priceAgreementYouAgreed => 'You agreed';
+
+  @override
+  String get priceAgreementTheyAgreed => 'Agreed';
+
+  @override
+  String priceAgreementWaitingFor(String name) {
+    return 'Waiting for $name…';
+  }
+
+  @override
+  String get priceAgreementHasntAgreed => 'Hasn\'t agreed yet';
+
+  @override
+  String get priceAgreementContactUnlocked => 'Contact unlocked';
+
+  @override
+  String priceAgreementBothAgreedOn(String price) {
+    return 'You both agreed on $price';
+  }
+
+  @override
+  String get priceAgreementCopy => 'Copy';
+
+  @override
+  String get priceAgreementCopied => 'Phone number copied';
+
+  @override
+  String get priceAgreementCall => 'Call';
+
+  @override
+  String get priceAgreementPhoneLoading => 'Loading number…';
+
+  @override
+  String get priceAgreementNoPhone => 'No phone number on file';
+
+  @override
+  String get priceAgreementSystemMessage =>
+      'Price agreed — phone numbers are now visible';
+
+  @override
+  String get pickupLockedTitle => 'Pick up';
+
+  @override
+  String get pickupLockedNote => 'Unlocks once you both agree on the price';
 }

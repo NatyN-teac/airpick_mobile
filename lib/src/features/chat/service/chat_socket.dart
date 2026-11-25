@@ -17,6 +17,7 @@ class ChatSocket {
   String? _matchId;
   void Function(ChatMessage)? _onMessage;
   void Function(ChatConnState)? _onState;
+  void Function(Map<String, dynamic>)? _onPriceEvent;
   bool _closed = false;
   bool _reconnectScheduled = false;
   bool _connected = false;
@@ -39,10 +40,12 @@ class ChatSocket {
     required String matchId,
     required void Function(ChatMessage) onMessage,
     required void Function(ChatConnState) onState,
+    void Function(Map<String, dynamic>)? onPriceEvent,
   }) async {
     _matchId = matchId;
     _onMessage = onMessage;
     _onState = onState;
+    _onPriceEvent = onPriceEvent;
     _closed = false;
     await _activate(waitForConnect: true);
   }
@@ -142,6 +145,15 @@ class ChatSocket {
         if (body == null || body.isEmpty) return;
         try {
           final decoded = jsonDecode(body);
+          // Every frame carries a `type`: MESSAGE (also the default when
+          // missing), PRICE_AGREEMENT_UPDATED or PRICE_AGREED.
+          if (decoded is Map<String, dynamic>) {
+            final type = decoded['type']?.toString();
+            if (type == 'PRICE_AGREEMENT_UPDATED' || type == 'PRICE_AGREED') {
+              _onPriceEvent?.call(decoded);
+              return;
+            }
+          }
           final json = _unwrapMessageJson(decoded);
           if (json != null) {
             _onMessage?.call(ChatMessage.fromJson(json));
