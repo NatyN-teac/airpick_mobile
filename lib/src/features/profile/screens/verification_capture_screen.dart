@@ -178,9 +178,9 @@ class _DocumentStepState extends State<_DocumentStep> {
           behavior: SnackBarBehavior.floating,
           action: SnackBarAction(
             label: l.profileUserDetails,
-            onPressed: () => Navigator.of(context).push(
-              MaterialPageRoute(builder: (_) => const UserDetailScreen()),
-            ),
+            onPressed: () => Navigator.of(
+              context,
+            ).push(MaterialPageRoute(builder: (_) => const UserDetailScreen())),
           ),
         ),
       );
@@ -203,7 +203,8 @@ class _DocumentStepState extends State<_DocumentStep> {
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final l = l10n(context);
-    final starting = _savingPhone ||
+    final starting =
+        _savingPhone ||
         context.select(
           (AccountVerificationCubit c) =>
               c.state.action == VerificationAction.starting,
@@ -339,7 +340,7 @@ class _DocumentOption extends StatelessWidget {
                       ? Icons.radio_button_checked_rounded
                       : Icons.radio_button_off_rounded,
                   color: selected
-                      ? AppColors.primary
+                      ? context.primaryFg
                       : (isDark
                             ? AppColors.darkTextTertiary
                             : AppColors.textTertiary),
@@ -562,7 +563,7 @@ class _PhotoTile extends StatelessWidget {
                       uploaded
                           ? Icons.check_circle_rounded
                           : Icons.photo_camera_outlined,
-                      color: uploaded ? AppColors.success : AppColors.primary,
+                      color: uploaded ? AppColors.success : context.primaryFg,
                     ),
             ),
           ),
@@ -831,7 +832,7 @@ class _BottomAction extends StatelessWidget {
                         height: 22,
                         child: CircularProgressIndicator(
                           strokeWidth: 2.5,
-                          color: Colors.white,
+                          color: AppColors.onPrimary,
                         ),
                       )
                     : Text(
@@ -840,7 +841,7 @@ class _BottomAction extends StatelessWidget {
                           fontFamily: 'Manrope',
                           fontSize: 15,
                           fontWeight: FontWeight.w800,
-                          color: Colors.white,
+                          color: AppColors.onPrimary,
                           letterSpacing: -0.2,
                         ),
                       ),

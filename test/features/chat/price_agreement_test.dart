@@ -1,4 +1,7 @@
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:guzomy/l10n/app_localizations.dart';
+import 'package:guzomy/src/features/chat/widgets/price_agreement_card.dart';
 import 'package:guzomy/src/core/storage/token_storage.dart';
 import 'package:guzomy/src/features/chat/cubit/chat_cubit.dart';
 import 'package:guzomy/src/features/chat/cubit/chat_state.dart';
@@ -167,6 +170,57 @@ void main() {
       expect(both.canPickUp, isTrue);
       expect(both.pickupLockedByPrice, isFalse);
       expect(both.canAgreeOnPrice, isFalse);
+    });
+  });
+
+  group('PriceAgreementCard compact', () {
+    Future<void> pump(WidgetTester tester, ChatState state) =>
+        tester.pumpWidget(
+          MaterialApp(
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            home: Scaffold(
+              body: SizedBox(
+                width: 320,
+                child: PriceAgreementCard(
+                  state: state,
+                  isDark: false,
+                  compact: true,
+                  onAgree: () {},
+                  onRetryReveal: () {},
+                ),
+              ),
+            ),
+          ),
+        );
+
+    ChatState stateFor({
+      bool shipperAgreed = false,
+      bool carrierAgreed = false,
+    }) => ChatState(
+      isCarrier: true,
+      match: MatchResponse.fromJson(
+        _matchJson(shipperAgreed: shipperAgreed, carrierAgreed: carrierAgreed),
+      ),
+    );
+
+    testWidgets('shows price and agree button before agreeing', (t) async {
+      await pump(t, stateFor());
+      expect(find.text('Agree to this price'), findsOneWidget);
+      expect(find.textContaining(r'$'), findsOneWidget);
+      expect(find.text('Final price'.toUpperCase()), findsNothing);
+    });
+
+    testWidgets('shows waiting status after own agreement', (t) async {
+      await pump(t, stateFor(carrierAgreed: true));
+      expect(find.text('Agree to this price'), findsNothing);
+      expect(find.textContaining('Waiting for'), findsOneWidget);
+    });
+
+    testWidgets('shows a single agreed row once both agree', (t) async {
+      await pump(t, stateFor(carrierAgreed: true, shipperAgreed: true));
+      expect(find.textContaining('You both agreed on'), findsOneWidget);
+      expect(find.text('Contact unlocked'), findsNothing);
     });
   });
 

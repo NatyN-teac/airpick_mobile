@@ -35,7 +35,9 @@ class FlightFormStep extends StatelessWidget {
                   child: Padding(
                     padding: EdgeInsets.symmetric(vertical: 12),
                     child: CircularProgressIndicator(
-                        strokeWidth: 2, color: AppColors.primary),
+                      strokeWidth: 2,
+                      color: AppColors.primary,
+                    ),
                   ),
                 )
               else if (state.airportsError != null)
@@ -186,7 +188,10 @@ class FlightFormStep extends StatelessWidget {
                           final d = await _pickDate(
                             context,
                             initial: state.returnDepartureDate,
-                            firstDate: state.arrivalDate ?? state.departureDate ?? DateTime.now(),
+                            firstDate:
+                                state.arrivalDate ??
+                                state.departureDate ??
+                                DateTime.now(),
                           );
                           if (d != null) cubit.setReturnDepartureDate(d);
                         },
@@ -227,7 +232,10 @@ class FlightFormStep extends StatelessWidget {
                           final d = await _pickDate(
                             context,
                             initial: state.returnArrivalDate,
-                            firstDate: state.returnDepartureDate ?? state.arrivalDate ?? DateTime.now(),
+                            firstDate:
+                                state.returnDepartureDate ??
+                                state.arrivalDate ??
+                                DateTime.now(),
                           );
                           if (d != null) cubit.setReturnArrivalDate(d);
                         },
@@ -265,9 +273,10 @@ class FlightFormStep extends StatelessWidget {
                   child: Text(
                     state.flightError!,
                     style: const TextStyle(
-                        fontFamily: 'Manrope',
-                        fontSize: 12,
-                        color: AppColors.error),
+                      fontFamily: 'Manrope',
+                      fontSize: 12,
+                      color: AppColors.error,
+                    ),
                   ),
                 ),
               SizedBox(
@@ -281,7 +290,9 @@ class FlightFormStep extends StatelessWidget {
                           } else {
                             cubit.markErrors();
                             showMissingFields(
-                                context, state.flightMissingFields);
+                              context,
+                              state.flightMissingFields,
+                            );
                           }
                         },
                   child: Container(
@@ -293,8 +304,8 @@ class FlightFormStep extends StatelessWidget {
                       color: state.flightFormValid
                           ? null
                           : (isDark
-                              ? AppColors.darkBorder
-                              : const Color(0xFFE2E8F0)),
+                                ? AppColors.darkBorder
+                                : const Color(0xFFE2E8F0)),
                       borderRadius: BorderRadius.circular(14),
                     ),
                     child: state.creatingFlight
@@ -303,7 +314,9 @@ class FlightFormStep extends StatelessWidget {
                               width: 18,
                               height: 18,
                               child: CircularProgressIndicator(
-                                  strokeWidth: 2, color: Colors.white),
+                                strokeWidth: 2,
+                                color: AppColors.onPrimary,
+                              ),
                             ),
                           )
                         : Text(
@@ -314,7 +327,7 @@ class FlightFormStep extends StatelessWidget {
                               fontSize: 14,
                               fontWeight: FontWeight.w700,
                               color: state.flightFormValid
-                                  ? Colors.white
+                                  ? AppColors.onPrimary
                                   : AppColors.textDisabled,
                             ),
                           ),
@@ -355,7 +368,8 @@ class FlightFormStep extends StatelessWidget {
     required DateTime? arrivalDate,
     required TimeOfDay? departureTime,
   }) async {
-    final bool sameDay = departureDate != null &&
+    final bool sameDay =
+        departureDate != null &&
         arrivalDate != null &&
         _isSameDay(departureDate, arrivalDate);
 
@@ -366,10 +380,7 @@ class FlightFormStep extends StatelessWidget {
       initial = TimeOfDay(hour: (depMins ~/ 60) % 24, minute: depMins % 60);
     }
 
-    final picked = await showTimePicker(
-      context: context,
-      initialTime: initial,
-    );
+    final picked = await showTimePicker(context: context, initialTime: initial);
 
     if (picked == null) return null;
 
@@ -464,21 +475,24 @@ class _AirportError extends StatelessWidget {
       padding: const EdgeInsets.symmetric(vertical: 8),
       child: Row(
         children: [
-          Text(message,
-              style: const TextStyle(
-                  fontFamily: 'Manrope',
-                  fontSize: 12,
-                  color: AppColors.error)),
+          Text(
+            message,
+            style: const TextStyle(
+              fontFamily: 'Manrope',
+              fontSize: 12,
+              color: AppColors.error,
+            ),
+          ),
           const SizedBox(width: 10),
           GestureDetector(
             onTap: onRetry,
             child: Text(
               l10n(context).retry,
-              style: const TextStyle(
+              style: TextStyle(
                 fontFamily: 'Manrope',
                 fontSize: 12,
                 fontWeight: FontWeight.w700,
-                color: AppColors.primary,
+                color: context.primaryFg,
               ),
             ),
           ),

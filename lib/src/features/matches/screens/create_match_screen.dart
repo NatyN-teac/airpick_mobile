@@ -68,14 +68,18 @@ class _CreateMatchScreenState extends State<CreateMatchScreen> {
               children: [
                 ListTile(
                   leading: const Icon(Icons.photo_library_outlined),
-                  title: const Text('Photo library',
-                      style: TextStyle(fontFamily: 'Manrope')),
+                  title: const Text(
+                    'Photo library',
+                    style: TextStyle(fontFamily: 'Manrope'),
+                  ),
                   onTap: () => Navigator.pop(ctx, ImageSource.gallery),
                 ),
                 ListTile(
                   leading: const Icon(Icons.camera_alt_outlined),
-                  title: const Text('Camera',
-                      style: TextStyle(fontFamily: 'Manrope')),
+                  title: const Text(
+                    'Camera',
+                    style: TextStyle(fontFamily: 'Manrope'),
+                  ),
                   onTap: () => Navigator.pop(ctx, ImageSource.camera),
                 ),
               ],
@@ -119,8 +123,9 @@ class _CreateMatchScreenState extends State<CreateMatchScreen> {
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final bg = isDark ? AppColors.darkBackground : AppColors.background;
-    final textPrimary =
-        isDark ? AppColors.darkTextPrimary : AppColors.textPrimary;
+    final textPrimary = isDark
+        ? AppColors.darkTextPrimary
+        : AppColors.textPrimary;
 
     return BlocConsumer<CreateMatchCubit, CreateMatchState>(
       listenWhen: (p, c) =>
@@ -173,8 +178,7 @@ class _CreateMatchScreenState extends State<CreateMatchScreen> {
                 ? BubbleSuccessScreen(
                     key: const ValueKey('success'),
                     isDark: isDark,
-                    onDismiss: () =>
-                        _onSuccessDismiss(context, state.result!),
+                    onDismiss: () => _onSuccessDismiss(context, state.result!),
                     title: 'Match Created!',
                     subtitle:
                         'Opening your chat with the carrier so you can arrange pickup and delivery.',
@@ -246,11 +250,14 @@ class _CreateMatchScreenState extends State<CreateMatchScreen> {
                                 width: double.infinity,
                                 padding: const EdgeInsets.all(12),
                                 decoration: BoxDecoration(
-                                  color: AppColors.error.withValues(alpha: 0.08),
+                                  color: AppColors.error.withValues(
+                                    alpha: 0.08,
+                                  ),
                                   borderRadius: BorderRadius.circular(12),
                                   border: Border.all(
-                                    color:
-                                        AppColors.error.withValues(alpha: 0.25),
+                                    color: AppColors.error.withValues(
+                                      alpha: 0.25,
+                                    ),
                                   ),
                                 ),
                                 child: Text(
@@ -273,8 +280,8 @@ class _CreateMatchScreenState extends State<CreateMatchScreen> {
                         currency: offer.currencyEnum.symbol,
                         canSubmit: state.canSubmit,
                         busy: state.isBusy,
-                        busyLabel: state.status ==
-                                CreateMatchStatus.uploadingPhoto
+                        busyLabel:
+                            state.status == CreateMatchStatus.uploadingPhoto
                             ? 'Uploading ID…'
                             : 'Sending match…',
                         onSubmit: cubit.submit,
@@ -297,10 +304,12 @@ class _HeroCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final surface = isDark ? AppColors.darkSurface : Colors.white;
-    final textPrimary =
-        isDark ? AppColors.darkTextPrimary : AppColors.textPrimary;
-    final textSecondary =
-        isDark ? AppColors.darkTextSecondary : AppColors.textSecondary;
+    final textPrimary = isDark
+        ? AppColors.darkTextPrimary
+        : AppColors.textPrimary;
+    final textSecondary = isDark
+        ? AppColors.darkTextSecondary
+        : AppColors.textSecondary;
     final leg = offer.firstLeg;
 
     return Container(
@@ -316,9 +325,7 @@ class _HeroCard extends StatelessWidget {
           ],
         ),
         borderRadius: BorderRadius.circular(18),
-        border: Border.all(
-          color: AppColors.primary.withValues(alpha: 0.15),
-        ),
+        border: Border.all(color: AppColors.primary.withValues(alpha: 0.15)),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: isDark ? 0.2 : 0.05),
@@ -415,10 +422,12 @@ class _MiniTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final textSecondary =
-        isDark ? AppColors.darkTextSecondary : AppColors.textSecondary;
-    final textPrimary =
-        isDark ? AppColors.darkTextPrimary : AppColors.textPrimary;
+    final textSecondary = isDark
+        ? AppColors.darkTextSecondary
+        : AppColors.textSecondary;
+    final textPrimary = isDark
+        ? AppColors.darkTextPrimary
+        : AppColors.textPrimary;
 
     return Container(
       padding: const EdgeInsets.all(10),
@@ -430,17 +439,20 @@ class _MiniTile extends StatelessWidget {
       ),
       child: Row(
         children: [
-          Icon(icon, size: 14, color: AppColors.primary),
+          Icon(icon, size: 14, color: context.primaryFg),
           const SizedBox(width: 6),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(label,
-                    style: TextStyle(
-                        fontFamily: 'Manrope',
-                        fontSize: 9,
-                        color: textSecondary)),
+                Text(
+                  label,
+                  style: TextStyle(
+                    fontFamily: 'Manrope',
+                    fontSize: 9,
+                    color: textSecondary,
+                  ),
+                ),
                 Text(
                   value,
                   maxLines: 1,
@@ -502,10 +514,12 @@ class _MatchItemRow extends StatelessWidget {
     final item = draft.item;
     final surface = isDark ? AppColors.darkSurface : Colors.white;
     final border = isDark ? AppColors.darkBorder : AppColors.border;
-    final textPrimary =
-        isDark ? AppColors.darkTextPrimary : AppColors.textPrimary;
-    final textSecondary =
-        isDark ? AppColors.darkTextSecondary : AppColors.textSecondary;
+    final textPrimary = isDark
+        ? AppColors.darkTextPrimary
+        : AppColors.textPrimary;
+    final textSecondary = isDark
+        ? AppColors.darkTextSecondary
+        : AppColors.textSecondary;
     final selected = draft.selected && draft.quantity > 0;
     final step = item.quantityStep;
     final max = item.remainingQuantity;
@@ -517,9 +531,7 @@ class _MatchItemRow extends StatelessWidget {
         color: surface,
         borderRadius: BorderRadius.circular(14),
         border: Border.all(
-          color: selected
-              ? AppColors.primary.withValues(alpha: 0.45)
-              : border,
+          color: selected ? AppColors.primary.withValues(alpha: 0.45) : border,
           width: selected ? 1.5 : 1,
         ),
         boxShadow: selected
@@ -580,7 +592,7 @@ class _MatchItemRow extends StatelessWidget {
                     fontFamily: 'Manrope',
                     fontSize: 13,
                     fontWeight: FontWeight.w800,
-                    color: AppColors.primary,
+                    color: context.primaryFg,
                   ),
                 ),
             ],
@@ -665,7 +677,7 @@ class _QtyButton extends StatelessWidget {
         child: Icon(
           icon,
           size: 18,
-          color: enabled ? AppColors.primary : AppColors.textTertiary,
+          color: enabled ? context.primaryFg : AppColors.textTertiary,
         ),
       ),
     );
@@ -732,10 +744,12 @@ class _ReceiverOption extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final textPrimary =
-        isDark ? AppColors.darkTextPrimary : AppColors.textPrimary;
-    final textSecondary =
-        isDark ? AppColors.darkTextSecondary : AppColors.textSecondary;
+    final textPrimary = isDark
+        ? AppColors.darkTextPrimary
+        : AppColors.textPrimary;
+    final textSecondary = isDark
+        ? AppColors.darkTextSecondary
+        : AppColors.textSecondary;
 
     return GestureDetector(
       onTap: onTap,
@@ -757,9 +771,11 @@ class _ReceiverOption extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Icon(icon,
-                size: 20,
-                color: selected ? AppColors.primary : textSecondary),
+            Icon(
+              icon,
+              size: 20,
+              color: selected ? context.primaryFg : textSecondary,
+            ),
             const SizedBox(height: 8),
             Text(
               label,
@@ -812,8 +828,9 @@ class _ReceiverForm extends StatelessWidget {
   Widget build(BuildContext context) {
     final surface = isDark ? AppColors.darkSurface : Colors.white;
     final border = isDark ? AppColors.darkBorder : AppColors.border;
-    final textSecondary =
-        isDark ? AppColors.darkTextSecondary : AppColors.textSecondary;
+    final textSecondary = isDark
+        ? AppColors.darkTextSecondary
+        : AppColors.textSecondary;
 
     return Container(
       padding: const EdgeInsets.all(14),
@@ -883,7 +900,9 @@ class _ReceiverForm extends StatelessWidget {
                             top: 8,
                             child: Container(
                               padding: const EdgeInsets.symmetric(
-                                  horizontal: 8, vertical: 4),
+                                horizontal: 8,
+                                vertical: 4,
+                              ),
                               decoration: BoxDecoration(
                                 color: Colors.black.withValues(alpha: 0.55),
                                 borderRadius: BorderRadius.circular(8),
@@ -905,8 +924,11 @@ class _ReceiverForm extends StatelessWidget {
                   : Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        Icon(Icons.add_a_photo_outlined,
-                            size: 28, color: textSecondary),
+                        Icon(
+                          Icons.add_a_photo_outlined,
+                          size: 28,
+                          color: textSecondary,
+                        ),
                         const SizedBox(height: 6),
                         Text(
                           'Upload government-issued ID',
@@ -948,8 +970,9 @@ class _StickyFooter extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final surface = isDark ? AppColors.darkSurface : Colors.white;
-    final textPrimary =
-        isDark ? AppColors.darkTextPrimary : AppColors.textPrimary;
+    final textPrimary = isDark
+        ? AppColors.darkTextPrimary
+        : AppColors.textPrimary;
     final bottom = MediaQuery.of(context).padding.bottom;
 
     return Positioned(
@@ -1005,8 +1028,9 @@ class _StickyFooter extends StatelessWidget {
                 onPressed: canSubmit && !busy ? onSubmit : null,
                 style: FilledButton.styleFrom(
                   backgroundColor: AppColors.primary,
-                  disabledBackgroundColor:
-                      AppColors.primary.withValues(alpha: 0.35),
+                  disabledBackgroundColor: AppColors.primary.withValues(
+                    alpha: 0.35,
+                  ),
                   padding: const EdgeInsets.symmetric(horizontal: 24),
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(14),
@@ -1021,7 +1045,7 @@ class _StickyFooter extends StatelessWidget {
                             height: 18,
                             child: CircularProgressIndicator(
                               strokeWidth: 2,
-                              color: Colors.white,
+                              color: AppColors.onPrimary,
                             ),
                           ),
                           const SizedBox(width: 10),

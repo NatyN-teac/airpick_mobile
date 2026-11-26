@@ -185,7 +185,7 @@ class _StatusFilterBar extends StatelessWidget {
                     fontSize: 12,
                     fontWeight: FontWeight.w700,
                     color: active
-                        ? Colors.white
+                        ? AppColors.onPrimary
                         : (isDark
                               ? AppColors.darkTextSecondary
                               : AppColors.textSecondary),
@@ -212,9 +212,9 @@ Future<void> openOfferRequestDetail(
     showProposals: showProposals,
   );
   if (!showProposals) {
-    return Navigator.of(context).push(
-      MaterialPageRoute(builder: (_) => screen),
-    );
+    return Navigator.of(
+      context,
+    ).push(MaterialPageRoute(builder: (_) => screen));
   }
   // The proposal accept/reject flow (ProposalEngagementDialog) reads EngagementCubit
   // and NavCubit from context; the pushed route sits above the home subtree that
@@ -378,7 +378,11 @@ class _DeleteSwipeBackground extends StatelessWidget {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          const Icon(Icons.delete_outline_rounded, color: Colors.white, size: 24),
+          const Icon(
+            Icons.delete_outline_rounded,
+            color: Colors.white,
+            size: 24,
+          ),
           const SizedBox(height: 2),
           Text(
             l10n(context).delete,
@@ -682,10 +686,10 @@ class _OfferRequestCard extends StatelessWidget {
                             color: AppColors.primary.withValues(alpha: 0.08),
                             borderRadius: BorderRadius.circular(8),
                           ),
-                          child: const Icon(
+                          child: Icon(
                             Icons.edit_outlined,
                             size: 15,
-                            color: AppColors.primary,
+                            color: context.primaryFg,
                           ),
                         ),
                       ),
@@ -775,19 +779,19 @@ class _OfferRequestCard extends StatelessWidget {
                   ),
                   child: Row(
                     children: [
-                      const Icon(
+                      Icon(
                         Icons.category_rounded,
                         size: 11,
-                        color: AppColors.primary,
+                        color: context.primaryFg,
                       ),
                       const SizedBox(width: 4),
                       Text(
                         l10n(context).itemsCount(request.items.length),
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontFamily: 'Manrope',
                           fontSize: 11,
                           fontWeight: FontWeight.w600,
-                          color: AppColors.primary,
+                          color: context.primaryFg,
                         ),
                       ),
                     ],

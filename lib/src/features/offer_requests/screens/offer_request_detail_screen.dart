@@ -81,8 +81,10 @@ class _OfferRequestDetailScreenState extends State<OfferRequestDetailScreen> {
         actions: [
           TextButton(
             onPressed: () => Navigator.of(ctx).pop(false),
-            child:
-                const Text('Cancel', style: TextStyle(fontFamily: 'Manrope')),
+            child: const Text(
+              'Cancel',
+              style: TextStyle(fontFamily: 'Manrope'),
+            ),
           ),
           TextButton(
             onPressed: () => Navigator.of(ctx).pop(true),
@@ -109,15 +111,19 @@ class _OfferRequestDetailScreenState extends State<OfferRequestDetailScreen> {
       AppRefreshBus.instance.emit(RefreshTopic.engagements);
       messenger.showSnackBar(
         const SnackBar(
-          content: Text('Proposal rejected',
-              style: TextStyle(fontFamily: 'Manrope')),
+          content: Text(
+            'Proposal rejected',
+            style: TextStyle(fontFamily: 'Manrope'),
+          ),
         ),
       );
     } catch (e) {
       messenger.showSnackBar(
         SnackBar(
-          content: Text(e.toString().replaceFirst('Exception: ', ''),
-              style: const TextStyle(fontFamily: 'Manrope')),
+          content: Text(
+            e.toString().replaceFirst('Exception: ', ''),
+            style: const TextStyle(fontFamily: 'Manrope'),
+          ),
           backgroundColor: AppColors.error,
         ),
       );
@@ -151,10 +157,12 @@ class _OfferRequestDetailScreenState extends State<OfferRequestDetailScreen> {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final bg = isDark ? AppColors.darkBackground : AppColors.background;
     final l = l10n(context);
-    final textPrimary =
-        isDark ? AppColors.darkTextPrimary : AppColors.textPrimary;
-    final textSecondary =
-        isDark ? AppColors.darkTextSecondary : AppColors.textSecondary;
+    final textPrimary = isDark
+        ? AppColors.darkTextPrimary
+        : AppColors.textPrimary;
+    final textSecondary = isDark
+        ? AppColors.darkTextSecondary
+        : AppColors.textSecondary;
 
     return Scaffold(
       backgroundColor: bg,
@@ -189,8 +197,7 @@ class _OfferRequestDetailScreenState extends State<OfferRequestDetailScreen> {
             // ── Meta row: created ago + proposals ──────────────────
             Row(
               children: [
-                Icon(Icons.schedule_rounded,
-                    size: 14, color: textSecondary),
+                Icon(Icons.schedule_rounded, size: 14, color: textSecondary),
                 const SizedBox(width: 5),
                 Text(
                   l.offerCreatedAgo(request.createdAgo),
@@ -201,8 +208,11 @@ class _OfferRequestDetailScreenState extends State<OfferRequestDetailScreen> {
                   ),
                 ),
                 const Spacer(),
-                Icon(Icons.people_outline_rounded,
-                    size: 14, color: textSecondary),
+                Icon(
+                  Icons.people_outline_rounded,
+                  size: 14,
+                  color: textSecondary,
+                ),
                 const SizedBox(width: 5),
                 Text(
                   '${request.proposalCount} proposal${request.proposalCount == 1 ? '' : 's'}',
@@ -237,8 +247,7 @@ class _OfferRequestDetailScreenState extends State<OfferRequestDetailScreen> {
                   : l.statusNotAccepted,
               isDark: isDark,
             ),
-            if (request.specialNote != null &&
-                request.specialNote!.isNotEmpty)
+            if (request.specialNote != null && request.specialNote!.isNotEmpty)
               _DetailTile(
                 icon: Icons.sticky_note_2_outlined,
                 label: l.specialNote,
@@ -250,7 +259,11 @@ class _OfferRequestDetailScreenState extends State<OfferRequestDetailScreen> {
             // ── Proposals ──────────────────────────────────────────
             if (widget.showProposals) ...[
               _buildProposalsSection(
-                  context, isDark, textPrimary, textSecondary),
+                context,
+                isDark,
+                textPrimary,
+                textSecondary,
+              ),
               const SizedBox(height: 24),
             ],
 
@@ -295,7 +308,9 @@ class _OfferRequestDetailScreenState extends State<OfferRequestDetailScreen> {
               const SizedBox(height: 20),
               Container(
                 padding: const EdgeInsets.symmetric(
-                    horizontal: 12, vertical: 10),
+                  horizontal: 12,
+                  vertical: 10,
+                ),
                 decoration: BoxDecoration(
                   color: AppColors.warning.withValues(alpha: 0.08),
                   borderRadius: BorderRadius.circular(10),
@@ -303,8 +318,11 @@ class _OfferRequestDetailScreenState extends State<OfferRequestDetailScreen> {
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Icon(Icons.hourglass_top_rounded,
-                        size: 15, color: AppColors.warning),
+                    const Icon(
+                      Icons.hourglass_top_rounded,
+                      size: 15,
+                      color: AppColors.warning,
+                    ),
                     const SizedBox(width: 8),
                     Expanded(
                       child: Text(
@@ -327,29 +345,36 @@ class _OfferRequestDetailScreenState extends State<OfferRequestDetailScreen> {
               const SizedBox(height: 20),
               Container(
                 padding: const EdgeInsets.symmetric(
-                    horizontal: 12, vertical: 10),
+                  horizontal: 12,
+                  vertical: 10,
+                ),
                 decoration: BoxDecoration(
                   color: AppColors.warning.withValues(alpha: 0.08),
                   borderRadius: BorderRadius.circular(10),
                 ),
                 child: Row(
                   children: [
-                    const Icon(Icons.info_outline_rounded,
-                        size: 15, color: AppColors.warning),
+                    const Icon(
+                      Icons.info_outline_rounded,
+                      size: 15,
+                      color: AppColors.warning,
+                    ),
                     const SizedBox(width: 8),
                     Expanded(
                       child: Text(
                         request.proposalCount > 0
                             ? l.reqHasProposalsLocked
-                            : l.reqStatusLocked(switch (request.status) {
-                                'OPEN' => l.statusOpen,
-                                'PENDING_ITEM_APPROVAL' =>
-                                  l.statusPendingApproval,
-                                'CLOSED' => l.statusClosed,
-                                'ACCEPTED' => l.statusAccepted,
-                                'CANCELLED' => l.statusCancelled,
-                                _ => request.statusLabel,
-                              }.toLowerCase()),
+                            : l.reqStatusLocked(
+                                switch (request.status) {
+                                  'OPEN' => l.statusOpen,
+                                  'PENDING_ITEM_APPROVAL' =>
+                                    l.statusPendingApproval,
+                                  'CLOSED' => l.statusClosed,
+                                  'ACCEPTED' => l.statusAccepted,
+                                  'CANCELLED' => l.statusCancelled,
+                                  _ => request.statusLabel,
+                                }.toLowerCase(),
+                              ),
                         style: const TextStyle(
                           fontFamily: 'Manrope',
                           fontSize: 11,
@@ -449,8 +474,18 @@ class _OfferRequestDetailScreenState extends State<OfferRequestDetailScreen> {
     try {
       final parts = raw.split('-');
       const months = [
-        'January', 'February', 'March', 'April', 'May', 'June',
-        'July', 'August', 'September', 'October', 'November', 'December'
+        'January',
+        'February',
+        'March',
+        'April',
+        'May',
+        'June',
+        'July',
+        'August',
+        'September',
+        'October',
+        'November',
+        'December',
       ];
       return '${parts[2]} ${months[int.parse(parts[1]) - 1]} ${parts[0]}';
     } catch (_) {
@@ -470,10 +505,12 @@ class _RouteHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final surface = isDark ? AppColors.darkSurface : Colors.white;
-    final textPrimary =
-        isDark ? AppColors.darkTextPrimary : AppColors.textPrimary;
-    final textSecondary =
-        isDark ? AppColors.darkTextSecondary : AppColors.textSecondary;
+    final textPrimary = isDark
+        ? AppColors.darkTextPrimary
+        : AppColors.textPrimary;
+    final textSecondary = isDark
+        ? AppColors.darkTextSecondary
+        : AppColors.textSecondary;
 
     return Container(
       width: double.infinity,
@@ -501,8 +538,11 @@ class _RouteHeader extends StatelessWidget {
                   color: AppColors.info.withValues(alpha: 0.1),
                   borderRadius: BorderRadius.circular(12),
                 ),
-                child: const Icon(Icons.inventory_2_rounded,
-                    size: 21, color: AppColors.info),
+                child: const Icon(
+                  Icons.inventory_2_rounded,
+                  size: 21,
+                  color: AppColors.info,
+                ),
               ),
               const SizedBox(width: 12),
               Expanded(
@@ -522,8 +562,11 @@ class _RouteHeader extends StatelessWidget {
                     const SizedBox(height: 2),
                     Row(
                       children: [
-                        Icon(Icons.arrow_forward_rounded,
-                            size: 13, color: textSecondary),
+                        Icon(
+                          Icons.arrow_forward_rounded,
+                          size: 13,
+                          color: textSecondary,
+                        ),
                         const SizedBox(width: 4),
                         Text(
                           request.destinationCountry,
@@ -552,39 +595,39 @@ class _StatusChip extends StatelessWidget {
   const _StatusChip({required this.status});
 
   Color get _color => switch (status) {
-        'OPEN' => AppColors.success,
-        'PENDING_ITEM_APPROVAL' => AppColors.warning,
-        'ACCEPTED' => AppColors.info,
-        'CANCELLED' || 'CLOSED' => AppColors.textDisabled,
-        _ => AppColors.info,
-      };
+    'OPEN' => AppColors.success,
+    'PENDING_ITEM_APPROVAL' => AppColors.warning,
+    'ACCEPTED' => AppColors.info,
+    'CANCELLED' || 'CLOSED' => AppColors.textDisabled,
+    _ => AppColors.info,
+  };
 
   String _labelOf(AppLocalizations l) => switch (status) {
-        'OPEN' => l.statusOpen,
-        'PENDING_ITEM_APPROVAL' => l.statusPending,
-        'ACCEPTED' => l.statusAccepted,
-        'CANCELLED' => l.statusCancelled,
-        'CLOSED' => l.statusClosed,
-        _ => status,
-      };
+    'OPEN' => l.statusOpen,
+    'PENDING_ITEM_APPROVAL' => l.statusPending,
+    'ACCEPTED' => l.statusAccepted,
+    'CANCELLED' => l.statusCancelled,
+    'CLOSED' => l.statusClosed,
+    _ => status,
+  };
 
   @override
   Widget build(BuildContext context) => Container(
-        padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
-        decoration: BoxDecoration(
-          color: _color.withValues(alpha: 0.12),
-          borderRadius: BorderRadius.circular(8),
-        ),
-        child: Text(
-          _labelOf(l10n(context)),
-          style: TextStyle(
-            fontFamily: 'Manrope',
-            fontSize: 11,
-            fontWeight: FontWeight.w700,
-            color: _color,
-          ),
-        ),
-      );
+    padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
+    decoration: BoxDecoration(
+      color: _color.withValues(alpha: 0.12),
+      borderRadius: BorderRadius.circular(8),
+    ),
+    child: Text(
+      _labelOf(l10n(context)),
+      style: TextStyle(
+        fontFamily: 'Manrope',
+        fontSize: 11,
+        fontWeight: FontWeight.w700,
+        color: _color,
+      ),
+    ),
+  );
 }
 
 // ── Detail tile ───────────────────────────────────────────────────────────────
@@ -604,17 +647,19 @@ class _DetailTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final textPrimary =
-        isDark ? AppColors.darkTextPrimary : AppColors.textPrimary;
-    final textSecondary =
-        isDark ? AppColors.darkTextSecondary : AppColors.textSecondary;
+    final textPrimary = isDark
+        ? AppColors.darkTextPrimary
+        : AppColors.textPrimary;
+    final textSecondary = isDark
+        ? AppColors.darkTextSecondary
+        : AppColors.textSecondary;
 
     return Padding(
       padding: const EdgeInsets.only(bottom: 14),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(icon, size: 17, color: AppColors.primary),
+          Icon(icon, size: 17, color: context.primaryFg),
           const SizedBox(width: 12),
           Expanded(
             child: Column(
@@ -660,10 +705,12 @@ class _ItemTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final surface = isDark ? AppColors.darkSurface : Colors.white;
     final border = isDark ? AppColors.darkBorder : AppColors.border;
-    final textPrimary =
-        isDark ? AppColors.darkTextPrimary : AppColors.textPrimary;
-    final textSecondary =
-        isDark ? AppColors.darkTextSecondary : AppColors.textSecondary;
+    final textPrimary = isDark
+        ? AppColors.darkTextPrimary
+        : AppColors.textPrimary;
+    final textSecondary = isDark
+        ? AppColors.darkTextSecondary
+        : AppColors.textSecondary;
 
     return Container(
       margin: const EdgeInsets.only(bottom: 8),
@@ -682,8 +729,11 @@ class _ItemTile extends StatelessWidget {
               color: AppColors.primary.withValues(alpha: 0.08),
               borderRadius: BorderRadius.circular(9),
             ),
-            child: const Icon(Icons.category_rounded,
-                size: 16, color: AppColors.primary),
+            child: Icon(
+              Icons.category_rounded,
+              size: 16,
+              color: context.primaryFg,
+            ),
           ),
           const SizedBox(width: 12),
           Expanded(
@@ -744,10 +794,12 @@ class _ProposalRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final surface = isDark ? AppColors.darkSurface : Colors.white;
-    final textPrimary =
-        isDark ? AppColors.darkTextPrimary : AppColors.textPrimary;
-    final textSecondary =
-        isDark ? AppColors.darkTextSecondary : AppColors.textSecondary;
+    final textPrimary = isDark
+        ? AppColors.darkTextPrimary
+        : AppColors.textPrimary;
+    final textSecondary = isDark
+        ? AppColors.darkTextSecondary
+        : AppColors.textSecondary;
     final border = isDark ? AppColors.darkBorder : AppColors.border;
     final isPending = proposal.status.toUpperCase() == 'PENDING';
 
@@ -767,7 +819,7 @@ class _ProposalRow extends StatelessWidget {
             ),
             child: Column(
               children: [
-                _summaryRow(textPrimary, textSecondary, isPending),
+                _summaryRow(context, textPrimary, textSecondary, isPending),
                 if (isPending) ...[
                   const SizedBox(height: 12),
                   _actionButtons(),
@@ -780,7 +832,12 @@ class _ProposalRow extends StatelessWidget {
     );
   }
 
-  Widget _summaryRow(Color textPrimary, Color textSecondary, bool isPending) {
+  Widget _summaryRow(
+    BuildContext context,
+    Color textPrimary,
+    Color textSecondary,
+    bool isPending,
+  ) {
     return Row(
       children: [
         Expanded(
@@ -821,20 +878,28 @@ class _ProposalRow extends StatelessWidget {
         ),
         const SizedBox(width: 8),
         if (proposal.hasAvailableChat)
-          const Icon(Icons.chat_bubble_outline_rounded,
-              size: 18, color: AppColors.primary)
+          Icon(
+            Icons.chat_bubble_outline_rounded,
+            size: 18,
+            color: context.primaryFg,
+          )
         else if (isPending)
           Row(
-            children: const [
-              Text('Review',
-                  style: TextStyle(
-                    fontFamily: 'Manrope',
-                    fontSize: 12,
-                    fontWeight: FontWeight.w700,
-                    color: AppColors.primary,
-                  )),
-              Icon(Icons.chevron_right_rounded,
-                  size: 18, color: AppColors.primary),
+            children: [
+              Text(
+                'Review',
+                style: TextStyle(
+                  fontFamily: 'Manrope',
+                  fontSize: 12,
+                  fontWeight: FontWeight.w700,
+                  color: context.primaryFg,
+                ),
+              ),
+              Icon(
+                Icons.chevron_right_rounded,
+                size: 18,
+                color: context.primaryFg,
+              ),
             ],
           ),
       ],
@@ -880,7 +945,7 @@ class _ProposalRow extends StatelessWidget {
             onPressed: rejecting ? null : onAccept,
             style: FilledButton.styleFrom(
               backgroundColor: AppColors.primary,
-              foregroundColor: Colors.white,
+              foregroundColor: AppColors.onPrimary,
               padding: const EdgeInsets.symmetric(vertical: 10),
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(10),
@@ -906,20 +971,20 @@ class _ProposalStatusChip extends StatelessWidget {
   const _ProposalStatusChip({required this.status});
 
   Color get _c => switch (status.toUpperCase()) {
-        'PENDING' => AppColors.warning,
-        'ACCEPTED' => AppColors.info,
-        'REJECTED' => AppColors.error,
-        'WITHDRAWN' => AppColors.textDisabled,
-        _ => AppColors.textSecondary,
-      };
+    'PENDING' => AppColors.warning,
+    'ACCEPTED' => AppColors.info,
+    'REJECTED' => AppColors.error,
+    'WITHDRAWN' => AppColors.textDisabled,
+    _ => AppColors.textSecondary,
+  };
 
   String get _label => switch (status.toUpperCase()) {
-        'PENDING' => 'Pending',
-        'ACCEPTED' => 'Accepted',
-        'REJECTED' => 'Rejected',
-        'WITHDRAWN' => 'Withdrawn',
-        _ => status,
-      };
+    'PENDING' => 'Pending',
+    'ACCEPTED' => 'Accepted',
+    'REJECTED' => 'Rejected',
+    'WITHDRAWN' => 'Withdrawn',
+    _ => status,
+  };
 
   @override
   Widget build(BuildContext context) {

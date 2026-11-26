@@ -135,10 +135,11 @@ class _SearchScreenState extends State<SearchScreen> {
     return switch (scope) {
       // Search is country-based; city isn't supported server-side, so the
       // (deprecated) city scope falls back to a source-country search.
-      _SearchScope.sourceCountry || _SearchScope.sourceCity =>
-        repo.browseOfferRequests(sourceCountry: query),
-      _SearchScope.destinationCountry =>
-        repo.browseOfferRequests(destinationCountry: query),
+      _SearchScope.sourceCountry ||
+      _SearchScope.sourceCity => repo.browseOfferRequests(sourceCountry: query),
+      _SearchScope.destinationCountry => repo.browseOfferRequests(
+        destinationCountry: query,
+      ),
       // "Anywhere" — match the query against source OR destination country and
       // merge the unique results.
       _SearchScope.anywhere => _mergeUnique([
@@ -154,10 +155,11 @@ class _SearchScreenState extends State<SearchScreen> {
   ) async {
     final repo = context.read<OfferRepository>();
     return switch (scope) {
-      _SearchScope.sourceCountry || _SearchScope.sourceCity =>
-        repo.searchCarrierOffers(sourceCountry: query),
-      _SearchScope.destinationCountry =>
-        repo.searchCarrierOffers(destinationCountry: query),
+      _SearchScope.sourceCountry ||
+      _SearchScope.sourceCity => repo.searchCarrierOffers(sourceCountry: query),
+      _SearchScope.destinationCountry => repo.searchCarrierOffers(
+        destinationCountry: query,
+      ),
       _SearchScope.anywhere => _mergeUnique([
         repo.searchCarrierOffers(sourceCountry: query),
         repo.searchCarrierOffers(destinationCountry: query),
@@ -443,7 +445,7 @@ class _SearchScreenState extends State<SearchScreen> {
                           fontFamily: 'Manrope',
                           fontSize: 14,
                           fontWeight: FontWeight.w600,
-                          color: AppColors.primary,
+                          color: context.primaryFg,
                         ),
                       ),
                     ),
@@ -655,7 +657,7 @@ class _IdleSearchView extends StatelessWidget {
                       fontFamily: 'Manrope',
                       fontSize: 12,
                       fontWeight: FontWeight.w600,
-                      color: AppColors.primary,
+                      color: context.primaryFg,
                     ),
                   ),
                 ),
@@ -829,10 +831,10 @@ class _FilterSelector extends StatelessWidget {
                         ),
                       ),
                       const SizedBox(width: 8),
-                      const Icon(
+                      Icon(
                         Icons.keyboard_arrow_down_rounded,
                         size: 18,
-                        color: AppColors.primary,
+                        color: context.primaryFg,
                       ),
                     ],
                   ),
@@ -1023,7 +1025,7 @@ class _ScopeOptionTile extends StatelessWidget {
               child: Icon(
                 icon,
                 size: 18,
-                color: selected ? AppColors.primary : AppColors.info,
+                color: selected ? context.primaryFg : AppColors.info,
               ),
             ),
             const SizedBox(width: 12),
@@ -1060,7 +1062,7 @@ class _ScopeOptionTile extends StatelessWidget {
                   ? Icons.radio_button_checked_rounded
                   : Icons.radio_button_off_rounded,
               size: 20,
-              color: selected ? AppColors.primary : textSecondary,
+              color: selected ? context.primaryFg : textSecondary,
             ),
           ],
         ),

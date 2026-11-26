@@ -53,8 +53,7 @@ class CarrierAvatar extends StatelessWidget {
                   )
                 : null,
             image: (url != null && url.isNotEmpty)
-                ? DecorationImage(
-                    image: NetworkImage(url), fit: BoxFit.cover)
+                ? DecorationImage(image: NetworkImage(url), fit: BoxFit.cover)
                 : null,
             borderRadius: BorderRadius.circular(13),
           ),
@@ -125,12 +124,15 @@ class BrowseOfferCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final surface = isDark ? AppColors.darkSurface : Colors.white;
-    final textPrimary =
-        isDark ? AppColors.darkTextPrimary : AppColors.textPrimary;
-    final textSecondary =
-        isDark ? AppColors.darkTextSecondary : AppColors.textSecondary;
-    final textTertiary =
-        isDark ? AppColors.darkTextTertiary : AppColors.textTertiary;
+    final textPrimary = isDark
+        ? AppColors.darkTextPrimary
+        : AppColors.textPrimary;
+    final textSecondary = isDark
+        ? AppColors.darkTextSecondary
+        : AppColors.textSecondary;
+    final textTertiary = isDark
+        ? AppColors.darkTextTertiary
+        : AppColors.textTertiary;
 
     final name = offer.carrier?.displayName ?? 'Carrier';
     final rating = offer.carrier?.rating;
@@ -210,8 +212,11 @@ class BrowseOfferCard extends StatelessWidget {
                                     ),
                                   ),
                                   const SizedBox(width: 2),
-                                  const Icon(Icons.arrow_forward_ios_rounded,
-                                      size: 10, color: AppColors.info),
+                                  const Icon(
+                                    Icons.arrow_forward_ios_rounded,
+                                    size: 10,
+                                    color: AppColors.info,
+                                  ),
                                 ],
                               ),
                             ),
@@ -221,8 +226,11 @@ class BrowseOfferCard extends StatelessWidget {
                           const SizedBox(height: 4),
                           Row(
                             children: [
-                              const Icon(Icons.star_rounded,
-                                  color: Color(0xFFF6AD55), size: 13),
+                              const Icon(
+                                Icons.star_rounded,
+                                color: Color(0xFFF6AD55),
+                                size: 13,
+                              ),
                               const SizedBox(width: 3),
                               Text(
                                 rating.toStringAsFixed(1),
@@ -245,8 +253,10 @@ class BrowseOfferCard extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.fromLTRB(14, 0, 14, 0),
               child: Container(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 12,
+                  vertical: 6,
+                ),
                 decoration: BoxDecoration(
                   color: isDark ? AppColors.darkBackground : Colors.white,
                   borderRadius: BorderRadius.circular(12),
@@ -284,10 +294,13 @@ class BrowseOfferCard extends StatelessWidget {
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
                               _DottedLine(isDark: isDark),
-                              const Padding(
+                              Padding(
                                 padding: EdgeInsets.symmetric(horizontal: 4),
-                                child: Icon(Icons.flight_rounded,
-                                    size: 11, color: AppColors.primary),
+                                child: Icon(
+                                  Icons.flight_rounded,
+                                  size: 11,
+                                  color: context.primaryFg,
+                                ),
                               ),
                               _DottedLine(isDark: isDark),
                             ],
@@ -297,8 +310,11 @@ class BrowseOfferCard extends StatelessWidget {
                             Row(
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
-                                Icon(Icons.calendar_today_outlined,
-                                    size: 8, color: textTertiary),
+                                Icon(
+                                  Icons.calendar_today_outlined,
+                                  size: 8,
+                                  color: textTertiary,
+                                ),
                                 const SizedBox(width: 3),
                                 Text(
                                   date,
@@ -388,11 +404,14 @@ class BrowseOfferCard extends StatelessWidget {
                             ),
                             if (itemCount > 0) ...[
                               const SizedBox(width: 6),
-                              Text('·',
-                                  style: TextStyle(
-                                      fontFamily: 'Manrope',
-                                      fontSize: 11,
-                                      color: textTertiary)),
+                              Text(
+                                '·',
+                                style: TextStyle(
+                                  fontFamily: 'Manrope',
+                                  fontSize: 11,
+                                  color: textTertiary,
+                                ),
+                              ),
                               const SizedBox(width: 6),
                               Flexible(
                                 child: Text(
@@ -418,18 +437,20 @@ class BrowseOfferCard extends StatelessWidget {
                     },
                     child: Container(
                       padding: const EdgeInsets.symmetric(
-                          horizontal: 28, vertical: 9),
+                        horizontal: 28,
+                        vertical: 9,
+                      ),
                       decoration: BoxDecoration(
                         color: AppColors.primary.withValues(alpha: 0.14),
                         borderRadius: BorderRadius.circular(12),
                       ),
-                      child: const Text(
+                      child: Text(
                         'Match',
                         style: TextStyle(
                           fontFamily: 'Manrope',
                           fontSize: 13,
                           fontWeight: FontWeight.w700,
-                          color: AppColors.primary,
+                          color: context.primaryFg,
                           letterSpacing: -0.1,
                         ),
                       ),
@@ -461,8 +482,7 @@ class _DottedLine extends StatelessWidget {
             width: 4,
             height: 1.5,
             decoration: BoxDecoration(
-              color:
-                  isDark ? AppColors.darkBorder : const Color(0xFFD1D5DB),
+              color: isDark ? AppColors.darkBorder : const Color(0xFFD1D5DB),
               borderRadius: BorderRadius.circular(1),
             ),
           ),

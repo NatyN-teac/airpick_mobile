@@ -20,10 +20,12 @@ class LanguageScreen extends StatelessWidget {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final bg = isDark ? AppColors.darkBackground : AppColors.background;
     final cardBg = isDark ? AppColors.darkSurface : Colors.white;
-    final textPrimary =
-        isDark ? AppColors.darkTextPrimary : AppColors.textPrimary;
-    final textSecondary =
-        isDark ? AppColors.darkTextSecondary : AppColors.textSecondary;
+    final textPrimary = isDark
+        ? AppColors.darkTextPrimary
+        : AppColors.textPrimary;
+    final textSecondary = isDark
+        ? AppColors.darkTextSecondary
+        : AppColors.textSecondary;
 
     final l = l10n(context);
     return Scaffold(
@@ -60,9 +62,7 @@ class LanguageScreen extends StatelessWidget {
                   padding: const EdgeInsets.only(bottom: 12),
                   child: InkWell(
                     onTap: () {
-                      context
-                          .read<LocaleCubit>()
-                          .setLocale(Locale(lang.code));
+                      context.read<LocaleCubit>().setLocale(Locale(lang.code));
                       ScaffoldMessenger.of(context).showSnackBar(
                         SnackBar(
                           content: Text(lang.native),
@@ -87,8 +87,8 @@ class LanguageScreen extends StatelessWidget {
                           color: selected
                               ? AppColors.primary
                               : (isDark
-                                  ? AppColors.darkBorder
-                                  : AppColors.border),
+                                    ? AppColors.darkBorder
+                                    : AppColors.border),
                           width: selected ? 1.5 : 1,
                         ),
                       ),
@@ -105,7 +105,7 @@ class LanguageScreen extends StatelessWidget {
                                     fontSize: 16,
                                     fontWeight: FontWeight.w700,
                                     color: selected
-                                        ? AppColors.primary
+                                        ? context.primaryFg
                                         : textPrimary,
                                   ),
                                 ),
@@ -121,8 +121,11 @@ class LanguageScreen extends StatelessWidget {
                             ),
                           ),
                           if (selected)
-                            const Icon(Icons.check_circle_rounded,
-                                color: AppColors.primary, size: 22),
+                            Icon(
+                              Icons.check_circle_rounded,
+                              color: context.primaryFg,
+                              size: 22,
+                            ),
                         ],
                       ),
                     ),

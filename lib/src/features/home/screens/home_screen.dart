@@ -209,9 +209,10 @@ class _HomeViewState extends State<_HomeView> {
                   case 0: // Home
                     final mode = context.read<UserModeCubit>().state;
                     context.read<EngagementCubit>().load(force: true);
-                    context
-                        .read<DeliveryTrackCubit>()
-                        .load(mode: mode, force: true);
+                    context.read<DeliveryTrackCubit>().load(
+                      mode: mode,
+                      force: true,
+                    );
                   case 1: // Chat
                     context.read<ChatsListCubit>().reload();
                   case 3: // Alerts
@@ -483,8 +484,10 @@ class _HomeTabState extends State<_HomeTab> {
                               ),
                             )
                           else
-                            BlocBuilder<BrowseOfferRequestsCubit,
-                                BrowseOfferRequestsState>(
+                            BlocBuilder<
+                              BrowseOfferRequestsCubit,
+                              BrowseOfferRequestsState
+                            >(
                               builder: (context, reqState) => _SectionHeader(
                                 title: sectionTitle,
                                 isDark: isDark,
@@ -623,18 +626,18 @@ class _SectionHeader extends StatelessWidget {
                 children: [
                   Text(
                     l10n(context).seeAll,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontFamily: 'Manrope',
                       fontSize: 13,
                       fontWeight: FontWeight.w600,
-                      color: AppColors.primary,
+                      color: context.primaryFg,
                     ),
                   ),
                   const SizedBox(width: 2),
-                  const Icon(
+                  Icon(
                     Icons.arrow_forward_ios_rounded,
                     size: 11,
-                    color: AppColors.primary,
+                    color: context.primaryFg,
                   ),
                 ],
               ),
@@ -672,7 +675,11 @@ class _InDeliveryPreview extends StatelessWidget {
       child: ListView.separated(
         scrollDirection: Axis.horizontal,
         padding: const EdgeInsets.fromLTRB(
-            horizontalPadding, 2, horizontalPadding, 16),
+          horizontalPadding,
+          2,
+          horizontalPadding,
+          16,
+        ),
         itemCount: items.length,
         separatorBuilder: (context, _) => const SizedBox(width: 10),
         itemBuilder: (_, i) => DeliveryTrackCard(
@@ -851,16 +858,10 @@ class _EngagementTeaserState extends State<_EngagementTeaser>
                       width: 42,
                       height: 42,
                       decoration: BoxDecoration(
-                        color: accent.withValues(
-                          alpha: 0.10 + 0.08 * t,
-                        ),
+                        color: accent.withValues(alpha: 0.10 + 0.08 * t),
                         borderRadius: BorderRadius.circular(13),
                       ),
-                      child: Icon(
-                        Icons.bolt_rounded,
-                        size: 22,
-                        color: accent,
-                      ),
+                      child: Icon(Icons.bolt_rounded, size: 22, color: accent),
                     );
                   },
                 ),

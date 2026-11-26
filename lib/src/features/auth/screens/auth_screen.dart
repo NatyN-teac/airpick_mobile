@@ -215,7 +215,6 @@ class _GoogleIcon extends StatelessWidget {
 }
 
 class _TermsText extends StatelessWidget {
-
   @override
   Widget build(BuildContext context) {
     const style = TextStyle(
@@ -224,10 +223,10 @@ class _TermsText extends StatelessWidget {
       color: AppColors.textTertiary,
       height: 1.6,
     );
-    const linkStyle = TextStyle(
+    final linkStyle = TextStyle(
       fontFamily: 'Manrope',
       fontSize: 12,
-      color: AppColors.primary,
+      color: context.primaryFg,
       fontWeight: FontWeight.w600,
       height: 1.6,
     );

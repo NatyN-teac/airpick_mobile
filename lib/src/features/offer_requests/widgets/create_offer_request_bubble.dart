@@ -32,10 +32,7 @@ Future<void> showCreateOfferRequestBubble(
         offerRequests: offerRequests,
         countries: countries,
       )..init(existing: existing),
-      child: _OfferRequestContent(
-        onDismiss: dismiss,
-        onSaved: onSaved,
-      ),
+      child: _OfferRequestContent(onDismiss: dismiss, onSaved: onSaved),
     ),
   );
 }
@@ -46,19 +43,18 @@ class _OfferRequestContent extends StatelessWidget {
   final VoidCallback onDismiss;
   final ValueChanged<OfferRequestResponse> onSaved;
 
-  const _OfferRequestContent({
-    required this.onDismiss,
-    required this.onSaved,
-  });
+  const _OfferRequestContent({required this.onDismiss, required this.onSaved});
 
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final bg = isDark ? AppColors.darkSurface : Colors.white;
-    final textPrimary =
-        isDark ? AppColors.darkTextPrimary : AppColors.textPrimary;
-    final textSecondary =
-        isDark ? AppColors.darkTextSecondary : AppColors.textSecondary;
+    final textPrimary = isDark
+        ? AppColors.darkTextPrimary
+        : AppColors.textPrimary;
+    final textSecondary = isDark
+        ? AppColors.darkTextSecondary
+        : AppColors.textSecondary;
 
     return BlocListener<CreateOfferRequestCubit, CreateOfferRequestState>(
       listenWhen: (prev, curr) => curr.created && !prev.created,
@@ -86,7 +82,9 @@ class _OfferRequestContent extends StatelessWidget {
                     key: const ValueKey('success'),
                     isDark: isDark,
                     onDismiss: onDismiss,
-                    title: state.isEditing ? 'Request Updated!' : 'Request Sent!',
+                    title: state.isEditing
+                        ? 'Request Updated!'
+                        : 'Request Sent!',
                     subtitle: state.isEditing
                         ? 'Your changes have been saved.'
                         : 'Carriers near your route will see your request.',
@@ -116,8 +114,11 @@ class _OfferRequestContent extends StatelessWidget {
                                 color: AppColors.info.withValues(alpha: 0.1),
                                 borderRadius: BorderRadius.circular(9),
                               ),
-                              child: const Icon(Icons.inventory_2_rounded,
-                                  size: 16, color: AppColors.info),
+                              child: const Icon(
+                                Icons.inventory_2_rounded,
+                                size: 16,
+                                color: AppColors.info,
+                              ),
                             ),
                             const SizedBox(width: 10),
                             Column(
@@ -150,9 +151,7 @@ class _OfferRequestContent extends StatelessWidget {
                           ],
                         ),
                       ),
-                      Expanded(
-                        child: _OfferRequestForm(isDark: isDark),
-                      ),
+                      Expanded(child: _OfferRequestForm(isDark: isDark)),
                     ],
                   ),
           );
@@ -177,7 +176,11 @@ class _OfferRequestForm extends StatelessWidget {
         return SingleChildScrollView(
           keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
           padding: EdgeInsets.fromLTRB(
-              18, 14, 18, 18 + MediaQuery.of(context).viewInsets.bottom),
+            18,
+            14,
+            18,
+            18 + MediaQuery.of(context).viewInsets.bottom,
+          ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -225,11 +228,11 @@ class _OfferRequestForm extends StatelessWidget {
                 onTap: () async {
                   final picked = await showDatePicker(
                     context: context,
-                    initialDate: state.preferredDate ??
+                    initialDate:
+                        state.preferredDate ??
                         DateTime.now().add(const Duration(days: 1)),
                     firstDate: DateTime.now(),
-                    lastDate:
-                        DateTime.now().add(const Duration(days: 365)),
+                    lastDate: DateTime.now().add(const Duration(days: 365)),
                   );
                   if (picked != null) cubit.setPreferredDate(picked);
                 },
@@ -259,18 +262,19 @@ class _OfferRequestForm extends StatelessWidget {
               // ── Items ─────────────────────────────────────────────
               Row(
                 children: [
-                  Expanded(
-                    child: _Label('Items to deliver', isDark: isDark),
-                  ),
+                  Expanded(child: _Label('Items to deliver', isDark: isDark)),
                   GestureDetector(
                     onTap: () async {
                       final selected = await _pickItems(context, cubit);
                       if (selected.isNotEmpty) cubit.addItems(selected);
                     },
-                    child: const Row(
+                    child: Row(
                       children: [
-                        Icon(Icons.add_circle_outline_rounded,
-                            size: 14, color: AppColors.primary),
+                        Icon(
+                          Icons.add_circle_outline_rounded,
+                          size: 14,
+                          color: context.primaryFg,
+                        ),
                         SizedBox(width: 4),
                         Text(
                           'Add Item',
@@ -278,7 +282,7 @@ class _OfferRequestForm extends StatelessWidget {
                             fontFamily: 'Manrope',
                             fontSize: 12,
                             fontWeight: FontWeight.w600,
-                            color: AppColors.primary,
+                            color: context.primaryFg,
                           ),
                         ),
                       ],
@@ -333,9 +337,10 @@ class _OfferRequestForm extends StatelessWidget {
                   child: Text(
                     state.error!,
                     style: const TextStyle(
-                        fontFamily: 'Manrope',
-                        fontSize: 12,
-                        color: AppColors.error),
+                      fontFamily: 'Manrope',
+                      fontSize: 12,
+                      color: AppColors.error,
+                    ),
                   ),
                 ),
 
@@ -355,13 +360,14 @@ class _OfferRequestForm extends StatelessWidget {
                   child: Container(
                     padding: const EdgeInsets.symmetric(vertical: 14),
                     decoration: BoxDecoration(
-                      gradient:
-                          state.isValid ? AppColors.primaryGradient : null,
+                      gradient: state.isValid
+                          ? AppColors.primaryGradient
+                          : null,
                       color: state.isValid
                           ? null
                           : (isDark
-                              ? AppColors.darkBorder
-                              : const Color(0xFFE2E8F0)),
+                                ? AppColors.darkBorder
+                                : const Color(0xFFE2E8F0)),
                       borderRadius: BorderRadius.circular(14),
                     ),
                     child: state.submitting
@@ -370,20 +376,20 @@ class _OfferRequestForm extends StatelessWidget {
                               width: 18,
                               height: 18,
                               child: CircularProgressIndicator(
-                                  strokeWidth: 2, color: Colors.white),
+                                strokeWidth: 2,
+                                color: AppColors.onPrimary,
+                              ),
                             ),
                           )
                         : Text(
-                            state.isEditing
-                                ? 'Save Changes'
-                                : 'Send Request',
+                            state.isEditing ? 'Save Changes' : 'Send Request',
                             textAlign: TextAlign.center,
                             style: TextStyle(
                               fontFamily: 'Manrope',
                               fontSize: 14,
                               fontWeight: FontWeight.w700,
                               color: state.isValid
-                                  ? Colors.white
+                                  ? AppColors.onPrimary
                                   : AppColors.textDisabled,
                             ),
                           ),
@@ -424,17 +430,15 @@ class _Label extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Text(
-        text,
-        style: TextStyle(
-          fontFamily: 'Manrope',
-          fontSize: 11,
-          fontWeight: FontWeight.w700,
-          letterSpacing: 0.3,
-          color: isDark
-              ? AppColors.darkTextSecondary
-              : AppColors.textSecondary,
-        ),
-      );
+    text,
+    style: TextStyle(
+      fontFamily: 'Manrope',
+      fontSize: 11,
+      fontWeight: FontWeight.w700,
+      letterSpacing: 0.3,
+      color: isDark ? AppColors.darkTextSecondary : AppColors.textSecondary,
+    ),
+  );
 }
 
 class _Field extends StatefulWidget {
@@ -486,37 +490,40 @@ class _FieldState extends State<_Field> {
     final isDark = widget.isDark;
     final surface = isDark ? AppColors.darkBackground : AppColors.surface;
     final border = isDark ? AppColors.darkBorder : AppColors.border;
-    final textPrimary =
-        isDark ? AppColors.darkTextPrimary : AppColors.textPrimary;
+    final textPrimary = isDark
+        ? AppColors.darkTextPrimary
+        : AppColors.textPrimary;
 
     return TextField(
       controller: _controller,
       onChanged: widget.onChanged,
       maxLines: widget.maxLines,
-      style: TextStyle(
-          fontFamily: 'Manrope', fontSize: 13, color: textPrimary),
+      style: TextStyle(fontFamily: 'Manrope', fontSize: 13, color: textPrimary),
       decoration: InputDecoration(
         hintText: widget.hint,
         hintStyle: TextStyle(
-            fontFamily: 'Manrope',
-            fontSize: 13,
-            color: isDark
-                ? AppColors.darkTextTertiary
-                : AppColors.textTertiary),
+          fontFamily: 'Manrope',
+          fontSize: 13,
+          color: isDark ? AppColors.darkTextTertiary : AppColors.textTertiary,
+        ),
         filled: true,
         fillColor: surface,
-        contentPadding:
-            const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+        contentPadding: const EdgeInsets.symmetric(
+          horizontal: 12,
+          vertical: 10,
+        ),
         border: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(10),
-            borderSide: BorderSide(color: border)),
+          borderRadius: BorderRadius.circular(10),
+          borderSide: BorderSide(color: border),
+        ),
         enabledBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(10),
-            borderSide: BorderSide(color: border)),
+          borderRadius: BorderRadius.circular(10),
+          borderSide: BorderSide(color: border),
+        ),
         focusedBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(10),
-            borderSide:
-                const BorderSide(color: AppColors.primary, width: 1.5)),
+          borderRadius: BorderRadius.circular(10),
+          borderSide: const BorderSide(color: AppColors.primary, width: 1.5),
+        ),
       ),
     );
   }
@@ -527,8 +534,11 @@ class _DateTile extends StatelessWidget {
   final DateTime? value;
   final VoidCallback onTap;
 
-  const _DateTile(
-      {required this.isDark, required this.value, required this.onTap});
+  const _DateTile({
+    required this.isDark,
+    required this.value,
+    required this.onTap,
+  });
 
   String get _display {
     if (value == null) return 'Select date';
@@ -539,10 +549,12 @@ class _DateTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final surface = isDark ? AppColors.darkBackground : AppColors.surface;
     final border = isDark ? AppColors.darkBorder : AppColors.border;
-    final textPrimary =
-        isDark ? AppColors.darkTextPrimary : AppColors.textPrimary;
-    final textTertiary =
-        isDark ? AppColors.darkTextTertiary : AppColors.textTertiary;
+    final textPrimary = isDark
+        ? AppColors.darkTextPrimary
+        : AppColors.textPrimary;
+    final textTertiary = isDark
+        ? AppColors.darkTextTertiary
+        : AppColors.textTertiary;
 
     return GestureDetector(
       onTap: onTap,
@@ -553,14 +565,17 @@ class _DateTile extends StatelessWidget {
           color: surface,
           borderRadius: BorderRadius.circular(10),
           border: Border.all(
-              color: value != null ? AppColors.primary : border,
-              width: value != null ? 1.5 : 1.0),
+            color: value != null ? AppColors.primary : border,
+            width: value != null ? 1.5 : 1.0,
+          ),
         ),
         child: Row(
           children: [
-            Icon(Icons.calendar_today_outlined,
-                size: 14,
-                color: value != null ? AppColors.primary : textTertiary),
+            Icon(
+              Icons.calendar_today_outlined,
+              size: 14,
+              color: value != null ? context.primaryFg : textTertiary,
+            ),
             const SizedBox(width: 8),
             Text(
               _display,
@@ -596,44 +611,57 @@ class _DropdownField<T> extends StatelessWidget {
   Widget build(BuildContext context) {
     final surface = isDark ? AppColors.darkBackground : AppColors.surface;
     final border = isDark ? AppColors.darkBorder : AppColors.border;
-    final textPrimary =
-        isDark ? AppColors.darkTextPrimary : AppColors.textPrimary;
-    final textSecondary =
-        isDark ? AppColors.darkTextSecondary : AppColors.textSecondary;
+    final textPrimary = isDark
+        ? AppColors.darkTextPrimary
+        : AppColors.textPrimary;
+    final textSecondary = isDark
+        ? AppColors.darkTextSecondary
+        : AppColors.textSecondary;
 
     return DropdownButtonFormField<T>(
       key: ValueKey(value),
       initialValue: value,
-      style: TextStyle(
-          fontFamily: 'Manrope', fontSize: 13, color: textPrimary),
+      style: TextStyle(fontFamily: 'Manrope', fontSize: 13, color: textPrimary),
       dropdownColor: isDark ? AppColors.darkSurface : Colors.white,
-      icon: Icon(Icons.keyboard_arrow_down_rounded,
-          size: 18, color: textSecondary),
+      icon: Icon(
+        Icons.keyboard_arrow_down_rounded,
+        size: 18,
+        color: textSecondary,
+      ),
       decoration: InputDecoration(
         filled: true,
         fillColor: surface,
-        contentPadding:
-            const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+        contentPadding: const EdgeInsets.symmetric(
+          horizontal: 12,
+          vertical: 10,
+        ),
         border: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(10),
-            borderSide: BorderSide(color: border)),
+          borderRadius: BorderRadius.circular(10),
+          borderSide: BorderSide(color: border),
+        ),
         enabledBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(10),
-            borderSide: BorderSide(color: border)),
+          borderRadius: BorderRadius.circular(10),
+          borderSide: BorderSide(color: border),
+        ),
         focusedBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(10),
-            borderSide:
-                const BorderSide(color: AppColors.primary, width: 1.5)),
+          borderRadius: BorderRadius.circular(10),
+          borderSide: const BorderSide(color: AppColors.primary, width: 1.5),
+        ),
       ),
       items: options
-          .map((o) => DropdownMenuItem<T>(
-                value: o,
-                child: Text(label(o),
-                    style: TextStyle(
-                        fontFamily: 'Manrope',
-                        fontSize: 13,
-                        color: textPrimary)),
-              ))
+          .map(
+            (o) => DropdownMenuItem<T>(
+              value: o,
+              child: Text(
+                label(o),
+                style: TextStyle(
+                  fontFamily: 'Manrope',
+                  fontSize: 13,
+                  color: textPrimary,
+                ),
+              ),
+            ),
+          )
           .toList(),
       onChanged: (v) {
         if (v != null) onChanged(v);
@@ -657,19 +685,19 @@ class _PartialToggle extends StatelessWidget {
   Widget build(BuildContext context) {
     final surface = isDark ? AppColors.darkBackground : AppColors.surface;
     final border = isDark ? AppColors.darkBorder : AppColors.border;
-    final textPrimary =
-        isDark ? AppColors.darkTextPrimary : AppColors.textPrimary;
-    final textSecondary =
-        isDark ? AppColors.darkTextSecondary : AppColors.textSecondary;
+    final textPrimary = isDark
+        ? AppColors.darkTextPrimary
+        : AppColors.textPrimary;
+    final textSecondary = isDark
+        ? AppColors.darkTextSecondary
+        : AppColors.textSecondary;
 
     return GestureDetector(
       onTap: onToggle,
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
         decoration: BoxDecoration(
-          color: value
-              ? AppColors.info.withValues(alpha: 0.07)
-              : surface,
+          color: value ? AppColors.info.withValues(alpha: 0.07) : surface,
           borderRadius: BorderRadius.circular(10),
           border: Border.all(
             color: value ? AppColors.info : border,
@@ -707,7 +735,9 @@ class _PartialToggle extends StatelessWidget {
               width: 40,
               height: 22,
               decoration: BoxDecoration(
-                color: value ? AppColors.info : (isDark ? AppColors.darkBorder : AppColors.border),
+                color: value
+                    ? AppColors.info
+                    : (isDark ? AppColors.darkBorder : AppColors.border),
                 borderRadius: BorderRadius.circular(11),
               ),
               child: AnimatedAlign(
@@ -750,10 +780,12 @@ class _ItemDraftRow extends StatelessWidget {
     final border = draft.quantity > 0
         ? (isDark ? AppColors.darkBorder : AppColors.border)
         : AppColors.error.withValues(alpha: 0.5);
-    final textPrimary =
-        isDark ? AppColors.darkTextPrimary : AppColors.textPrimary;
-    final textSecondary =
-        isDark ? AppColors.darkTextSecondary : AppColors.textSecondary;
+    final textPrimary = isDark
+        ? AppColors.darkTextPrimary
+        : AppColors.textPrimary;
+    final textSecondary = isDark
+        ? AppColors.darkTextSecondary
+        : AppColors.textSecondary;
 
     return Container(
       padding: const EdgeInsets.all(10),
@@ -802,15 +834,14 @@ class _ItemDraftRow extends StatelessWidget {
                     color: isDark ? AppColors.darkSurface : Colors.white,
                     borderRadius: BorderRadius.circular(8),
                     border: Border.all(
-                        color: isDark
-                            ? AppColors.darkBorder
-                            : AppColors.border),
+                      color: isDark ? AppColors.darkBorder : AppColors.border,
+                    ),
                   ),
                   child: Icon(
                     Icons.remove_rounded,
                     size: 14,
                     color: draft.quantity > 1
-                        ? AppColors.primary
+                        ? context.primaryFg
                         : AppColors.textDisabled,
                   ),
                 ),
@@ -837,12 +868,14 @@ class _ItemDraftRow extends StatelessWidget {
                     color: isDark ? AppColors.darkSurface : Colors.white,
                     borderRadius: BorderRadius.circular(8),
                     border: Border.all(
-                        color: isDark
-                            ? AppColors.darkBorder
-                            : AppColors.border),
+                      color: isDark ? AppColors.darkBorder : AppColors.border,
+                    ),
                   ),
-                  child: const Icon(Icons.add_rounded,
-                      size: 14, color: AppColors.primary),
+                  child: Icon(
+                    Icons.add_rounded,
+                    size: 14,
+                    color: context.primaryFg,
+                  ),
                 ),
               ),
             ],
@@ -850,8 +883,11 @@ class _ItemDraftRow extends StatelessWidget {
           const SizedBox(width: 8),
           GestureDetector(
             onTap: onRemove,
-            child: const Icon(Icons.close_rounded,
-                size: 16, color: AppColors.error),
+            child: const Icon(
+              Icons.close_rounded,
+              size: 16,
+              color: AppColors.error,
+            ),
           ),
         ],
       ),

@@ -44,12 +44,15 @@ class CountryPickerField extends StatelessWidget {
   Widget build(BuildContext context) {
     final surface = isDark ? AppColors.darkBackground : AppColors.surface;
     final border = isDark ? AppColors.darkBorder : AppColors.border;
-    final textPrimary =
-        isDark ? AppColors.darkTextPrimary : AppColors.textPrimary;
-    final textSecondary =
-        isDark ? AppColors.darkTextSecondary : AppColors.textSecondary;
-    final textTertiary =
-        isDark ? AppColors.darkTextTertiary : AppColors.textTertiary;
+    final textPrimary = isDark
+        ? AppColors.darkTextPrimary
+        : AppColors.textPrimary;
+    final textSecondary = isDark
+        ? AppColors.darkTextSecondary
+        : AppColors.textSecondary;
+    final textTertiary = isDark
+        ? AppColors.darkTextTertiary
+        : AppColors.textTertiary;
     final country = selected;
     final hasValue = country != null;
 
@@ -191,10 +194,12 @@ class _CountryPickerSheetState extends State<_CountryPickerSheet> {
       _visible = q.isEmpty
           ? _all
           : _all
-              .where((c) =>
-                  c.name.toLowerCase().contains(q) ||
-                  c.countryCode.toLowerCase() == q)
-              .toList();
+                .where(
+                  (c) =>
+                      c.name.toLowerCase().contains(q) ||
+                      c.countryCode.toLowerCase() == q,
+                )
+                .toList();
     });
     if (_scroll.hasClients) _scroll.jumpTo(0);
   }
@@ -206,10 +211,12 @@ class _CountryPickerSheetState extends State<_CountryPickerSheet> {
     final media = MediaQuery.of(context);
     final border = isDark ? AppColors.darkBorder : AppColors.border;
     final surface = isDark ? AppColors.darkBackground : AppColors.surface;
-    final textPrimary =
-        isDark ? AppColors.darkTextPrimary : AppColors.textPrimary;
-    final textTertiary =
-        isDark ? AppColors.darkTextTertiary : AppColors.textTertiary;
+    final textPrimary = isDark
+        ? AppColors.darkTextPrimary
+        : AppColors.textPrimary;
+    final textTertiary = isDark
+        ? AppColors.darkTextTertiary
+        : AppColors.textTertiary;
 
     return SizedBox(
       height: media.size.height * 0.85,
@@ -266,12 +273,17 @@ class _CountryPickerSheetState extends State<_CountryPickerSheet> {
                   fontSize: 13,
                   color: textTertiary,
                 ),
-                prefixIcon:
-                    Icon(Icons.search_rounded, size: 18, color: textTertiary),
+                prefixIcon: Icon(
+                  Icons.search_rounded,
+                  size: 18,
+                  color: textTertiary,
+                ),
                 filled: true,
                 fillColor: surface,
-                contentPadding:
-                    const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+                contentPadding: const EdgeInsets.symmetric(
+                  horizontal: 12,
+                  vertical: 10,
+                ),
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(10),
                   borderSide: BorderSide(color: border),
@@ -282,8 +294,10 @@ class _CountryPickerSheetState extends State<_CountryPickerSheet> {
                 ),
                 focusedBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(10),
-                  borderSide:
-                      const BorderSide(color: AppColors.primary, width: 1.5),
+                  borderSide: const BorderSide(
+                    color: AppColors.primary,
+                    width: 1.5,
+                  ),
                 ),
               ),
             ),
@@ -340,10 +354,10 @@ class _CountryPickerSheetState extends State<_CountryPickerSheet> {
                                 ),
                               ),
                               if (isSel)
-                                const Icon(
+                                Icon(
                                   Icons.check_rounded,
                                   size: 18,
-                                  color: AppColors.primary,
+                                  color: context.primaryFg,
                                 ),
                             ],
                           ),

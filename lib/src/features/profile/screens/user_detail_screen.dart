@@ -838,7 +838,7 @@ class _SaveBar extends StatelessWidget {
                         height: 22,
                         child: CircularProgressIndicator(
                           strokeWidth: 2,
-                          color: Colors.white,
+                          color: AppColors.onPrimary,
                         ),
                       )
                     : Text(
@@ -848,7 +848,7 @@ class _SaveBar extends StatelessWidget {
                           fontSize: 15,
                           fontWeight: FontWeight.w800,
                           color: enabled
-                              ? Colors.white
+                              ? AppColors.onPrimary
                               : (isDark
                                     ? AppColors.darkTextTertiary
                                     : AppColors.textTertiary),

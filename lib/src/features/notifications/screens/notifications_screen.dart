@@ -127,19 +127,19 @@ class NotificationsScreen extends StatelessWidget {
                         child: Row(
                           mainAxisSize: MainAxisSize.min,
                           children: [
-                            const Icon(
+                            Icon(
                               Icons.done_all_rounded,
                               size: 14,
-                              color: AppColors.primary,
+                              color: context.primaryFg,
                             ),
                             const SizedBox(width: 5),
                             Text(
                               l.markAllRead,
-                              style: const TextStyle(
+                              style: TextStyle(
                                 fontFamily: 'Manrope',
                                 fontSize: 11,
                                 fontWeight: FontWeight.w700,
-                                color: AppColors.primary,
+                                color: context.primaryFg,
                               ),
                             ),
                           ],
@@ -208,7 +208,7 @@ class _SectionLabel extends StatelessWidget {
               fontWeight: FontWeight.w800,
               letterSpacing: 1.0,
               color: accent
-                  ? AppColors.primary
+                  ? context.primaryFg
                   : (isDark
                         ? AppColors.darkTextTertiary
                         : AppColors.textTertiary),

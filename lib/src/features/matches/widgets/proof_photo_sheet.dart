@@ -213,7 +213,7 @@ class _ProofPhotoSheetState extends State<ProofPhotoSheet> {
                   fontFamily: 'Manrope',
                   fontSize: 15,
                   fontWeight: FontWeight.w800,
-                  color: Colors.white,
+                  color: AppColors.onPrimary,
                 ),
               ),
             ),

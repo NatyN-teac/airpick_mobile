@@ -13,10 +13,12 @@ class ProfileHeaderCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    final textPrimary =
-        isDark ? AppColors.darkTextPrimary : AppColors.textPrimary;
-    final textSecondary =
-        isDark ? AppColors.darkTextSecondary : AppColors.textSecondary;
+    final textPrimary = isDark
+        ? AppColors.darkTextPrimary
+        : AppColors.textPrimary;
+    final textSecondary = isDark
+        ? AppColors.darkTextSecondary
+        : AppColors.textSecondary;
 
     return BlocBuilder<CurrentUserCubit, ProfileSnapshot?>(
       builder: (context, profile) {
@@ -37,8 +39,11 @@ class ProfileHeaderCard extends StatelessWidget {
                         shape: BoxShape.circle,
                         color: AppColors.primary.withValues(alpha: 0.1),
                       ),
-                      child: const Icon(Icons.person_outline_rounded,
-                          color: AppColors.primary, size: 32),
+                      child: Icon(
+                        Icons.person_outline_rounded,
+                        color: context.primaryFg,
+                        size: 32,
+                      ),
                     ),
                   const SizedBox(width: 16),
                   Expanded(
@@ -82,8 +87,8 @@ class ProfileHeaderCard extends StatelessWidget {
                             color: (profile?.isVerified ?? false)
                                 ? AppColors.success
                                 : (isDark
-                                    ? AppColors.darkTextSecondary
-                                    : AppColors.textTertiary),
+                                      ? AppColors.darkTextSecondary
+                                      : AppColors.textTertiary),
                           ),
                         ),
                       ],

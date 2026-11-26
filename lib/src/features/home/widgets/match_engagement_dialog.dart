@@ -15,7 +15,8 @@ class MatchEngagementDialog {
     final engagementCubit = context.read<EngagementCubit>();
     // Accept/Reject is a carrier-only action; the engagement response mode tells
     // us the viewer's role for these matches.
-    final isCarrier = (engagementCubit.state.mode ?? '').toUpperCase() == 'CARRIER';
+    final isCarrier =
+        (engagementCubit.state.mode ?? '').toUpperCase() == 'CARRIER';
     return showDialog<void>(
       context: context,
       barrierDismissible: true,
@@ -86,7 +87,10 @@ class _MatchEngagementDialogBodyState
 
     setState(() => _busyAction = 'reject');
     try {
-      await context.read<EngagementCubit>().rejectMatch(widget.match!.id, reason);
+      await context.read<EngagementCubit>().rejectMatch(
+        widget.match!.id,
+        reason,
+      );
       if (!mounted) return;
       Navigator.of(context).pop();
       _snack('Match rejected');
@@ -104,15 +108,17 @@ class _MatchEngagementDialogBodyState
       context: context,
       builder: (ctx) {
         final isDark = Theme.of(ctx).brightness == Brightness.dark;
-        final textPrimary =
-            isDark ? AppColors.darkTextPrimary : AppColors.textPrimary;
+        final textPrimary = isDark
+            ? AppColors.darkTextPrimary
+            : AppColors.textPrimary;
         return StatefulBuilder(
           builder: (ctx, setLocal) {
             final canSubmit = controller.text.trim().isNotEmpty;
             return AlertDialog(
               backgroundColor: isDark ? AppColors.darkSurface : Colors.white,
               shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(18)),
+                borderRadius: BorderRadius.circular(18),
+              ),
               title: Text(
                 'Reject match?',
                 style: TextStyle(
@@ -144,8 +150,10 @@ class _MatchEngagementDialogBodyState
               actions: [
                 TextButton(
                   onPressed: () => Navigator.of(ctx).pop(),
-                  child: const Text('Cancel',
-                      style: TextStyle(fontFamily: 'Manrope')),
+                  child: const Text(
+                    'Cancel',
+                    style: TextStyle(fontFamily: 'Manrope'),
+                  ),
                 ),
                 TextButton(
                   onPressed: canSubmit
@@ -155,7 +163,9 @@ class _MatchEngagementDialogBodyState
                     'Reject',
                     style: TextStyle(
                       fontFamily: 'Manrope',
-                      color: canSubmit ? AppColors.error : AppColors.textDisabled,
+                      color: canSubmit
+                          ? AppColors.error
+                          : AppColors.textDisabled,
                       fontWeight: FontWeight.w700,
                     ),
                   ),
@@ -177,12 +187,14 @@ class _MatchEngagementDialogBodyState
       context: context,
       builder: (ctx) {
         final isDark = Theme.of(ctx).brightness == Brightness.dark;
-        final textPrimary =
-            isDark ? AppColors.darkTextPrimary : AppColors.textPrimary;
+        final textPrimary = isDark
+            ? AppColors.darkTextPrimary
+            : AppColors.textPrimary;
         return AlertDialog(
           backgroundColor: isDark ? AppColors.darkSurface : Colors.white,
-          shape:
-              RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(18),
+          ),
           title: Text(
             title,
             style: TextStyle(
@@ -194,21 +206,26 @@ class _MatchEngagementDialogBodyState
           content: Text(
             message,
             style: const TextStyle(
-                fontFamily: 'Manrope', fontSize: 13, height: 1.5),
+              fontFamily: 'Manrope',
+              fontSize: 13,
+              height: 1.5,
+            ),
           ),
           actions: [
             TextButton(
               onPressed: () => Navigator.of(ctx).pop(false),
-              child: const Text('Cancel',
-                  style: TextStyle(fontFamily: 'Manrope')),
+              child: const Text(
+                'Cancel',
+                style: TextStyle(fontFamily: 'Manrope'),
+              ),
             ),
             TextButton(
               onPressed: () => Navigator.of(ctx).pop(true),
               child: Text(
                 confirmLabel,
-                style: const TextStyle(
+                style: TextStyle(
                   fontFamily: 'Manrope',
-                  color: AppColors.primary,
+                  color: context.primaryFg,
                   fontWeight: FontWeight.w700,
                 ),
               ),
@@ -234,10 +251,12 @@ class _MatchEngagementDialogBodyState
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final bg = isDark ? AppColors.darkSurface : Colors.white;
-    final textPrimary =
-        isDark ? AppColors.darkTextPrimary : AppColors.textPrimary;
-    final textSecondary =
-        isDark ? AppColors.darkTextSecondary : AppColors.textSecondary;
+    final textPrimary = isDark
+        ? AppColors.darkTextPrimary
+        : AppColors.textPrimary;
+    final textSecondary = isDark
+        ? AppColors.darkTextSecondary
+        : AppColors.textSecondary;
     final item = widget.item;
     final match = widget.match;
     final isBusy = _busyAction != null;
@@ -258,8 +277,11 @@ class _MatchEngagementDialogBodyState
                 color: AppColors.success.withValues(alpha: 0.12),
                 shape: BoxShape.circle,
               ),
-              child: const Icon(Icons.handshake_outlined,
-                  color: AppColors.success, size: 28),
+              child: const Icon(
+                Icons.handshake_outlined,
+                color: AppColors.success,
+                size: 28,
+              ),
             ),
             const SizedBox(height: 14),
             Text(
@@ -362,9 +384,11 @@ class _MatchEngagementDialogBodyState
                       style: OutlinedButton.styleFrom(
                         foregroundColor: AppColors.error,
                         side: BorderSide(
-                            color: AppColors.error.withValues(alpha: 0.45)),
+                          color: AppColors.error.withValues(alpha: 0.45),
+                        ),
                         shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(14)),
+                          borderRadius: BorderRadius.circular(14),
+                        ),
                         minimumSize: const Size(0, 48),
                       ),
                       child: _busyAction == 'reject'
@@ -388,10 +412,11 @@ class _MatchEngagementDialogBodyState
                       onPressed: isBusy ? null : _accept,
                       style: ElevatedButton.styleFrom(
                         backgroundColor: AppColors.primary,
-                        foregroundColor: Colors.white,
+                        foregroundColor: AppColors.onPrimary,
                         elevation: 0,
                         shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(14)),
+                          borderRadius: BorderRadius.circular(14),
+                        ),
                         minimumSize: const Size(0, 48),
                       ),
                       child: _busyAction == 'accept'
@@ -400,7 +425,7 @@ class _MatchEngagementDialogBodyState
                               height: 20,
                               child: CircularProgressIndicator(
                                 strokeWidth: 2,
-                                color: Colors.white,
+                                color: AppColors.onPrimary,
                               ),
                             )
                           : const Text(
@@ -418,10 +443,7 @@ class _MatchEngagementDialogBodyState
               onPressed: isBusy ? null : () => Navigator.of(context).pop(),
               child: Text(
                 'Close',
-                style: TextStyle(
-                  fontFamily: 'Manrope',
-                  color: textSecondary,
-                ),
+                style: TextStyle(fontFamily: 'Manrope', color: textSecondary),
               ),
             ),
           ],

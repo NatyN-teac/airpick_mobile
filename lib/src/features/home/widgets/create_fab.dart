@@ -66,7 +66,11 @@ class _CreateFabState extends State<CreateFab>
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              const Icon(CupertinoIcons.add, color: Colors.white, size: 20),
+              const Icon(
+                CupertinoIcons.add,
+                color: AppColors.onPrimary,
+                size: 20,
+              ),
               const SizedBox(width: 8),
               Text(
                 widget.label,
@@ -74,7 +78,7 @@ class _CreateFabState extends State<CreateFab>
                   fontFamily: 'Manrope',
                   fontSize: 14,
                   fontWeight: FontWeight.w700,
-                  color: Colors.white,
+                  color: AppColors.onPrimary,
                 ),
               ),
             ],

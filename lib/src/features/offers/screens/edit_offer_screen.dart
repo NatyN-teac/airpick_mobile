@@ -9,9 +9,9 @@ import '../models/offer_response.dart';
 import '../repository/offer_repository.dart';
 
 void openEditOffer(BuildContext context, OfferResponse offer) {
-  Navigator.of(context).push(
-    MaterialPageRoute(builder: (_) => EditOfferScreen(offer: offer)),
-  );
+  Navigator.of(
+    context,
+  ).push(MaterialPageRoute(builder: (_) => EditOfferScreen(offer: offer)));
 }
 
 class EditOfferScreen extends StatefulWidget {
@@ -23,16 +23,20 @@ class EditOfferScreen extends StatefulWidget {
 }
 
 class _EditOfferScreenState extends State<EditOfferScreen> {
-  late final TextEditingController _pickup =
-      TextEditingController(text: widget.offer.pickupArea);
-  late final TextEditingController _delivery =
-      TextEditingController(text: widget.offer.deliveryArea);
+  late final TextEditingController _pickup = TextEditingController(
+    text: widget.offer.pickupArea,
+  );
+  late final TextEditingController _delivery = TextEditingController(
+    text: widget.offer.deliveryArea,
+  );
   late final TextEditingController _discount = TextEditingController(
-      text: (widget.offer.discount != null && widget.offer.discount! > 0)
-          ? widget.offer.discount!.toStringAsFixed(2)
-          : '');
-  late final TextEditingController _note =
-      TextEditingController(text: widget.offer.specialNote ?? '');
+    text: (widget.offer.discount != null && widget.offer.discount! > 0)
+        ? widget.offer.discount!.toStringAsFixed(2)
+        : '',
+  );
+  late final TextEditingController _note = TextEditingController(
+    text: widget.offer.specialNote ?? '',
+  );
   final _meetupInput = TextEditingController();
 
   late Currency _currency = CurrencyX.fromApi(widget.offer.currency);
@@ -68,34 +72,42 @@ class _EditOfferScreenState extends State<EditOfferScreen> {
     final cubit = context.read<OffersCubit>();
     try {
       final updated = await context.read<OfferRepository>().updateOffer(
-            widget.offer.id,
-            UpdateOfferRequest(
-              currency: _currency,
-              pickupArea: _pickup.text.trim(),
-              deliveryArea: _delivery.text.trim(),
-              urgencyLevel: _urgency,
-              discount: double.tryParse(_discount.text.trim()),
-              specialNote: _note.text.trim(),
-              meetupPlaces: _meetups,
-              paymentMethods: _payments.toList(),
-            ),
-          );
+        widget.offer.id,
+        UpdateOfferRequest(
+          currency: _currency,
+          pickupArea: _pickup.text.trim(),
+          deliveryArea: _delivery.text.trim(),
+          urgencyLevel: _urgency,
+          discount: double.tryParse(_discount.text.trim()),
+          specialNote: _note.text.trim(),
+          meetupPlaces: _meetups,
+          paymentMethods: _payments.toList(),
+        ),
+      );
       cubit.update(updated);
       if (!mounted) return;
       Navigator.of(context).pop();
-      messenger.showSnackBar(SnackBar(
-        content:
-            Text(l.offerUpdated, style: const TextStyle(fontFamily: 'Manrope')),
-        backgroundColor: AppColors.success,
-      ));
+      messenger.showSnackBar(
+        SnackBar(
+          content: Text(
+            l.offerUpdated,
+            style: const TextStyle(fontFamily: 'Manrope'),
+          ),
+          backgroundColor: AppColors.success,
+        ),
+      );
     } catch (e) {
       if (!mounted) return;
       setState(() => _saving = false);
-      messenger.showSnackBar(SnackBar(
-        content: Text(e.toString().replaceFirst('Exception: ', ''),
-            style: const TextStyle(fontFamily: 'Manrope')),
-        backgroundColor: AppColors.error,
-      ));
+      messenger.showSnackBar(
+        SnackBar(
+          content: Text(
+            e.toString().replaceFirst('Exception: ', ''),
+            style: const TextStyle(fontFamily: 'Manrope'),
+          ),
+          backgroundColor: AppColors.error,
+        ),
+      );
     }
   }
 
@@ -104,8 +116,9 @@ class _EditOfferScreenState extends State<EditOfferScreen> {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final bg = isDark ? AppColors.darkBackground : AppColors.background;
     final l = l10n(context);
-    final textPrimary =
-        isDark ? AppColors.darkTextPrimary : AppColors.textPrimary;
+    final textPrimary = isDark
+        ? AppColors.darkTextPrimary
+        : AppColors.textPrimary;
 
     return Scaffold(
       backgroundColor: bg,
@@ -117,18 +130,24 @@ class _EditOfferScreenState extends State<EditOfferScreen> {
           icon: Icon(Icons.arrow_back_rounded, color: textPrimary),
           onPressed: () => Navigator.of(context).pop(),
         ),
-        title: Text(l.editOfferTitle,
-            style: TextStyle(
-              fontFamily: 'Manrope',
-              fontSize: 16,
-              fontWeight: FontWeight.w800,
-              color: textPrimary,
-              letterSpacing: -0.3,
-            )),
+        title: Text(
+          l.editOfferTitle,
+          style: TextStyle(
+            fontFamily: 'Manrope',
+            fontSize: 16,
+            fontWeight: FontWeight.w800,
+            color: textPrimary,
+            letterSpacing: -0.3,
+          ),
+        ),
       ),
       body: SingleChildScrollView(
         padding: EdgeInsets.fromLTRB(
-            18, 8, 18, MediaQuery.of(context).padding.bottom + 24),
+          18,
+          8,
+          18,
+          MediaQuery.of(context).padding.bottom + 24,
+        ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -148,18 +167,20 @@ class _EditOfferScreenState extends State<EditOfferScreen> {
             FormLabel(l.pickupArea, isDark: isDark),
             const SizedBox(height: 6),
             FormTextField(
-                isDark: isDark,
-                hint: l.offerDeliveryHint,
-                controller: _pickup,
-                onChanged: (_) => setState(() {})),
+              isDark: isDark,
+              hint: l.offerDeliveryHint,
+              controller: _pickup,
+              onChanged: (_) => setState(() {}),
+            ),
             const SizedBox(height: 12),
             FormLabel(l.deliveryArea, isDark: isDark),
             const SizedBox(height: 6),
             FormTextField(
-                isDark: isDark,
-                hint: l.offerPickupHint,
-                controller: _delivery,
-                onChanged: (_) => setState(() {})),
+              isDark: isDark,
+              hint: l.offerPickupHint,
+              controller: _delivery,
+              onChanged: (_) => setState(() {}),
+            ),
             const SizedBox(height: 16),
 
             FormLabel(l.offerCurrency, isDark: isDark),
@@ -193,38 +214,42 @@ class _EditOfferScreenState extends State<EditOfferScreen> {
                   return Padding(
                     padding: const EdgeInsets.only(right: 8),
                     child: GestureDetector(
-                      onTap: () => setState(() => active
-                          ? _payments.remove(m)
-                          : _payments.add(m)),
+                      onTap: () => setState(
+                        () => active ? _payments.remove(m) : _payments.add(m),
+                      ),
                       child: Container(
                         padding: const EdgeInsets.symmetric(
-                            horizontal: 14, vertical: 7),
+                          horizontal: 14,
+                          vertical: 7,
+                        ),
                         decoration: BoxDecoration(
                           color: active
                               ? AppColors.primary.withValues(alpha: 0.12)
                               : (isDark
-                                  ? AppColors.darkSurface
-                                  : AppColors.surface),
+                                    ? AppColors.darkSurface
+                                    : AppColors.surface),
                           borderRadius: BorderRadius.circular(10),
                           border: Border.all(
                             color: active
                                 ? AppColors.primary
                                 : (isDark
-                                    ? AppColors.darkBorder
-                                    : AppColors.border),
+                                      ? AppColors.darkBorder
+                                      : AppColors.border),
                           ),
                         ),
-                        child: Text(m.label,
-                            style: TextStyle(
-                              fontFamily: 'Manrope',
-                              fontSize: 12,
-                              fontWeight: FontWeight.w600,
-                              color: active
-                                  ? AppColors.primary
-                                  : (isDark
+                        child: Text(
+                          m.label,
+                          style: TextStyle(
+                            fontFamily: 'Manrope',
+                            fontSize: 12,
+                            fontWeight: FontWeight.w600,
+                            color: active
+                                ? context.primaryFg
+                                : (isDark
                                       ? AppColors.darkTextSecondary
                                       : AppColors.textSecondary),
-                            )),
+                          ),
+                        ),
                       ),
                     ),
                   );
@@ -241,30 +266,37 @@ class _EditOfferScreenState extends State<EditOfferScreen> {
                 runSpacing: 6,
                 children: _meetups.asMap().entries.map((e) {
                   return Container(
-                    padding:
-                        const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 10,
+                      vertical: 6,
+                    ),
                     decoration: BoxDecoration(
                       color: AppColors.primary.withValues(alpha: 0.08),
                       borderRadius: BorderRadius.circular(8),
                       border: Border.all(
-                          color: AppColors.primary.withValues(alpha: 0.3)),
+                        color: AppColors.primary.withValues(alpha: 0.3),
+                      ),
                     ),
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        Text(e.value,
-                            style: const TextStyle(
-                              fontFamily: 'Manrope',
-                              fontSize: 12,
-                              fontWeight: FontWeight.w600,
-                              color: AppColors.primary,
-                            )),
+                        Text(
+                          e.value,
+                          style: TextStyle(
+                            fontFamily: 'Manrope',
+                            fontSize: 12,
+                            fontWeight: FontWeight.w600,
+                            color: context.primaryFg,
+                          ),
+                        ),
                         const SizedBox(width: 6),
                         GestureDetector(
-                          onTap: () =>
-                              setState(() => _meetups.removeAt(e.key)),
-                          child: const Icon(Icons.close_rounded,
-                              size: 12, color: AppColors.primary),
+                          onTap: () => setState(() => _meetups.removeAt(e.key)),
+                          child: Icon(
+                            Icons.close_rounded,
+                            size: 12,
+                            color: context.primaryFg,
+                          ),
                         ),
                       ],
                     ),
@@ -299,8 +331,7 @@ class _EditOfferScreenState extends State<EditOfferScreen> {
                       color: AppColors.primary.withValues(alpha: 0.1),
                       borderRadius: BorderRadius.circular(12),
                     ),
-                    child: const Icon(Icons.add_rounded,
-                        color: AppColors.primary),
+                    child: Icon(Icons.add_rounded, color: context.primaryFg),
                   ),
                 ),
               ],
@@ -313,7 +344,9 @@ class _EditOfferScreenState extends State<EditOfferScreen> {
               isDark: isDark,
               hint: '0',
               controller: _discount,
-              keyboardType: const TextInputType.numberWithOptions(decimal: true),
+              keyboardType: const TextInputType.numberWithOptions(
+                decimal: true,
+              ),
               onChanged: (_) {},
             ),
             const SizedBox(height: 12),
@@ -339,8 +372,8 @@ class _EditOfferScreenState extends State<EditOfferScreen> {
                     color: _valid
                         ? null
                         : (isDark
-                            ? AppColors.darkBorder
-                            : const Color(0xFFE2E8F0)),
+                              ? AppColors.darkBorder
+                              : const Color(0xFFE2E8F0)),
                     borderRadius: BorderRadius.circular(14),
                   ),
                   child: _saving
@@ -349,19 +382,23 @@ class _EditOfferScreenState extends State<EditOfferScreen> {
                             width: 18,
                             height: 18,
                             child: CircularProgressIndicator(
-                                strokeWidth: 2, color: Colors.white),
+                              strokeWidth: 2,
+                              color: AppColors.onPrimary,
+                            ),
                           ),
                         )
-                      : Text(l.saveChanges,
+                      : Text(
+                          l.saveChanges,
                           textAlign: TextAlign.center,
                           style: TextStyle(
                             fontFamily: 'Manrope',
                             fontSize: 14,
                             fontWeight: FontWeight.w700,
                             color: _valid
-                                ? Colors.white
+                                ? AppColors.onPrimary
                                 : AppColors.textDisabled,
-                          )),
+                          ),
+                        ),
                 ),
               ),
             ),
@@ -380,10 +417,12 @@ class _RouteHint extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final surface = isDark ? AppColors.darkSurface : AppColors.surface;
-    final textPrimary =
-        isDark ? AppColors.darkTextPrimary : AppColors.textPrimary;
-    final textTertiary =
-        isDark ? AppColors.darkTextTertiary : AppColors.textTertiary;
+    final textPrimary = isDark
+        ? AppColors.darkTextPrimary
+        : AppColors.textPrimary;
+    final textTertiary = isDark
+        ? AppColors.darkTextTertiary
+        : AppColors.textTertiary;
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
       decoration: BoxDecoration(
@@ -392,19 +431,26 @@ class _RouteHint extends StatelessWidget {
       ),
       child: Row(
         children: [
-          const Icon(Icons.flight_rounded, size: 16, color: AppColors.primary),
+          Icon(Icons.flight_rounded, size: 16, color: context.primaryFg),
           const SizedBox(width: 10),
-          Text('${offer.fromCode ?? '—'} → ${offer.toCode ?? '—'}',
-              style: TextStyle(
-                fontFamily: 'Manrope',
-                fontSize: 13,
-                fontWeight: FontWeight.w700,
-                color: textPrimary,
-              )),
+          Text(
+            '${offer.fromCode ?? '—'} → ${offer.toCode ?? '—'}',
+            style: TextStyle(
+              fontFamily: 'Manrope',
+              fontSize: 13,
+              fontWeight: FontWeight.w700,
+              color: textPrimary,
+            ),
+          ),
           const Spacer(),
-          Text(l10n(context).offerFlightNotEditable,
-              style: TextStyle(
-                  fontFamily: 'Manrope', fontSize: 10, color: textTertiary)),
+          Text(
+            l10n(context).offerFlightNotEditable,
+            style: TextStyle(
+              fontFamily: 'Manrope',
+              fontSize: 10,
+              color: textTertiary,
+            ),
+          ),
         ],
       ),
     );
@@ -419,10 +465,12 @@ class _ItemsHint extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final surface = isDark ? AppColors.darkSurface : AppColors.surface;
-    final textPrimary =
-        isDark ? AppColors.darkTextPrimary : AppColors.textPrimary;
-    final textSecondary =
-        isDark ? AppColors.darkTextSecondary : AppColors.textSecondary;
+    final textPrimary = isDark
+        ? AppColors.darkTextPrimary
+        : AppColors.textPrimary;
+    final textSecondary = isDark
+        ? AppColors.darkTextSecondary
+        : AppColors.textSecondary;
     final symbol = offer.currencyEnum.symbol;
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
@@ -442,20 +490,25 @@ class _ItemsHint extends StatelessWidget {
               padding: const EdgeInsets.symmetric(vertical: 10),
               child: Row(
                 children: [
-                  const Icon(Icons.inventory_2_rounded,
-                      size: 16, color: AppColors.primary),
+                  Icon(
+                    Icons.inventory_2_rounded,
+                    size: 16,
+                    color: context.primaryFg,
+                  ),
                   const SizedBox(width: 10),
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(offer.items[i].name,
-                            style: TextStyle(
-                              fontFamily: 'Manrope',
-                              fontSize: 13,
-                              fontWeight: FontWeight.w700,
-                              color: textPrimary,
-                            )),
+                        Text(
+                          offer.items[i].name,
+                          style: TextStyle(
+                            fontFamily: 'Manrope',
+                            fontSize: 13,
+                            fontWeight: FontWeight.w700,
+                            color: textPrimary,
+                          ),
+                        ),
                         const SizedBox(height: 2),
                         Text(
                           '${OfferResponse.formatQuantity(offer.items[i].quantity)} '
@@ -498,32 +551,42 @@ class _Dropdown<T> extends StatelessWidget {
   Widget build(BuildContext context) {
     final surface = isDark ? AppColors.darkBackground : AppColors.surface;
     final border = isDark ? AppColors.darkBorder : AppColors.border;
-    final textPrimary =
-        isDark ? AppColors.darkTextPrimary : AppColors.textPrimary;
-    final textSecondary =
-        isDark ? AppColors.darkTextSecondary : AppColors.textSecondary;
+    final textPrimary = isDark
+        ? AppColors.darkTextPrimary
+        : AppColors.textPrimary;
+    final textSecondary = isDark
+        ? AppColors.darkTextSecondary
+        : AppColors.textSecondary;
     return DropdownButtonFormField<T>(
       key: ValueKey(value),
       initialValue: value,
       isExpanded: true,
       style: TextStyle(fontFamily: 'Manrope', fontSize: 13, color: textPrimary),
       dropdownColor: isDark ? AppColors.darkSurface : Colors.white,
-      icon: Icon(Icons.keyboard_arrow_down_rounded,
-          size: 18, color: textSecondary),
+      icon: Icon(
+        Icons.keyboard_arrow_down_rounded,
+        size: 18,
+        color: textSecondary,
+      ),
       decoration: InputDecoration(
         filled: true,
         fillColor: surface,
-        contentPadding:
-            const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+        contentPadding: const EdgeInsets.symmetric(
+          horizontal: 12,
+          vertical: 10,
+        ),
         border: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(10),
-            borderSide: BorderSide(color: border)),
+          borderRadius: BorderRadius.circular(10),
+          borderSide: BorderSide(color: border),
+        ),
         enabledBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(10),
-            borderSide: BorderSide(color: border)),
+          borderRadius: BorderRadius.circular(10),
+          borderSide: BorderSide(color: border),
+        ),
         focusedBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(10),
-            borderSide: const BorderSide(color: AppColors.primary, width: 1.5)),
+          borderRadius: BorderRadius.circular(10),
+          borderSide: const BorderSide(color: AppColors.primary, width: 1.5),
+        ),
       ),
       items: options
           .map((o) => DropdownMenuItem<T>(value: o, child: Text(label(o))))

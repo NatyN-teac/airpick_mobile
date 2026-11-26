@@ -7,15 +7,15 @@ enum _ItemStatus { available, limited, full }
 
 extension _ItemStatusX on _ItemStatus {
   String get label => switch (this) {
-        _ItemStatus.available => 'Available',
-        _ItemStatus.limited => 'Limited',
-        _ItemStatus.full => 'Full',
-      };
+    _ItemStatus.available => 'Available',
+    _ItemStatus.limited => 'Limited',
+    _ItemStatus.full => 'Full',
+  };
   Color get color => switch (this) {
-        _ItemStatus.available => AppColors.success,
-        _ItemStatus.limited => AppColors.warning,
-        _ItemStatus.full => const Color(0xFFA0AEC0),
-      };
+    _ItemStatus.available => AppColors.success,
+    _ItemStatus.limited => AppColors.warning,
+    _ItemStatus.full => const Color(0xFFA0AEC0),
+  };
 }
 
 class _OfferItem {
@@ -120,9 +120,15 @@ class CarrierOfferDetailScreen extends StatelessWidget {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final bg = isDark ? AppColors.darkBackground : const Color(0xFFF7F9FC);
     final surface = isDark ? AppColors.darkSurface : Colors.white;
-    final textPrimary = isDark ? AppColors.darkTextPrimary : AppColors.textPrimary;
-    final textSecondary = isDark ? AppColors.darkTextSecondary : AppColors.textSecondary;
-    final textTertiary = isDark ? AppColors.darkTextTertiary : AppColors.textTertiary;
+    final textPrimary = isDark
+        ? AppColors.darkTextPrimary
+        : AppColors.textPrimary;
+    final textSecondary = isDark
+        ? AppColors.darkTextSecondary
+        : AppColors.textSecondary;
+    final textTertiary = isDark
+        ? AppColors.darkTextTertiary
+        : AppColors.textTertiary;
     final border = isDark ? AppColors.darkBorder : const Color(0xFFF1F5F9);
 
     return Scaffold(
@@ -269,8 +275,11 @@ class _DetailAppBar extends StatelessWidget {
                 color: surface,
                 borderRadius: BorderRadius.circular(10),
               ),
-              child: Icon(Icons.arrow_back_ios_new_rounded,
-                  size: 15, color: textPrimary),
+              child: Icon(
+                Icons.arrow_back_ios_new_rounded,
+                size: 15,
+                color: textPrimary,
+              ),
             ),
           ),
           Expanded(
@@ -389,7 +398,11 @@ class _CarrierProfileCard extends StatelessWidget {
                       shape: BoxShape.circle,
                       border: Border.all(color: surface, width: 2),
                     ),
-                    child: const Icon(Icons.check, size: 10, color: Colors.white),
+                    child: const Icon(
+                      Icons.check,
+                      size: 10,
+                      color: Colors.white,
+                    ),
                   ),
                 ),
             ],
@@ -417,7 +430,9 @@ class _CarrierProfileCard extends StatelessWidget {
                       const SizedBox(width: 8),
                       Container(
                         padding: const EdgeInsets.symmetric(
-                            horizontal: 7, vertical: 2),
+                          horizontal: 7,
+                          vertical: 2,
+                        ),
                         decoration: BoxDecoration(
                           color: AppColors.success.withValues(alpha: 0.1),
                           borderRadius: BorderRadius.circular(6),
@@ -438,8 +453,11 @@ class _CarrierProfileCard extends StatelessWidget {
                 const SizedBox(height: 5),
                 Row(
                   children: [
-                    const Icon(Icons.star_rounded,
-                        color: Color(0xFFF6AD55), size: 14),
+                    const Icon(
+                      Icons.star_rounded,
+                      color: Color(0xFFF6AD55),
+                      size: 14,
+                    ),
                     const SizedBox(width: 3),
                     Text(
                       rating.toStringAsFixed(1),
@@ -474,9 +492,14 @@ class _CarrierProfileCard extends StatelessWidget {
                       ),
                     ),
                     const SizedBox(width: 8),
-                    Container(width: 3, height: 3,
-                        decoration: BoxDecoration(
-                            color: textTertiary, shape: BoxShape.circle)),
+                    Container(
+                      width: 3,
+                      height: 3,
+                      decoration: BoxDecoration(
+                        color: textTertiary,
+                        shape: BoxShape.circle,
+                      ),
+                    ),
                     const SizedBox(width: 8),
                     Text(
                       'Member since 2023',
@@ -582,8 +605,11 @@ class _FlightCard extends StatelessWidget {
                             ),
                           ),
                         ),
-                        const Icon(Icons.flight_rounded,
-                            size: 18, color: AppColors.primary),
+                        Icon(
+                          Icons.flight_rounded,
+                          size: 18,
+                          color: context.primaryFg,
+                        ),
                         Expanded(
                           child: Container(
                             height: 1,
@@ -653,7 +679,8 @@ class _FlightCard extends StatelessWidget {
                 const Spacer(),
                 _FlightStat(
                   label: 'Arrival',
-                  value: '${date.split(' ')[0]} ${int.parse(date.split(' ')[1]) + 1 <= 31 ? int.parse(date.split(' ')[1]) + 1 : 1}',
+                  value:
+                      '${date.split(' ')[0]} ${int.parse(date.split(' ')[1]) + 1 <= 31 ? int.parse(date.split(' ')[1]) + 1 : 1}',
                   sub: '10:45 AM',
                   textPrimary: textPrimary,
                   textSecondary: textSecondary,
@@ -716,10 +743,10 @@ class _FlightDot extends StatelessWidget {
   const _FlightDot({required this.color});
   @override
   Widget build(BuildContext context) => Container(
-        width: 6,
-        height: 6,
-        decoration: BoxDecoration(color: color, shape: BoxShape.circle),
-      );
+    width: 6,
+    height: 6,
+    decoration: BoxDecoration(color: color, shape: BoxShape.circle),
+  );
 }
 
 class _FlightStat extends StatelessWidget {
@@ -804,7 +831,7 @@ class _LocationCard extends StatelessWidget {
         children: [
           _LocationRow(
             icon: Icons.flight_takeoff_rounded,
-            iconColor: AppColors.primary,
+            iconColor: context.primaryFg,
             label: 'Pickup',
             value: '$fromCode Airport, Terminal 4 departure area',
             sub: fromCity,
@@ -853,8 +880,7 @@ class _LocationRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: EdgeInsets.fromLTRB(
-          16, isTop ? 14 : 12, 16, isTop ? 12 : 14),
+      padding: EdgeInsets.fromLTRB(16, isTop ? 14 : 12, 16, isTop ? 12 : 14),
       child: Row(
         children: [
           Container(
@@ -976,8 +1002,7 @@ class _OfferItemCard extends StatelessWidget {
               const SizedBox(width: 10),
               // Status badge
               Container(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                 decoration: BoxDecoration(
                   color: item.status.color.withValues(alpha: 0.1),
                   borderRadius: BorderRadius.circular(8),
@@ -1189,7 +1214,7 @@ class _MatchBar extends StatelessWidget {
                         fontFamily: 'Manrope',
                         fontSize: 14,
                         fontWeight: FontWeight.w700,
-                        color: Colors.white,
+                        color: AppColors.onPrimary,
                         letterSpacing: -0.2,
                       ),
                     ),

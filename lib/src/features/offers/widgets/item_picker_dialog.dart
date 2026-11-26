@@ -70,10 +70,11 @@ class _ItemPickerDialogState extends State<ItemPickerDialog> {
   final List<ItemModel> _createdItems = [];
 
   List<ItemModel> get _allItems => [
-        ..._createdItems,
-        ...widget.availableItems
-            .where((i) => !_createdItems.any((c) => c.id == i.id)),
-      ];
+    ..._createdItems,
+    ...widget.availableItems.where(
+      (i) => !_createdItems.any((c) => c.id == i.id),
+    ),
+  ];
 
   @override
   void dispose() {
@@ -345,13 +346,13 @@ class _ItemPickerDialogState extends State<ItemPickerDialog> {
                     const SizedBox(height: 8),
                     GestureDetector(
                       onTap: () => setState(() => _showCreate = true),
-                      child: const Row(
+                      child: Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
                           Icon(
                             Icons.add_rounded,
                             size: 14,
-                            color: AppColors.primary,
+                            color: context.primaryFg,
                           ),
                           SizedBox(width: 4),
                           Text(
@@ -360,7 +361,7 @@ class _ItemPickerDialogState extends State<ItemPickerDialog> {
                               fontFamily: 'Manrope',
                               fontSize: 12,
                               fontWeight: FontWeight.w600,
-                              color: AppColors.primary,
+                              color: context.primaryFg,
                             ),
                           ),
                         ],
@@ -532,7 +533,7 @@ class _ItemPickerDialogState extends State<ItemPickerDialog> {
                                       height: 18,
                                       child: CircularProgressIndicator(
                                         strokeWidth: 2,
-                                        color: Colors.white,
+                                        color: AppColors.onPrimary,
                                       ),
                                     ),
                                   )
@@ -543,7 +544,7 @@ class _ItemPickerDialogState extends State<ItemPickerDialog> {
                                       fontFamily: 'Manrope',
                                       fontSize: 14,
                                       fontWeight: FontWeight.w700,
-                                      color: Colors.white,
+                                      color: AppColors.onPrimary,
                                     ),
                                   ),
                           ),
@@ -661,7 +662,7 @@ class _ItemList extends StatelessWidget {
                           ? const Icon(
                               Icons.check_rounded,
                               size: 13,
-                              color: Colors.white,
+                              color: AppColors.onPrimary,
                             )
                           : null,
                     ),

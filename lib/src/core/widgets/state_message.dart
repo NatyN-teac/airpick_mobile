@@ -22,7 +22,7 @@ class AppEmptyState extends StatelessWidget {
       icon: icon,
       title: title,
       message: message,
-      iconColor: AppColors.primary,
+      iconColor: context.primaryFg,
       iconBackgroundColor: AppColors.primary.withValues(alpha: 0.08),
       padding: padding,
     );
@@ -58,7 +58,7 @@ class AppErrorState extends StatelessWidget {
         onPressed: onRetry,
         style: FilledButton.styleFrom(
           backgroundColor: AppColors.primary,
-          foregroundColor: Colors.white,
+          foregroundColor: AppColors.onPrimary,
           padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 11),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(12),

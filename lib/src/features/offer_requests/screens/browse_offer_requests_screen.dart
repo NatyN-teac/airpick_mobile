@@ -365,7 +365,10 @@ class _FilterSheetState extends State<_FilterSheet> {
                     onSelected: (c) => setState(() => _src = c),
                   ),
                   const SizedBox(height: 12),
-                  _FilterLabel(l10n(context).destinationCountry, isDark: isDark),
+                  _FilterLabel(
+                    l10n(context).destinationCountry,
+                    isDark: isDark,
+                  ),
                   const SizedBox(height: 6),
                   CountryPickerField(
                     isDark: isDark,
@@ -435,7 +438,7 @@ class _FilterSheetState extends State<_FilterSheet> {
                                 fontFamily: 'Manrope',
                                 fontSize: 13,
                                 fontWeight: FontWeight.w700,
-                                color: Colors.white,
+                                color: AppColors.onPrimary,
                               ),
                             ),
                           ),

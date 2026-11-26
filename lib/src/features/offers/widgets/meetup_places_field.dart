@@ -51,31 +51,37 @@ class MeetupPlacesField extends StatelessWidget {
             runSpacing: 6,
             children: places.asMap().entries.map((e) {
               return Container(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 10,
+                  vertical: 6,
+                ),
                 decoration: BoxDecoration(
                   color: AppColors.primary.withValues(alpha: 0.08),
                   borderRadius: BorderRadius.circular(8),
                   border: Border.all(
-                      color: AppColors.primary.withValues(alpha: 0.3)),
+                    color: AppColors.primary.withValues(alpha: 0.3),
+                  ),
                 ),
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     Text(
                       e.value,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontFamily: 'Manrope',
                         fontSize: 12,
                         fontWeight: FontWeight.w600,
-                        color: AppColors.primary,
+                        color: context.primaryFg,
                       ),
                     ),
                     const SizedBox(width: 6),
                     GestureDetector(
                       onTap: () => onRemove(e.key),
-                      child: const Icon(Icons.close_rounded,
-                          size: 12, color: AppColors.primary),
+                      child: Icon(
+                        Icons.close_rounded,
+                        size: 12,
+                        color: context.primaryFg,
+                      ),
                     ),
                   ],
                 ),
@@ -99,8 +105,11 @@ class MeetupPlacesField extends StatelessWidget {
             ),
             child: Row(
               children: [
-                const Icon(Icons.add_location_alt_outlined,
-                    size: 15, color: AppColors.primary),
+                Icon(
+                  Icons.add_location_alt_outlined,
+                  size: 15,
+                  color: context.primaryFg,
+                ),
                 const SizedBox(width: 8),
                 Text(
                   places.isEmpty
@@ -115,11 +124,13 @@ class MeetupPlacesField extends StatelessWidget {
                   ),
                 ),
                 const Spacer(),
-                Icon(Icons.keyboard_arrow_down_rounded,
-                    size: 16,
-                    color: isDark
-                        ? AppColors.darkTextSecondary
-                        : AppColors.textSecondary),
+                Icon(
+                  Icons.keyboard_arrow_down_rounded,
+                  size: 16,
+                  color: isDark
+                      ? AppColors.darkTextSecondary
+                      : AppColors.textSecondary,
+                ),
               ],
             ),
           ),
@@ -137,8 +148,9 @@ class _MeetupPickerDialog extends StatelessWidget {
   Widget build(BuildContext context) {
     final bg = isDark ? AppColors.darkSurface : Colors.white;
     final border = isDark ? AppColors.darkBorder : AppColors.border;
-    final textPrimary =
-        isDark ? AppColors.darkTextPrimary : AppColors.textPrimary;
+    final textPrimary = isDark
+        ? AppColors.darkTextPrimary
+        : AppColors.textPrimary;
 
     return Dialog(
       backgroundColor: bg,
@@ -160,29 +172,32 @@ class _MeetupPickerDialog extends StatelessWidget {
                 ),
               ),
             ),
-            ...MeetupPlace.values.map((p) => InkWell(
-                  onTap: () => Navigator.of(context).pop(p),
-                  child: Container(
-                    width: double.infinity,
-                    padding: const EdgeInsets.symmetric(
-                        horizontal: 18, vertical: 12),
-                    decoration: BoxDecoration(
-                      border:
-                          Border(top: BorderSide(color: border, width: 0.5)),
-                    ),
-                    child: Text(
-                      p.label,
-                      style: TextStyle(
-                        fontFamily: 'Manrope',
-                        fontSize: 13,
-                        fontWeight: FontWeight.w500,
-                        color: p == MeetupPlace.other
-                            ? AppColors.primary
-                            : textPrimary,
-                      ),
+            ...MeetupPlace.values.map(
+              (p) => InkWell(
+                onTap: () => Navigator.of(context).pop(p),
+                child: Container(
+                  width: double.infinity,
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 18,
+                    vertical: 12,
+                  ),
+                  decoration: BoxDecoration(
+                    border: Border(top: BorderSide(color: border, width: 0.5)),
+                  ),
+                  child: Text(
+                    p.label,
+                    style: TextStyle(
+                      fontFamily: 'Manrope',
+                      fontSize: 13,
+                      fontWeight: FontWeight.w500,
+                      color: p == MeetupPlace.other
+                          ? context.primaryFg
+                          : textPrimary,
                     ),
                   ),
-                )),
+                ),
+              ),
+            ),
           ],
         ),
       ),
@@ -210,10 +225,12 @@ class _CustomMeetupDialogState extends State<_CustomMeetupDialog> {
   @override
   Widget build(BuildContext context) {
     final bg = widget.isDark ? AppColors.darkSurface : Colors.white;
-    final textPrimary =
-        widget.isDark ? AppColors.darkTextPrimary : AppColors.textPrimary;
-    final surface =
-        widget.isDark ? AppColors.darkBackground : AppColors.surface;
+    final textPrimary = widget.isDark
+        ? AppColors.darkTextPrimary
+        : AppColors.textPrimary;
+    final surface = widget.isDark
+        ? AppColors.darkBackground
+        : AppColors.surface;
     final border = widget.isDark ? AppColors.darkBorder : AppColors.border;
 
     return Dialog(
@@ -239,29 +256,40 @@ class _CustomMeetupDialogState extends State<_CustomMeetupDialog> {
               controller: _ctrl,
               autofocus: true,
               style: TextStyle(
-                  fontFamily: 'Manrope', fontSize: 13, color: textPrimary),
+                fontFamily: 'Manrope',
+                fontSize: 13,
+                color: textPrimary,
+              ),
               decoration: InputDecoration(
                 hintText: 'e.g. Starbucks on 5th Ave',
                 hintStyle: TextStyle(
-                    fontFamily: 'Manrope',
-                    fontSize: 13,
-                    color: widget.isDark
-                        ? AppColors.darkTextTertiary
-                        : AppColors.textTertiary),
+                  fontFamily: 'Manrope',
+                  fontSize: 13,
+                  color: widget.isDark
+                      ? AppColors.darkTextTertiary
+                      : AppColors.textTertiary,
+                ),
                 filled: true,
                 fillColor: surface,
                 contentPadding: const EdgeInsets.symmetric(
-                    horizontal: 12, vertical: 10),
+                  horizontal: 12,
+                  vertical: 10,
+                ),
                 border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(10),
-                    borderSide: BorderSide(color: border)),
+                  borderRadius: BorderRadius.circular(10),
+                  borderSide: BorderSide(color: border),
+                ),
                 enabledBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(10),
-                    borderSide: BorderSide(color: border)),
+                  borderRadius: BorderRadius.circular(10),
+                  borderSide: BorderSide(color: border),
+                ),
                 focusedBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(10),
-                    borderSide:
-                        const BorderSide(color: AppColors.primary, width: 1.5)),
+                  borderRadius: BorderRadius.circular(10),
+                  borderSide: const BorderSide(
+                    color: AppColors.primary,
+                    width: 1.5,
+                  ),
+                ),
               ),
             ),
             const SizedBox(height: 14),
@@ -272,30 +300,36 @@ class _CustomMeetupDialogState extends State<_CustomMeetupDialog> {
                   onTap: () => Navigator.of(context).pop(),
                   child: const Padding(
                     padding: EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-                    child: Text('Cancel',
-                        style: TextStyle(
-                          fontFamily: 'Manrope',
-                          fontSize: 13,
-                          color: AppColors.textDisabled,
-                        )),
+                    child: Text(
+                      'Cancel',
+                      style: TextStyle(
+                        fontFamily: 'Manrope',
+                        fontSize: 13,
+                        color: AppColors.textDisabled,
+                      ),
+                    ),
                   ),
                 ),
                 GestureDetector(
                   onTap: () => Navigator.of(context).pop(_ctrl.text),
                   child: Container(
                     padding: const EdgeInsets.symmetric(
-                        horizontal: 16, vertical: 8),
+                      horizontal: 16,
+                      vertical: 8,
+                    ),
                     decoration: BoxDecoration(
                       gradient: AppColors.primaryGradient,
                       borderRadius: BorderRadius.circular(10),
                     ),
-                    child: const Text('Add',
-                        style: TextStyle(
-                          fontFamily: 'Manrope',
-                          fontSize: 13,
-                          fontWeight: FontWeight.w700,
-                          color: Colors.white,
-                        )),
+                    child: const Text(
+                      'Add',
+                      style: TextStyle(
+                        fontFamily: 'Manrope',
+                        fontSize: 13,
+                        fontWeight: FontWeight.w700,
+                        color: AppColors.onPrimary,
+                      ),
+                    ),
                   ),
                 ),
               ],

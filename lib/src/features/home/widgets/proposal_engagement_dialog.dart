@@ -72,8 +72,7 @@ class _ProposalEngagementDialogBodyState
   bool _showAcceptSuccess = false;
   MatchResponse? _acceptedMatch;
 
-  bool get _isPending =>
-      widget.proposal.status.toUpperCase() == 'PENDING';
+  bool get _isPending => widget.proposal.status.toUpperCase() == 'PENDING';
 
   bool get _isCarrierView => widget.kind == EngagementKind.proposalSent;
 
@@ -110,14 +109,18 @@ class _ProposalEngagementDialogBodyState
               children: [
                 ListTile(
                   leading: const Icon(Icons.photo_library_outlined),
-                  title: const Text('Photo library',
-                      style: TextStyle(fontFamily: 'Manrope')),
+                  title: const Text(
+                    'Photo library',
+                    style: TextStyle(fontFamily: 'Manrope'),
+                  ),
                   onTap: () => Navigator.pop(ctx, ImageSource.gallery),
                 ),
                 ListTile(
                   leading: const Icon(Icons.camera_alt_outlined),
-                  title: const Text('Camera',
-                      style: TextStyle(fontFamily: 'Manrope')),
+                  title: const Text(
+                    'Camera',
+                    style: TextStyle(fontFamily: 'Manrope'),
+                  ),
                   onTap: () => Navigator.pop(ctx, ImageSource.camera),
                 ),
               ],
@@ -145,9 +148,9 @@ class _ProposalEngagementDialogBodyState
 
     setState(() => _busyAction = 'withdraw');
     try {
-      await context
-          .read<EngagementCubit>()
-          .withdrawProposal(widget.proposal.id);
+      await context.read<EngagementCubit>().withdrawProposal(
+        widget.proposal.id,
+      );
       if (!mounted) return;
       Navigator.of(context).pop();
       _snack('Proposal withdrawn');
@@ -223,9 +226,9 @@ class _ProposalEngagementDialogBodyState
       );
 
       final match = await engagementCubit.acceptProposal(
-            widget.proposal.id,
-            request,
-          );
+        widget.proposal.id,
+        request,
+      );
       if (!mounted) return;
       setState(() {
         _busyAction = null;
@@ -249,12 +252,14 @@ class _ProposalEngagementDialogBodyState
       context: context,
       builder: (ctx) {
         final isDark = Theme.of(ctx).brightness == Brightness.dark;
-        final textPrimary =
-            isDark ? AppColors.darkTextPrimary : AppColors.textPrimary;
+        final textPrimary = isDark
+            ? AppColors.darkTextPrimary
+            : AppColors.textPrimary;
         return AlertDialog(
           backgroundColor: isDark ? AppColors.darkSurface : Colors.white,
-          shape:
-              RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(18),
+          ),
           title: Text(
             title,
             style: TextStyle(
@@ -274,8 +279,10 @@ class _ProposalEngagementDialogBodyState
           actions: [
             TextButton(
               onPressed: () => Navigator.of(ctx).pop(false),
-              child: const Text('Cancel',
-                  style: TextStyle(fontFamily: 'Manrope')),
+              child: const Text(
+                'Cancel',
+                style: TextStyle(fontFamily: 'Manrope'),
+              ),
             ),
             TextButton(
               onPressed: () => Navigator.of(ctx).pop(true),
@@ -283,7 +290,7 @@ class _ProposalEngagementDialogBodyState
                 confirmLabel,
                 style: TextStyle(
                   fontFamily: 'Manrope',
-                  color: destructive ? AppColors.error : AppColors.primary,
+                  color: destructive ? AppColors.error : context.primaryFg,
                   fontWeight: FontWeight.w700,
                 ),
               ),
@@ -303,8 +310,7 @@ class _ProposalEngagementDialogBodyState
     );
   }
 
-  String _message(Object e) =>
-      e.toString().replaceFirst('Exception: ', '');
+  String _message(Object e) => e.toString().replaceFirst('Exception: ', '');
 
   @override
   Widget build(BuildContext context) {
@@ -327,18 +333,21 @@ class _ProposalEngagementDialogBodyState
               navCubit: context.read<NavCubit>(),
               navigator: widget.navigator,
               match: _acceptedMatch!,
-              fallbackItemNames:
-                  widget.proposal.items.map((i) => i.itemName).toList(),
+              fallbackItemNames: widget.proposal.items
+                  .map((i) => i.itemName)
+                  .toList(),
             ),
           ),
         ),
       );
     }
 
-    final textPrimary =
-        isDark ? AppColors.darkTextPrimary : AppColors.textPrimary;
-    final textSecondary =
-        isDark ? AppColors.darkTextSecondary : AppColors.textSecondary;
+    final textPrimary = isDark
+        ? AppColors.darkTextPrimary
+        : AppColors.textPrimary;
+    final textSecondary = isDark
+        ? AppColors.darkTextSecondary
+        : AppColors.textSecondary;
     final proposal = widget.proposal;
     final leg = proposal.flight?.legs.isNotEmpty == true
         ? proposal.flight!.legs.first
@@ -372,9 +381,7 @@ class _ProposalEngagementDialogBodyState
                   shape: BoxShape.circle,
                 ),
                 child: Icon(
-                  _isSenderView
-                      ? Icons.inbox_rounded
-                      : Icons.outbound_rounded,
+                  _isSenderView ? Icons.inbox_rounded : Icons.outbound_rounded,
                   color: _isSenderView ? AppColors.success : AppColors.info,
                   size: 28,
                 ),
@@ -446,7 +453,9 @@ class _ProposalEngagementDialogBodyState
                           child: Container(
                             width: double.infinity,
                             padding: const EdgeInsets.symmetric(
-                                horizontal: 12, vertical: 10),
+                              horizontal: 12,
+                              vertical: 10,
+                            ),
                             decoration: BoxDecoration(
                               color: isDark
                                   ? AppColors.darkBackground
@@ -576,9 +585,11 @@ class _ProposalEngagementDialogBodyState
                     style: OutlinedButton.styleFrom(
                       foregroundColor: AppColors.error,
                       side: BorderSide(
-                          color: AppColors.error.withValues(alpha: 0.5)),
+                        color: AppColors.error.withValues(alpha: 0.5),
+                      ),
                       shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(14)),
+                        borderRadius: BorderRadius.circular(14),
+                      ),
                     ),
                     child: _busyAction == 'withdraw'
                         ? const SizedBox(
@@ -605,17 +616,20 @@ class _ProposalEngagementDialogBodyState
                         style: OutlinedButton.styleFrom(
                           foregroundColor: AppColors.error,
                           side: BorderSide(
-                              color: AppColors.error.withValues(alpha: 0.45)),
+                            color: AppColors.error.withValues(alpha: 0.45),
+                          ),
                           shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(14)),
+                            borderRadius: BorderRadius.circular(14),
+                          ),
                           minimumSize: const Size(0, 48),
                         ),
                         child: _busyAction == 'reject'
                             ? const SizedBox(
                                 width: 20,
                                 height: 20,
-                                child:
-                                    CircularProgressIndicator(strokeWidth: 2),
+                                child: CircularProgressIndicator(
+                                  strokeWidth: 2,
+                                ),
                               )
                             : const Text(
                                 'Reject',
@@ -629,14 +643,16 @@ class _ProposalEngagementDialogBodyState
                     const SizedBox(width: 10),
                     Expanded(
                       child: ElevatedButton(
-                        onPressed:
-                            isBusy || !_hasValidReceiver ? null : _accept,
+                        onPressed: isBusy || !_hasValidReceiver
+                            ? null
+                            : _accept,
                         style: ElevatedButton.styleFrom(
                           backgroundColor: AppColors.primary,
-                          foregroundColor: Colors.white,
+                          foregroundColor: AppColors.onPrimary,
                           elevation: 0,
                           shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(14)),
+                            borderRadius: BorderRadius.circular(14),
+                          ),
                           minimumSize: const Size(0, 48),
                         ),
                         child: _busyAction == 'accept'
@@ -645,7 +661,7 @@ class _ProposalEngagementDialogBodyState
                                 height: 20,
                                 child: CircularProgressIndicator(
                                   strokeWidth: 2,
-                                  color: Colors.white,
+                                  color: AppColors.onPrimary,
                                 ),
                               )
                             : const Text(
@@ -745,10 +761,12 @@ class _ReceiverOption extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final textPrimary =
-        isDark ? AppColors.darkTextPrimary : AppColors.textPrimary;
-    final textSecondary =
-        isDark ? AppColors.darkTextSecondary : AppColors.textSecondary;
+    final textPrimary = isDark
+        ? AppColors.darkTextPrimary
+        : AppColors.textPrimary;
+    final textSecondary = isDark
+        ? AppColors.darkTextSecondary
+        : AppColors.textSecondary;
 
     return GestureDetector(
       onTap: onTap,
@@ -769,9 +787,11 @@ class _ReceiverOption extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Icon(icon,
-                size: 18,
-                color: selected ? AppColors.primary : textSecondary),
+            Icon(
+              icon,
+              size: 18,
+              color: selected ? context.primaryFg : textSecondary,
+            ),
             const SizedBox(height: 6),
             Text(
               label,
@@ -818,8 +838,9 @@ class _ReceiverFormSection extends StatelessWidget {
   Widget build(BuildContext context) {
     final surface = isDark ? AppColors.darkBackground : AppColors.surface;
     final border = isDark ? AppColors.darkBorder : AppColors.border;
-    final textSecondary =
-        isDark ? AppColors.darkTextSecondary : AppColors.textSecondary;
+    final textSecondary = isDark
+        ? AppColors.darkTextSecondary
+        : AppColors.textSecondary;
 
     return Container(
       padding: const EdgeInsets.all(14),

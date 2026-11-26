@@ -11,10 +11,8 @@ void showModePickerDialog(
   showDialog<void>(
     context: context,
     barrierColor: Colors.black.withValues(alpha: 0.4),
-    builder: (_) => ModePickerDialog(
-      currentMode: currentMode,
-      onSelect: onSelect,
-    ),
+    builder: (_) =>
+        ModePickerDialog(currentMode: currentMode, onSelect: onSelect),
   );
 }
 
@@ -32,21 +30,21 @@ class ModePickerDialog extends StatelessWidget {
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final bg = isDark ? AppColors.darkSurface : Colors.white;
-    final textPrimary =
-        isDark ? AppColors.darkTextPrimary : AppColors.textPrimary;
-    final textSecondary =
-        isDark ? AppColors.darkTextSecondary : AppColors.textSecondary;
+    final textPrimary = isDark
+        ? AppColors.darkTextPrimary
+        : AppColors.textPrimary;
+    final textSecondary = isDark
+        ? AppColors.darkTextSecondary
+        : AppColors.textSecondary;
 
     return TweenAnimationBuilder<double>(
       tween: Tween(begin: 0.88, end: 1.0),
       duration: const Duration(milliseconds: 320),
       curve: Curves.easeOutBack,
-      builder: (_, scale, child) =>
-          Transform.scale(scale: scale, child: child),
+      builder: (_, scale, child) => Transform.scale(scale: scale, child: child),
       child: Dialog(
         backgroundColor: bg,
-        shape:
-            RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
         insetPadding: const EdgeInsets.symmetric(horizontal: 32),
         child: Padding(
           padding: const EdgeInsets.fromLTRB(20, 22, 20, 20),
@@ -62,8 +60,11 @@ class ModePickerDialog extends StatelessWidget {
                       color: AppColors.primary.withValues(alpha: 0.1),
                       borderRadius: BorderRadius.circular(10),
                     ),
-                    child: const Icon(Icons.swap_horiz_rounded,
-                        size: 18, color: AppColors.primary),
+                    child: Icon(
+                      Icons.swap_horiz_rounded,
+                      size: 18,
+                      color: context.primaryFg,
+                    ),
                   ),
                   const SizedBox(width: 12),
                   Column(
@@ -92,10 +93,7 @@ class ModePickerDialog extends StatelessWidget {
                 ],
               ),
               const SizedBox(height: 20),
-              ModePickerCards(
-                currentMode: currentMode,
-                onSelect: onSelect,
-              ),
+              ModePickerCards(currentMode: currentMode, onSelect: onSelect),
             ],
           ),
         ),
@@ -162,10 +160,12 @@ class ModeCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final surface = isDark ? AppColors.darkBackground : AppColors.surface;
-    final textPrimary =
-        isDark ? AppColors.darkTextPrimary : AppColors.textPrimary;
-    final textSecondary =
-        isDark ? AppColors.darkTextSecondary : AppColors.textSecondary;
+    final textPrimary = isDark
+        ? AppColors.darkTextPrimary
+        : AppColors.textPrimary;
+    final textSecondary = isDark
+        ? AppColors.darkTextSecondary
+        : AppColors.textSecondary;
 
     return GestureDetector(
       onTap: onTap,
@@ -173,9 +173,7 @@ class ModeCard extends StatelessWidget {
         duration: const Duration(milliseconds: 200),
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 16),
         decoration: BoxDecoration(
-          color: isActive
-              ? AppColors.primary.withValues(alpha: 0.07)
-              : surface,
+          color: isActive ? AppColors.primary.withValues(alpha: 0.07) : surface,
           borderRadius: BorderRadius.circular(16),
           border: Border.all(
             color: isActive
@@ -200,10 +198,10 @@ class ModeCard extends StatelessWidget {
                 _icon,
                 size: 20,
                 color: isActive
-                    ? AppColors.primary
+                    ? context.primaryFg
                     : (isDark
-                        ? AppColors.darkTextSecondary
-                        : AppColors.textSecondary),
+                          ? AppColors.darkTextSecondary
+                          : AppColors.textSecondary),
               ),
             ),
             const SizedBox(height: 12),
@@ -215,7 +213,7 @@ class ModeCard extends StatelessWidget {
                 fontFamily: 'Manrope',
                 fontSize: 13,
                 fontWeight: FontWeight.w700,
-                color: isActive ? AppColors.primary : textPrimary,
+                color: isActive ? context.primaryFg : textPrimary,
               ),
             ),
             const SizedBox(height: 4),
@@ -236,16 +234,19 @@ class ModeCard extends StatelessWidget {
               duration: const Duration(milliseconds: 200),
               child: Row(
                 children: [
-                  const Icon(Icons.check_circle_rounded,
-                      size: 13, color: AppColors.primary),
+                  Icon(
+                    Icons.check_circle_rounded,
+                    size: 13,
+                    color: context.primaryFg,
+                  ),
                   const SizedBox(width: 4),
                   Text(
                     l10n(context).active,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontFamily: 'Manrope',
                       fontSize: 10,
                       fontWeight: FontWeight.w600,
-                      color: AppColors.primary,
+                      color: context.primaryFg,
                     ),
                   ),
                 ],

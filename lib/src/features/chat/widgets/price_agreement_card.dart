@@ -18,16 +18,27 @@ class PriceAgreementCard extends StatelessWidget {
   final VoidCallback onAgree;
   final VoidCallback onRetryReveal;
 
+  /// One-row version shown while the keyboard is open, so the thread keeps
+  /// room on small phones without the agreement disappearing.
+  final bool compact;
+
   const PriceAgreementCard({
     super.key,
     required this.state,
     required this.isDark,
     required this.onAgree,
     required this.onRetryReveal,
+    this.compact = false,
   });
 
   @override
   Widget build(BuildContext context) {
+    if (compact) {
+      if (!state.priceAgreed && !state.canAgreeOnPrice) {
+        return const SizedBox.shrink();
+      }
+      return _CompactStrip(state: state, isDark: isDark, onAgree: onAgree);
+    }
     if (state.priceAgreed) {
       return _ContactUnlockedPanel(
         state: state,
@@ -127,6 +138,107 @@ class PriceAgreementCard extends StatelessWidget {
   }
 }
 
+class _CompactStrip extends StatelessWidget {
+  final ChatState state;
+  final bool isDark;
+  final VoidCallback onAgree;
+
+  const _CompactStrip({
+    required this.state,
+    required this.isDark,
+    required this.onAgree,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final l = l10n(context);
+    final textPrimary = isDark
+        ? AppColors.darkTextPrimary
+        : AppColors.textPrimary;
+    final agreed = state.priceAgreed;
+    final successFg = isDark ? AppColors.success : _successText;
+    final price = formatAgreedPrice(state.totalPrice);
+
+    final Widget leading;
+    final Widget? trailing;
+    if (agreed) {
+      leading = Row(
+        children: [
+          Icon(Icons.lock_open_rounded, size: 15, color: successFg),
+          const SizedBox(width: 6),
+          Expanded(
+            child: Text(
+              l.priceAgreementBothAgreedOn(price),
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(
+                fontFamily: 'Manrope',
+                fontSize: 13,
+                fontWeight: FontWeight.w800,
+                color: successFg,
+              ),
+            ),
+          ),
+        ],
+      );
+      trailing = null;
+    } else {
+      leading = Text(
+        price,
+        style: TextStyle(
+          fontFamily: 'Manrope',
+          fontSize: 17,
+          fontWeight: FontWeight.w800,
+          letterSpacing: -0.3,
+          color: textPrimary,
+        ),
+      );
+      trailing = state.iAgreedOnPrice
+          ? _WaitingLabel(
+              label: l.priceAgreementWaitingFor(
+                _firstName(state.context?.otherPartyName),
+              ),
+            )
+          : _AgreeButton(
+              label: l.priceAgreementAgreeButton,
+              busy: state.agreeingPrice,
+              onTap: onAgree,
+            );
+    }
+
+    return Container(
+      width: double.infinity,
+      margin: const EdgeInsets.fromLTRB(12, 0, 12, 6),
+      padding: EdgeInsets.fromLTRB(14, agreed ? 10 : 6, 8, agreed ? 10 : 6),
+      decoration: BoxDecoration(
+        color: agreed
+            ? AppColors.success.withValues(alpha: isDark ? 0.12 : 0.08)
+            : (isDark ? AppColors.darkSurface : Colors.white),
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(
+          color: agreed
+              ? AppColors.success.withValues(alpha: 0.35)
+              : AppColors.primary.withValues(alpha: 0.25),
+        ),
+      ),
+      child: Row(
+        children: [
+          Expanded(child: leading),
+          if (trailing != null) ...[
+            const SizedBox(width: 8),
+            Flexible(
+              flex: 2,
+              child: Align(
+                alignment: AlignmentDirectional.centerEnd,
+                child: trailing,
+              ),
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
 String _firstName(String? fullName) {
   final name = fullName?.trim() ?? '';
   if (name.isEmpty) return '—';
@@ -210,7 +322,7 @@ class _AgreeButton extends StatelessWidget {
                 height: 16,
                 child: CircularProgressIndicator(
                   strokeWidth: 2,
-                  color: Colors.white,
+                  color: AppColors.onPrimary,
                 ),
               )
             : Row(
@@ -219,7 +331,7 @@ class _AgreeButton extends StatelessWidget {
                   const Icon(
                     Icons.check_rounded,
                     size: 15,
-                    color: Colors.white,
+                    color: AppColors.onPrimary,
                   ),
                   const SizedBox(width: 5),
                   Flexible(
@@ -230,7 +342,7 @@ class _AgreeButton extends StatelessWidget {
                         fontFamily: 'Manrope',
                         fontSize: 12,
                         fontWeight: FontWeight.w800,
-                        color: Colors.white,
+                        color: AppColors.onPrimary,
                       ),
                     ),
                   ),

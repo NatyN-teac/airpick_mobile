@@ -44,55 +44,57 @@ class _VerificationHeroState extends State<VerificationHero>
   Widget build(BuildContext context) {
     final v = widget.verification;
     final isDark = widget.isDark;
-    final textPrimary =
-        isDark ? AppColors.darkTextPrimary : AppColors.textPrimary;
-    final textSecondary =
-        isDark ? AppColors.darkTextSecondary : AppColors.textSecondary;
+    final textPrimary = isDark
+        ? AppColors.darkTextPrimary
+        : AppColors.textPrimary;
+    final textSecondary = isDark
+        ? AppColors.darkTextSecondary
+        : AppColors.textSecondary;
     final l = l10n(context);
 
     final (icon, accent, title, subtitle) = switch (true) {
       _ when v?.isApproved == true => (
-          Icons.verified_rounded,
-          AppColors.success,
-          l.avStatusVerifiedTitle,
-          l.avStatusVerifiedBody,
-        ),
+        Icons.verified_rounded,
+        AppColors.success,
+        l.avStatusVerifiedTitle,
+        l.avStatusVerifiedBody,
+      ),
       _ when v?.isLocked == true => (
-          Icons.lock_outline_rounded,
-          AppColors.error,
-          l.avStatusLockedTitle,
-          l.avStatusLockedBody,
-        ),
+        Icons.lock_outline_rounded,
+        AppColors.error,
+        l.avStatusLockedTitle,
+        l.avStatusLockedBody,
+      ),
       _ when v?.isUnderReview == true => (
-          Icons.hourglass_top_rounded,
-          AppColors.warning,
-          l.avStatusReviewTitle,
-          l.avStatusReviewBody,
-        ),
+        Icons.hourglass_top_rounded,
+        AppColors.warning,
+        l.avStatusReviewTitle,
+        l.avStatusReviewBody,
+      ),
       _ when v?.isRejected == true => (
-          Icons.refresh_rounded,
-          AppColors.error,
-          v!.isResubmissionRequested
-              ? l.avStatusResubmitTitle
-              : l.avStatusDeclinedTitle,
-          v.isCoolingDown()
-              ? l.avStatusCooldownBody(
-                  formatVerificationTime(context, v.canRetryAt!),
-                )
-              : l.avStatusRejectedBody,
-        ),
+        Icons.refresh_rounded,
+        AppColors.error,
+        v!.isResubmissionRequested
+            ? l.avStatusResubmitTitle
+            : l.avStatusDeclinedTitle,
+        v.isCoolingDown()
+            ? l.avStatusCooldownBody(
+                formatVerificationTime(context, v.canRetryAt!),
+              )
+            : l.avStatusRejectedBody,
+      ),
       _ when v?.isCapturing == true => (
-          Icons.photo_camera_outlined,
-          AppColors.primary,
-          l.avStatusCapturingTitle,
-          l.avStatusCapturingBody,
-        ),
+        Icons.photo_camera_outlined,
+        AppColors.primary,
+        l.avStatusCapturingTitle,
+        l.avStatusCapturingBody,
+      ),
       _ => (
-          Icons.shield_outlined,
-          AppColors.primary,
-          l.avStatusDefaultTitle,
-          l.avStatusDefaultBody,
-        ),
+        Icons.shield_outlined,
+        AppColors.primary,
+        l.avStatusDefaultTitle,
+        l.avStatusDefaultBody,
+      ),
     };
 
     return Column(
@@ -134,7 +136,10 @@ class _VerificationHeroState extends State<VerificationHero>
                       accent.withValues(alpha: 0.06),
                     ],
                   ),
-                  border: Border.all(color: accent.withValues(alpha: 0.35), width: 1.5),
+                  border: Border.all(
+                    color: accent.withValues(alpha: 0.35),
+                    width: 1.5,
+                  ),
                   boxShadow: [
                     BoxShadow(
                       color: accent.withValues(alpha: 0.18),
@@ -248,13 +253,14 @@ class _StepDot extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final inactive =
-        isDark ? AppColors.darkTextTertiary : AppColors.textTertiary;
+    final inactive = isDark
+        ? AppColors.darkTextTertiary
+        : AppColors.textTertiary;
     final color = isComplete
         ? AppColors.success
         : isActive
-            ? AppColors.primary
-            : inactive;
+        ? AppColors.primary
+        : inactive;
 
     return Column(
       children: [
@@ -309,8 +315,9 @@ class VerificationChecklistCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final cardBg = isDark ? AppColors.darkSurface : Colors.white;
     final border = isDark ? AppColors.darkBorder : AppColors.border;
-    final textPrimary =
-        isDark ? AppColors.darkTextPrimary : AppColors.textPrimary;
+    final textPrimary = isDark
+        ? AppColors.darkTextPrimary
+        : AppColors.textPrimary;
     final l = l10n(context);
 
     final items = [
@@ -391,34 +398,33 @@ class VerificationTrustRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final chipBg = isDark ? AppColors.darkSurface : AppColors.surface;
     final border = isDark ? AppColors.darkBorder : AppColors.border;
-    final text =
-        isDark ? AppColors.darkTextSecondary : AppColors.textSecondary;
+    final text = isDark ? AppColors.darkTextSecondary : AppColors.textSecondary;
     final l = l10n(context);
 
     Widget chip(IconData icon, String label) => Container(
-          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
-          decoration: BoxDecoration(
-            color: chipBg,
-            borderRadius: BorderRadius.circular(999),
-            border: Border.all(color: border),
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+      decoration: BoxDecoration(
+        color: chipBg,
+        borderRadius: BorderRadius.circular(999),
+        border: Border.all(color: border),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(icon, size: 14, color: context.primaryFg),
+          const SizedBox(width: 6),
+          Text(
+            label,
+            style: TextStyle(
+              fontFamily: 'Manrope',
+              fontSize: 11,
+              fontWeight: FontWeight.w600,
+              color: text,
+            ),
           ),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Icon(icon, size: 14, color: AppColors.primary),
-              const SizedBox(width: 6),
-              Text(
-                label,
-                style: TextStyle(
-                  fontFamily: 'Manrope',
-                  fontSize: 11,
-                  fontWeight: FontWeight.w600,
-                  color: text,
-                ),
-              ),
-            ],
-          ),
-        );
+        ],
+      ),
+    );
 
     return Wrap(
       spacing: 8,

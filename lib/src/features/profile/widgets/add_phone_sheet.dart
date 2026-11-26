@@ -191,7 +191,7 @@ class _AddPhoneSheetState extends State<_AddPhoneSheet> {
                               height: 18,
                               child: CircularProgressIndicator(
                                 strokeWidth: 2,
-                                color: Colors.white,
+                                color: AppColors.onPrimary,
                               ),
                             )
                           : Text(
@@ -200,7 +200,7 @@ class _AddPhoneSheetState extends State<_AddPhoneSheet> {
                                 fontFamily: 'Manrope',
                                 fontSize: 14,
                                 fontWeight: FontWeight.w800,
-                                color: Colors.white,
+                                color: AppColors.onPrimary,
                               ),
                             ),
                     ),

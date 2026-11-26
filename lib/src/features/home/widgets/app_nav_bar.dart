@@ -133,9 +133,10 @@ class _NavItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final selectedColor = AppColors.primary;
-    final unselectedColor =
-        isDark ? AppColors.darkTextTertiary : const Color(0xFF9CA3AF);
+    final selectedColor = context.primaryFg;
+    final unselectedColor = isDark
+        ? AppColors.darkTextTertiary
+        : const Color(0xFF9CA3AF);
 
     return Expanded(
       child: GestureDetector(
@@ -164,9 +165,13 @@ class _NavItem extends StatelessWidget {
                       right: -6,
                       child: Container(
                         padding: const EdgeInsets.symmetric(
-                            horizontal: 4, vertical: 1),
+                          horizontal: 4,
+                          vertical: 1,
+                        ),
                         constraints: const BoxConstraints(
-                            minWidth: 16, minHeight: 16),
+                          minWidth: 16,
+                          minHeight: 16,
+                        ),
                         decoration: BoxDecoration(
                           color: AppColors.error,
                           borderRadius: BorderRadius.circular(8),
@@ -197,8 +202,7 @@ class _NavItem extends StatelessWidget {
                 style: TextStyle(
                   fontFamily: 'Manrope',
                   fontSize: 10,
-                  fontWeight:
-                      _selected ? FontWeight.w700 : FontWeight.w500,
+                  fontWeight: _selected ? FontWeight.w700 : FontWeight.w500,
                   color: _selected ? selectedColor : unselectedColor,
                 ),
                 child: Text(label),

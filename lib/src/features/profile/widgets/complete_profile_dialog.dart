@@ -94,14 +94,15 @@ class _CompleteProfileDialogState extends State<_CompleteProfileDialog> {
     );
 
     try {
-      final detail =
-          await context.read<UserRepository>().updateUserProfile(request);
+      final detail = await context.read<UserRepository>().updateUserProfile(
+        request,
+      );
       if (!mounted) return;
       context.read<CurrentUserCubit>().applySavedDetails(
-            request: request,
-            detail: detail,
-            emailFallback: current?.email,
-          );
+        request: request,
+        detail: detail,
+        emailFallback: current?.email,
+      );
       await context.read<SettingsRepository>().setBasicsPrompted();
       if (!mounted) return;
       Navigator.of(context).pop();
@@ -118,10 +119,12 @@ class _CompleteProfileDialogState extends State<_CompleteProfileDialog> {
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final surface = isDark ? AppColors.darkSurface : Colors.white;
-    final textPrimary =
-        isDark ? AppColors.darkTextPrimary : AppColors.textPrimary;
-    final textSecondary =
-        isDark ? AppColors.darkTextSecondary : AppColors.textSecondary;
+    final textPrimary = isDark
+        ? AppColors.darkTextPrimary
+        : AppColors.textPrimary;
+    final textSecondary = isDark
+        ? AppColors.darkTextSecondary
+        : AppColors.textSecondary;
 
     // Mandatory: block the system back button too.
     return PopScope(
@@ -190,14 +193,17 @@ class _CompleteProfileDialogState extends State<_CompleteProfileDialog> {
                   style: FilledButton.styleFrom(
                     backgroundColor: AppColors.primary,
                     shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(14)),
+                      borderRadius: BorderRadius.circular(14),
+                    ),
                   ),
                   child: _busy
                       ? const SizedBox(
                           width: 20,
                           height: 20,
                           child: CircularProgressIndicator(
-                              strokeWidth: 2, color: Colors.white),
+                            strokeWidth: 2,
+                            color: AppColors.onPrimary,
+                          ),
                         )
                       : const Text(
                           'Save and continue',
@@ -216,27 +222,28 @@ class _CompleteProfileDialogState extends State<_CompleteProfileDialog> {
   }
 
   Widget _field(String label, TextEditingController c, bool isDark) {
-    final textPrimary =
-        isDark ? AppColors.darkTextPrimary : AppColors.textPrimary;
-    final fill = isDark ? AppColors.darkInputBackground : AppColors.inputBackground;
+    final textPrimary = isDark
+        ? AppColors.darkTextPrimary
+        : AppColors.textPrimary;
+    final fill = isDark
+        ? AppColors.darkInputBackground
+        : AppColors.inputBackground;
     final border = isDark ? AppColors.darkBorder : AppColors.border;
     return TextField(
       controller: c,
       enabled: !_busy,
       onChanged: (_) => setState(() {}),
       textCapitalization: TextCapitalization.words,
-      style: TextStyle(
-        fontFamily: 'Manrope',
-        fontSize: 14,
-        color: textPrimary,
-      ),
+      style: TextStyle(fontFamily: 'Manrope', fontSize: 14, color: textPrimary),
       decoration: InputDecoration(
         labelText: label,
         labelStyle: const TextStyle(fontFamily: 'Manrope', fontSize: 13),
         filled: true,
         fillColor: fill,
-        contentPadding:
-            const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
+        contentPadding: const EdgeInsets.symmetric(
+          horizontal: 14,
+          vertical: 14,
+        ),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
           borderSide: BorderSide(color: border),
@@ -254,7 +261,9 @@ class _CompleteProfileDialogState extends State<_CompleteProfileDialog> {
   }
 
   Widget _dobField(bool isDark, Color textPrimary, Color textSecondary) {
-    final fill = isDark ? AppColors.darkInputBackground : AppColors.inputBackground;
+    final fill = isDark
+        ? AppColors.darkInputBackground
+        : AppColors.inputBackground;
     final border = isDark ? AppColors.darkBorder : AppColors.border;
     return InkWell(
       onTap: _busy ? null : _pickDob,

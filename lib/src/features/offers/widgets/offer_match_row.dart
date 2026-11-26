@@ -29,10 +29,12 @@ class OfferMatchRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final surface = isDark ? AppColors.darkSurface : Colors.white;
-    final textPrimary =
-        isDark ? AppColors.darkTextPrimary : AppColors.textPrimary;
-    final textSecondary =
-        isDark ? AppColors.darkTextSecondary : AppColors.textSecondary;
+    final textPrimary = isDark
+        ? AppColors.darkTextPrimary
+        : AppColors.textPrimary;
+    final textSecondary = isDark
+        ? AppColors.darkTextSecondary
+        : AppColors.textSecondary;
     final border = isDark ? AppColors.darkBorder : AppColors.border;
     final isPending = match.status.toUpperCase() == 'PENDING';
     final canChat = match.hasAvailableChat;
@@ -91,20 +93,28 @@ class OfferMatchRow extends StatelessWidget {
                 ),
                 const SizedBox(width: 8),
                 if (canChat)
-                  const Icon(Icons.chat_bubble_outline_rounded,
-                      size: 18, color: AppColors.primary)
+                  Icon(
+                    Icons.chat_bubble_outline_rounded,
+                    size: 18,
+                    color: context.primaryFg,
+                  )
                 else if (isPending)
                   Row(
                     children: [
-                      Text('Review',
-                          style: TextStyle(
-                            fontFamily: 'Manrope',
-                            fontSize: 12,
-                            fontWeight: FontWeight.w700,
-                            color: AppColors.primary,
-                          )),
-                      const Icon(Icons.chevron_right_rounded,
-                          size: 18, color: AppColors.primary),
+                      Text(
+                        'Review',
+                        style: TextStyle(
+                          fontFamily: 'Manrope',
+                          fontSize: 12,
+                          fontWeight: FontWeight.w700,
+                          color: context.primaryFg,
+                        ),
+                      ),
+                      Icon(
+                        Icons.chevron_right_rounded,
+                        size: 18,
+                        color: context.primaryFg,
+                      ),
                     ],
                   ),
               ],
@@ -127,28 +137,27 @@ class _MatchStatusChip extends StatelessWidget {
   const _MatchStatusChip({required this.status});
 
   Color get _c => switch (status.toUpperCase()) {
-        'PENDING' => AppColors.warning,
-        'ACCEPTED' ||
-        'IN_PROGRESS' ||
-        'IN_DELIVERY' ||
-        'CARRIER_DELIVERED' =>
-          AppColors.info,
-        'COMPLETED' => AppColors.success,
-        'REJECTED' || 'CANCELLED' => AppColors.error,
-        _ => AppColors.textSecondary,
-      };
+    'PENDING' => AppColors.warning,
+    'ACCEPTED' ||
+    'IN_PROGRESS' ||
+    'IN_DELIVERY' ||
+    'CARRIER_DELIVERED' => AppColors.info,
+    'COMPLETED' => AppColors.success,
+    'REJECTED' || 'CANCELLED' => AppColors.error,
+    _ => AppColors.textSecondary,
+  };
 
   String get _label => switch (status.toUpperCase()) {
-        'PENDING' => 'Pending',
-        'ACCEPTED' => 'Accepted',
-        'IN_PROGRESS' => 'In transit',
-        'IN_DELIVERY' => 'In delivery',
-        'CARRIER_DELIVERED' => 'Awaiting confirmation',
-        'COMPLETED' => 'Delivered',
-        'REJECTED' => 'Rejected',
-        'CANCELLED' => 'Cancelled',
-        _ => status,
-      };
+    'PENDING' => 'Pending',
+    'ACCEPTED' => 'Accepted',
+    'IN_PROGRESS' => 'In transit',
+    'IN_DELIVERY' => 'In delivery',
+    'CARRIER_DELIVERED' => 'Awaiting confirmation',
+    'COMPLETED' => 'Delivered',
+    'REJECTED' => 'Rejected',
+    'CANCELLED' => 'Cancelled',
+    _ => status,
+  };
 
   @override
   Widget build(BuildContext context) {
@@ -232,21 +241,25 @@ class _OfferMatchActionsSheetState extends State<_OfferMatchActionsSheet> {
       context: context,
       builder: (ctx) {
         final isDark = Theme.of(ctx).brightness == Brightness.dark;
-        final textPrimary =
-            isDark ? AppColors.darkTextPrimary : AppColors.textPrimary;
+        final textPrimary = isDark
+            ? AppColors.darkTextPrimary
+            : AppColors.textPrimary;
         return StatefulBuilder(
           builder: (ctx, setLocal) {
             final canSubmit = controller.text.trim().isNotEmpty;
             return AlertDialog(
               backgroundColor: isDark ? AppColors.darkSurface : Colors.white,
-              shape:
-                  RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
-              title: Text('Reject match?',
-                  style: TextStyle(
-                    fontFamily: 'Manrope',
-                    fontWeight: FontWeight.w800,
-                    color: textPrimary,
-                  )),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(18),
+              ),
+              title: Text(
+                'Reject match?',
+                style: TextStyle(
+                  fontFamily: 'Manrope',
+                  fontWeight: FontWeight.w800,
+                  color: textPrimary,
+                ),
+              ),
               content: TextField(
                 controller: controller,
                 autofocus: true,
@@ -270,21 +283,25 @@ class _OfferMatchActionsSheetState extends State<_OfferMatchActionsSheet> {
               actions: [
                 TextButton(
                   onPressed: () => Navigator.of(ctx).pop(),
-                  child: const Text('Cancel',
-                      style: TextStyle(fontFamily: 'Manrope')),
+                  child: const Text(
+                    'Cancel',
+                    style: TextStyle(fontFamily: 'Manrope'),
+                  ),
                 ),
                 TextButton(
                   onPressed: canSubmit
                       ? () => Navigator.of(ctx).pop(controller.text.trim())
                       : null,
-                  child: Text('Reject',
-                      style: TextStyle(
-                        fontFamily: 'Manrope',
-                        color: canSubmit
-                            ? AppColors.error
-                            : AppColors.textDisabled,
-                        fontWeight: FontWeight.w700,
-                      )),
+                  child: Text(
+                    'Reject',
+                    style: TextStyle(
+                      fontFamily: 'Manrope',
+                      color: canSubmit
+                          ? AppColors.error
+                          : AppColors.textDisabled,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
                 ),
               ],
             );
@@ -309,10 +326,12 @@ class _OfferMatchActionsSheetState extends State<_OfferMatchActionsSheet> {
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final surface = isDark ? AppColors.darkSurface : Colors.white;
-    final textPrimary =
-        isDark ? AppColors.darkTextPrimary : AppColors.textPrimary;
-    final textSecondary =
-        isDark ? AppColors.darkTextSecondary : AppColors.textSecondary;
+    final textPrimary = isDark
+        ? AppColors.darkTextPrimary
+        : AppColors.textPrimary;
+    final textSecondary = isDark
+        ? AppColors.darkTextSecondary
+        : AppColors.textSecondary;
     final isBusy = _busy != null;
     final items = widget.match.matchedItems;
 
@@ -342,13 +361,15 @@ class _OfferMatchActionsSheetState extends State<_OfferMatchActionsSheet> {
             ),
           ),
           const SizedBox(height: 18),
-          Text('Review match',
-              style: TextStyle(
-                fontFamily: 'Manrope',
-                fontSize: 18,
-                fontWeight: FontWeight.w800,
-                color: textPrimary,
-              )),
+          Text(
+            'Review match',
+            style: TextStyle(
+              fontFamily: 'Manrope',
+              fontSize: 18,
+              fontWeight: FontWeight.w800,
+              color: textPrimary,
+            ),
+          ),
           const SizedBox(height: 6),
           Text(
             'This sender wants to match with your offer. Accept to open a chat and arrange delivery, or reject with a reason.',
@@ -360,27 +381,32 @@ class _OfferMatchActionsSheetState extends State<_OfferMatchActionsSheet> {
             ),
           ),
           const SizedBox(height: 16),
-          ...items.map((it) => Padding(
-                padding: const EdgeInsets.only(bottom: 6),
-                child: Row(
-                  children: [
-                    const Icon(Icons.inventory_2_outlined,
-                        size: 15, color: AppColors.primary),
-                    const SizedBox(width: 8),
-                    Expanded(
-                      child: Text(
-                        '${OfferQty.format(it.quantity)}× ${it.itemName}',
-                        style: TextStyle(
-                          fontFamily: 'Manrope',
-                          fontSize: 13,
-                          fontWeight: FontWeight.w600,
-                          color: textPrimary,
-                        ),
+          ...items.map(
+            (it) => Padding(
+              padding: const EdgeInsets.only(bottom: 6),
+              child: Row(
+                children: [
+                  Icon(
+                    Icons.inventory_2_outlined,
+                    size: 15,
+                    color: context.primaryFg,
+                  ),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: Text(
+                      '${OfferQty.format(it.quantity)}× ${it.itemName}',
+                      style: TextStyle(
+                        fontFamily: 'Manrope',
+                        fontSize: 13,
+                        fontWeight: FontWeight.w600,
+                        color: textPrimary,
                       ),
                     ),
-                  ],
-                ),
-              )),
+                  ),
+                ],
+              ),
+            ),
+          ),
           const SizedBox(height: 18),
           Row(
             children: [
@@ -391,21 +417,26 @@ class _OfferMatchActionsSheetState extends State<_OfferMatchActionsSheet> {
                     minimumSize: const Size.fromHeight(48),
                     side: const BorderSide(color: AppColors.error),
                     shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(14)),
+                      borderRadius: BorderRadius.circular(14),
+                    ),
                   ),
                   child: _busy == 'reject'
                       ? const SizedBox(
                           width: 18,
                           height: 18,
                           child: CircularProgressIndicator(
-                              strokeWidth: 2, color: AppColors.error),
+                            strokeWidth: 2,
+                            color: AppColors.error,
+                          ),
                         )
-                      : const Text('Reject',
+                      : const Text(
+                          'Reject',
                           style: TextStyle(
                             fontFamily: 'Manrope',
                             fontWeight: FontWeight.w700,
                             color: AppColors.error,
-                          )),
+                          ),
+                        ),
                 ),
               ),
               const SizedBox(width: 12),
@@ -416,20 +447,25 @@ class _OfferMatchActionsSheetState extends State<_OfferMatchActionsSheet> {
                     backgroundColor: AppColors.primary,
                     minimumSize: const Size.fromHeight(48),
                     shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(14)),
+                      borderRadius: BorderRadius.circular(14),
+                    ),
                   ),
                   child: _busy == 'accept'
                       ? const SizedBox(
                           width: 18,
                           height: 18,
                           child: CircularProgressIndicator(
-                              strokeWidth: 2, color: Colors.white),
+                            strokeWidth: 2,
+                            color: AppColors.onPrimary,
+                          ),
                         )
-                      : const Text('Accept',
+                      : const Text(
+                          'Accept',
                           style: TextStyle(
                             fontFamily: 'Manrope',
                             fontWeight: FontWeight.w700,
-                          )),
+                          ),
+                        ),
                 ),
               ),
             ],

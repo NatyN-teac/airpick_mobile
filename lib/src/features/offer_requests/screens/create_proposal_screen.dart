@@ -48,8 +48,9 @@ class CreateProposalScreen extends StatelessWidget {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final bg = isDark ? AppColors.darkBackground : AppColors.background;
     final l = l10n(context);
-    final textPrimary =
-        isDark ? AppColors.darkTextPrimary : AppColors.textPrimary;
+    final textPrimary = isDark
+        ? AppColors.darkTextPrimary
+        : AppColors.textPrimary;
 
     return BlocConsumer<CreateProposalCubit, CreateProposalState>(
       listenWhen: (p, c) => c.created && !p.created,
@@ -58,8 +59,10 @@ class CreateProposalScreen extends StatelessWidget {
         Navigator.of(context).pop();
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text(l.createProposalSent,
-                style: const TextStyle(fontFamily: 'Manrope')),
+            content: Text(
+              l.createProposalSent,
+              style: const TextStyle(fontFamily: 'Manrope'),
+            ),
             backgroundColor: AppColors.success,
           ),
         );
@@ -76,24 +79,27 @@ class CreateProposalScreen extends StatelessWidget {
               icon: Icon(Icons.arrow_back_rounded, color: textPrimary),
               onPressed: () => Navigator.of(context).pop(),
             ),
-            title: Text(l.sendProposal,
-                style: TextStyle(
-                  fontFamily: 'Manrope',
-                  fontSize: 16,
-                  fontWeight: FontWeight.w800,
-                  color: textPrimary,
-                  letterSpacing: -0.3,
-                )),
+            title: Text(
+              l.sendProposal,
+              style: TextStyle(
+                fontFamily: 'Manrope',
+                fontSize: 16,
+                fontWeight: FontWeight.w800,
+                color: textPrimary,
+                letterSpacing: -0.3,
+              ),
+            ),
           ),
           body: SingleChildScrollView(
             keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
             padding: EdgeInsets.fromLTRB(
-                18,
-                8,
-                18,
-                MediaQuery.of(context).padding.bottom +
-                    MediaQuery.of(context).viewInsets.bottom +
-                    48),
+              18,
+              8,
+              18,
+              MediaQuery.of(context).padding.bottom +
+                  MediaQuery.of(context).viewInsets.bottom +
+                  48,
+            ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -104,96 +110,118 @@ class CreateProposalScreen extends StatelessWidget {
                   const Padding(
                     padding: EdgeInsets.symmetric(vertical: 8),
                     child: Center(
-                        child: CircularProgressIndicator(
-                            strokeWidth: 2, color: AppColors.primary)),
+                      child: CircularProgressIndicator(
+                        strokeWidth: 2,
+                        color: AppColors.primary,
+                      ),
+                    ),
                   )
                 else ...[
                   // Constrain airports to the request's countries so the carrier
                   // can only pick a flight matching the requested route.
-                  FormLabel('From  ·  ${cubit.request.sourceCountry}',
-                      isDark: isDark),
+                  FormLabel(
+                    'From  ·  ${cubit.request.sourceCountry}',
+                    isDark: isDark,
+                  ),
                   const SizedBox(height: 6),
                   AirportPicker(
                     isDark: isDark,
                     airports: _airportsIn(
-                        state.airports, cubit.request.sourceCountry),
+                      state.airports,
+                      cubit.request.sourceCountry,
+                    ),
                     selected: state.fromAirport,
                     hint: l.airportInCountry(cubit.request.sourceCountry),
                     onSelected: cubit.setFromAirport,
                   ),
                   const SizedBox(height: 10),
-                  FormLabel('To  ·  ${cubit.request.destinationCountry}',
-                      isDark: isDark),
+                  FormLabel(
+                    'To  ·  ${cubit.request.destinationCountry}',
+                    isDark: isDark,
+                  ),
                   const SizedBox(height: 6),
                   AirportPicker(
                     isDark: isDark,
                     airports: _airportsIn(
-                        state.airports, cubit.request.destinationCountry),
+                      state.airports,
+                      cubit.request.destinationCountry,
+                    ),
                     selected: state.toAirport,
                     hint: l.airportInCountry(cubit.request.destinationCountry),
                     onSelected: cubit.setToAirport,
                   ),
                 ],
                 const SizedBox(height: 12),
-                Row(children: [
-                  Expanded(
-                    child: DateTimeTile(
-                      isDark: isDark,
-                      label: l.departureDate,
-                      value: state.departureDate,
-                      onTap: () async {
-                        final d = await _pickDate(context, state.departureDate);
-                        if (d != null) cubit.setDepartureDate(d);
-                      },
+                Row(
+                  children: [
+                    Expanded(
+                      child: DateTimeTile(
+                        isDark: isDark,
+                        label: l.departureDate,
+                        value: state.departureDate,
+                        onTap: () async {
+                          final d = await _pickDate(
+                            context,
+                            state.departureDate,
+                          );
+                          if (d != null) cubit.setDepartureDate(d);
+                        },
+                      ),
                     ),
-                  ),
-                  const SizedBox(width: 10),
-                  Expanded(
-                    child: DateTimeTile(
-                      isDark: isDark,
-                      label: l.departureTime,
-                      isTime: true,
-                      timeValue: state.departureTime,
-                      onTap: () async {
-                        final t = await showTimePicker(
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: DateTimeTile(
+                        isDark: isDark,
+                        label: l.departureTime,
+                        isTime: true,
+                        timeValue: state.departureTime,
+                        onTap: () async {
+                          final t = await showTimePicker(
                             context: context,
-                            initialTime:
-                                state.departureTime ?? TimeOfDay.now());
-                        if (t != null) cubit.setDepartureTime(t);
-                      },
+                            initialTime: state.departureTime ?? TimeOfDay.now(),
+                          );
+                          if (t != null) cubit.setDepartureTime(t);
+                        },
+                      ),
                     ),
-                  ),
-                ]),
+                  ],
+                ),
                 const SizedBox(height: 10),
-                Row(children: [
-                  Expanded(
-                    child: DateTimeTile(
-                      isDark: isDark,
-                      label: l.arrivalDate,
-                      value: state.arrivalDate,
-                      onTap: () async {
-                        final d = await _pickDate(context, state.arrivalDate,
-                            first: state.departureDate);
-                        if (d != null) cubit.setArrivalDate(d);
-                      },
+                Row(
+                  children: [
+                    Expanded(
+                      child: DateTimeTile(
+                        isDark: isDark,
+                        label: l.arrivalDate,
+                        value: state.arrivalDate,
+                        onTap: () async {
+                          final d = await _pickDate(
+                            context,
+                            state.arrivalDate,
+                            first: state.departureDate,
+                          );
+                          if (d != null) cubit.setArrivalDate(d);
+                        },
+                      ),
                     ),
-                  ),
-                  const SizedBox(width: 10),
-                  Expanded(
-                    child: DateTimeTile(
-                      isDark: isDark,
-                      label: l.arrivalTime,
-                      isTime: true,
-                      timeValue: state.arrivalTime,
-                      onTap: () async {
-                        final t = await showTimePicker(
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: DateTimeTile(
+                        isDark: isDark,
+                        label: l.arrivalTime,
+                        isTime: true,
+                        timeValue: state.arrivalTime,
+                        onTap: () async {
+                          final t = await showTimePicker(
                             context: context,
-                            initialTime: state.arrivalTime ?? TimeOfDay.now());
-                        if (t != null) cubit.setArrivalTime(t);
-                      },
+                            initialTime: state.arrivalTime ?? TimeOfDay.now(),
+                          );
+                          if (t != null) cubit.setArrivalTime(t);
+                        },
+                      ),
                     ),
-                  ),
-                ]),
+                  ],
+                ),
                 const SizedBox(height: 20),
 
                 // ── Pickup / delivery ───────────────────────────────
@@ -201,10 +229,7 @@ class CreateProposalScreen extends StatelessWidget {
                 const SizedBox(height: 8),
                 FormLabel(l.pickupArea, isDark: isDark),
                 const SizedBox(height: 4),
-                _FieldHint(
-                  l.pickupAreaHelp,
-                  isDark: isDark,
-                ),
+                _FieldHint(l.pickupAreaHelp, isDark: isDark),
                 const SizedBox(height: 6),
                 FormTextField(
                   isDark: isDark,
@@ -226,10 +251,7 @@ class CreateProposalScreen extends StatelessWidget {
                 // ── Meetup places ─────────────────────────────────────
                 _SectionTitle(l.meetupPlaces, isDark: isDark),
                 const SizedBox(height: 4),
-                _FieldHint(
-                  l.meetupHelp,
-                  isDark: isDark,
-                ),
+                _FieldHint(l.meetupHelp, isDark: isDark),
                 const SizedBox(height: 8),
                 MeetupPlacesField(
                   isDark: isDark,
@@ -253,20 +275,22 @@ class CreateProposalScreen extends StatelessWidget {
                           onTap: () => cubit.togglePaymentMethod(m),
                           child: Container(
                             padding: const EdgeInsets.symmetric(
-                                horizontal: 14, vertical: 7),
+                              horizontal: 14,
+                              vertical: 7,
+                            ),
                             decoration: BoxDecoration(
                               color: active
                                   ? AppColors.primary.withValues(alpha: 0.12)
                                   : (isDark
-                                      ? AppColors.darkSurface
-                                      : AppColors.surface),
+                                        ? AppColors.darkSurface
+                                        : AppColors.surface),
                               borderRadius: BorderRadius.circular(10),
                               border: Border.all(
                                 color: active
                                     ? AppColors.primary
                                     : (isDark
-                                        ? AppColors.darkBorder
-                                        : AppColors.border),
+                                          ? AppColors.darkBorder
+                                          : AppColors.border),
                               ),
                             ),
                             child: Text(
@@ -276,10 +300,10 @@ class CreateProposalScreen extends StatelessWidget {
                                 fontSize: 12,
                                 fontWeight: FontWeight.w600,
                                 color: active
-                                    ? AppColors.primary
+                                    ? context.primaryFg
                                     : (isDark
-                                        ? AppColors.darkTextSecondary
-                                        : AppColors.textSecondary),
+                                          ? AppColors.darkTextSecondary
+                                          : AppColors.textSecondary),
                               ),
                             ),
                           ),
@@ -310,24 +334,29 @@ class CreateProposalScreen extends StatelessWidget {
                     _SectionTitle(l.priceTheItems, isDark: isDark),
                     const Spacer(),
                     if (state.partialAllowed)
-                      Text(l.partialAllowed,
-                          style: const TextStyle(
-                              fontFamily: 'Manrope',
-                              fontSize: 11,
-                              color: AppColors.info)),
+                      Text(
+                        l.partialAllowed,
+                        style: const TextStyle(
+                          fontFamily: 'Manrope',
+                          fontSize: 11,
+                          color: AppColors.info,
+                        ),
+                      ),
                   ],
                 ),
                 const SizedBox(height: 8),
                 // Scrollable when there are many items so the form stays compact
                 if (state.items.length <= 3)
-                  ...state.items.map((d) => _ItemPriceRow(
-                        draft: d,
-                        isDark: isDark,
-                        currencySymbol: state.currency.symbol,
-                        canDeselect: state.partialAllowed,
-                        onToggle: () => cubit.toggleItem(d.item.id),
-                        onPrice: (v) => cubit.setItemPrice(d.item.id, v),
-                      ))
+                  ...state.items.map(
+                    (d) => _ItemPriceRow(
+                      draft: d,
+                      isDark: isDark,
+                      currencySymbol: state.currency.symbol,
+                      canDeselect: state.partialAllowed,
+                      onToggle: () => cubit.toggleItem(d.item.id),
+                      onPrice: (v) => cubit.setItemPrice(d.item.id, v),
+                    ),
+                  )
                 else
                   SizedBox(
                     height: 260,
@@ -363,31 +392,38 @@ class CreateProposalScreen extends StatelessWidget {
                 if (state.error != null)
                   Padding(
                     padding: const EdgeInsets.only(bottom: 10),
-                    child: Text(state.error!,
-                        style: const TextStyle(
-                            fontFamily: 'Manrope',
-                            fontSize: 12,
-                            color: AppColors.error)),
+                    child: Text(
+                      state.error!,
+                      style: const TextStyle(
+                        fontFamily: 'Manrope',
+                        fontSize: 12,
+                        color: AppColors.error,
+                      ),
+                    ),
                   ),
 
                 // ── Submit ──────────────────────────────────────────
                 Row(
                   children: [
                     Text(
-                        '${l.totalLabel}  ${state.currency.symbol}${state.total.toStringAsFixed(2)} ${state.currency.apiValue}',
-                        style: TextStyle(
-                          fontFamily: 'Manrope',
-                          fontSize: 15,
-                          fontWeight: FontWeight.w800,
-                          color: textPrimary,
-                        )),
+                      '${l.totalLabel}  ${state.currency.symbol}${state.total.toStringAsFixed(2)} ${state.currency.apiValue}',
+                      style: TextStyle(
+                        fontFamily: 'Manrope',
+                        fontSize: 15,
+                        fontWeight: FontWeight.w800,
+                        color: textPrimary,
+                      ),
+                    ),
                     if (state.isPartial) ...[
                       const SizedBox(width: 8),
-                      const Text('· Partial',
-                          style: TextStyle(
-                              fontFamily: 'Manrope',
-                              fontSize: 11,
-                              color: AppColors.info)),
+                      const Text(
+                        '· Partial',
+                        style: TextStyle(
+                          fontFamily: 'Manrope',
+                          fontSize: 11,
+                          color: AppColors.info,
+                        ),
+                      ),
                     ],
                     const Spacer(),
                     GestureDetector(
@@ -397,14 +433,17 @@ class CreateProposalScreen extends StatelessWidget {
                               if (state.isValid) {
                                 cubit.submit();
                               } else {
-                                appLogger.w("What is the error: ${cubit.markErrors()}");
-                                showMissingFields(
-                                    context, cubit.markErrors());
+                                appLogger.w(
+                                  "What is the error: ${cubit.markErrors()}",
+                                );
+                                showMissingFields(context, cubit.markErrors());
                               }
                             },
                       child: Container(
                         padding: const EdgeInsets.symmetric(
-                            horizontal: 28, vertical: 14),
+                          horizontal: 28,
+                          vertical: 14,
+                        ),
                         decoration: BoxDecoration(
                           gradient: state.isValid
                               ? AppColors.primaryGradient
@@ -412,8 +451,8 @@ class CreateProposalScreen extends StatelessWidget {
                           color: state.isValid
                               ? null
                               : (isDark
-                                  ? AppColors.darkBorder
-                                  : const Color(0xFFE2E8F0)),
+                                    ? AppColors.darkBorder
+                                    : const Color(0xFFE2E8F0)),
                           borderRadius: BorderRadius.circular(14),
                         ),
                         child: state.submitting
@@ -421,17 +460,21 @@ class CreateProposalScreen extends StatelessWidget {
                                 width: 18,
                                 height: 18,
                                 child: CircularProgressIndicator(
-                                    strokeWidth: 2, color: Colors.white),
+                                  strokeWidth: 2,
+                                  color: AppColors.onPrimary,
+                                ),
                               )
-                            : Text(l.submit,
+                            : Text(
+                                l.submit,
                                 style: TextStyle(
                                   fontFamily: 'Manrope',
                                   fontSize: 14,
                                   fontWeight: FontWeight.w700,
                                   color: state.isValid
-                                      ? Colors.white
+                                      ? AppColors.onPrimary
                                       : AppColors.textDisabled,
-                                )),
+                                ),
+                              ),
                       ),
                     ),
                   ],
@@ -450,8 +493,11 @@ class CreateProposalScreen extends StatelessWidget {
     return all.where((a) => a.country.trim().toLowerCase() == c).toList();
   }
 
-  Future<DateTime?> _pickDate(BuildContext context, DateTime? initial,
-      {DateTime? first}) {
+  Future<DateTime?> _pickDate(
+    BuildContext context,
+    DateTime? initial, {
+    DateTime? first,
+  }) {
     final firstDate = first ?? DateTime.now();
     final init = (initial != null && !initial.isBefore(firstDate))
         ? initial
@@ -472,15 +518,15 @@ class _SectionTitle extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Text(
-        text,
-        style: TextStyle(
-          fontFamily: 'Manrope',
-          fontSize: 15,
-          fontWeight: FontWeight.w800,
-          letterSpacing: -0.2,
-          color: isDark ? AppColors.darkTextPrimary : AppColors.textPrimary,
-        ),
-      );
+    text,
+    style: TextStyle(
+      fontFamily: 'Manrope',
+      fontSize: 15,
+      fontWeight: FontWeight.w800,
+      letterSpacing: -0.2,
+      color: isDark ? AppColors.darkTextPrimary : AppColors.textPrimary,
+    ),
+  );
 }
 
 class _FieldHint extends StatelessWidget {
@@ -490,14 +536,14 @@ class _FieldHint extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Text(
-        text,
-        style: TextStyle(
-          fontFamily: 'Manrope',
-          fontSize: 11,
-          height: 1.35,
-          color: isDark ? AppColors.darkTextTertiary : AppColors.textTertiary,
-        ),
-      );
+    text,
+    style: TextStyle(
+      fontFamily: 'Manrope',
+      fontSize: 11,
+      height: 1.35,
+      color: isDark ? AppColors.darkTextTertiary : AppColors.textTertiary,
+    ),
+  );
 }
 
 class _ItemPriceRow extends StatelessWidget {
@@ -521,10 +567,12 @@ class _ItemPriceRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final surface = isDark ? AppColors.darkSurface : AppColors.surface;
     final border = isDark ? AppColors.darkBorder : AppColors.border;
-    final textPrimary =
-        isDark ? AppColors.darkTextPrimary : AppColors.textPrimary;
-    final textSecondary =
-        isDark ? AppColors.darkTextSecondary : AppColors.textSecondary;
+    final textPrimary = isDark
+        ? AppColors.darkTextPrimary
+        : AppColors.textPrimary;
+    final textSecondary = isDark
+        ? AppColors.darkTextSecondary
+        : AppColors.textSecondary;
 
     return Container(
       margin: const EdgeInsets.only(bottom: 8),
@@ -548,11 +596,15 @@ class _ItemPriceRow extends StatelessWidget {
                 color: draft.selected ? AppColors.primary : Colors.transparent,
                 borderRadius: BorderRadius.circular(5),
                 border: Border.all(
-                    color: draft.selected ? AppColors.primary : border),
+                  color: draft.selected ? AppColors.primary : border,
+                ),
               ),
               child: draft.selected
-                  ? const Icon(Icons.check_rounded,
-                      size: 13, color: Colors.white)
+                  ? const Icon(
+                      Icons.check_rounded,
+                      size: 13,
+                      color: AppColors.onPrimary,
+                    )
                   : null,
             ),
           ),
@@ -561,18 +613,23 @@ class _ItemPriceRow extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(draft.item.name,
-                    style: TextStyle(
-                      fontFamily: 'Manrope',
-                      fontSize: 13,
-                      fontWeight: FontWeight.w600,
-                      color: textPrimary,
-                    )),
-                Text('× ${draft.item.quantity}',
-                    style: TextStyle(
-                        fontFamily: 'Manrope',
-                        fontSize: 10,
-                        color: textSecondary)),
+                Text(
+                  draft.item.name,
+                  style: TextStyle(
+                    fontFamily: 'Manrope',
+                    fontSize: 13,
+                    fontWeight: FontWeight.w600,
+                    color: textPrimary,
+                  ),
+                ),
+                Text(
+                  '× ${draft.item.quantity}',
+                  style: TextStyle(
+                    fontFamily: 'Manrope',
+                    fontSize: 10,
+                    color: textSecondary,
+                  ),
+                ),
               ],
             ),
           ),
@@ -581,37 +638,52 @@ class _ItemPriceRow extends StatelessWidget {
             width: 96,
             child: TextField(
               enabled: draft.selected,
-              keyboardType:
-                  const TextInputType.numberWithOptions(decimal: true),
+              keyboardType: const TextInputType.numberWithOptions(
+                decimal: true,
+              ),
               onChanged: (v) => onPrice(double.tryParse(v) ?? 0),
               style: TextStyle(
-                  fontFamily: 'Manrope', fontSize: 13, color: textPrimary),
+                fontFamily: 'Manrope',
+                fontSize: 13,
+                color: textPrimary,
+              ),
               decoration: InputDecoration(
                 prefixText: '$currencySymbol ',
                 prefixStyle: TextStyle(
-                    fontFamily: 'Manrope', fontSize: 13, color: textPrimary),
+                  fontFamily: 'Manrope',
+                  fontSize: 13,
+                  color: textPrimary,
+                ),
                 hintText: l10n(context).priceLabel,
                 hintStyle: TextStyle(
-                    fontFamily: 'Manrope',
-                    fontSize: 12,
-                    color: isDark
-                        ? AppColors.darkTextTertiary
-                        : AppColors.textTertiary),
+                  fontFamily: 'Manrope',
+                  fontSize: 12,
+                  color: isDark
+                      ? AppColors.darkTextTertiary
+                      : AppColors.textTertiary,
+                ),
                 isDense: true,
-                contentPadding:
-                    const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
+                contentPadding: const EdgeInsets.symmetric(
+                  horizontal: 8,
+                  vertical: 8,
+                ),
                 filled: true,
                 fillColor: isDark ? AppColors.darkBackground : Colors.white,
                 border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(8),
-                    borderSide: BorderSide(color: border)),
+                  borderRadius: BorderRadius.circular(8),
+                  borderSide: BorderSide(color: border),
+                ),
                 enabledBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(8),
-                    borderSide: BorderSide(color: border)),
+                  borderRadius: BorderRadius.circular(8),
+                  borderSide: BorderSide(color: border),
+                ),
                 focusedBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(8),
-                    borderSide:
-                        const BorderSide(color: AppColors.primary, width: 1.5)),
+                  borderRadius: BorderRadius.circular(8),
+                  borderSide: const BorderSide(
+                    color: AppColors.primary,
+                    width: 1.5,
+                  ),
+                ),
               ),
             ),
           ),

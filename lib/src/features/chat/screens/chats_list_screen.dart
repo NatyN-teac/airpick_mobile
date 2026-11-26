@@ -11,16 +11,16 @@ import 'chat_screen.dart';
 
 // Chat-list status chip: only non-default states get a label.
 String? _chatStatusLabel(String status) => switch (status.toUpperCase()) {
-      'IN_PROGRESS' || 'IN_DELIVERY' => 'In transit',
-      'COMPLETED' => 'Delivered',
-      _ => null,
-    };
+  'IN_PROGRESS' || 'IN_DELIVERY' => 'In transit',
+  'COMPLETED' => 'Delivered',
+  _ => null,
+};
 
 Color _chatStatusColor(String status) => switch (status.toUpperCase()) {
-      'IN_PROGRESS' || 'IN_DELIVERY' => AppColors.info,
-      'COMPLETED' => AppColors.success,
-      _ => AppColors.textSecondary,
-    };
+  'IN_PROGRESS' || 'IN_DELIVERY' => AppColors.info,
+  'COMPLETED' => AppColors.success,
+  _ => AppColors.textSecondary,
+};
 
 class ChatsListScreen extends StatelessWidget {
   const ChatsListScreen({super.key});
@@ -121,8 +121,8 @@ class _ChatTile extends StatelessWidget {
     final subtitle = summary.title.isNotEmpty && summary.title != title
         ? summary.title
         : (summary.lastMessage.isNotEmpty
-            ? summary.lastMessage
-            : 'No messages yet');
+              ? summary.lastMessage
+              : 'No messages yet');
 
     return InkWell(
       onTap: () => openChatScreen(context, summary.matchId),
@@ -140,10 +140,10 @@ class _ChatTile extends StatelessWidget {
               child: summary.otherPartyAvatarUrl == null
                   ? Text(
                       avatarName.isNotEmpty ? avatarName[0].toUpperCase() : '?',
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontFamily: 'Manrope',
                         fontWeight: FontWeight.w700,
-                        color: AppColors.primary,
+                        color: context.primaryFg,
                       ),
                     )
                   : null,
@@ -226,7 +226,7 @@ class _ChatTile extends StatelessWidget {
                         fontFamily: 'Manrope',
                         fontSize: 10,
                         fontWeight: FontWeight.w700,
-                        color: Colors.white,
+                        color: AppColors.onPrimary,
                       ),
                     ),
                   ),

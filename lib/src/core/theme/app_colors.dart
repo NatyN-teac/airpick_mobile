@@ -3,10 +3,19 @@ import 'package:flutter/material.dart';
 class AppColors {
   AppColors._();
 
-  // Primary
-  static const Color primary = Color(0xFFE35335);
-  static const Color primaryLight = Color(0xFFF56B4A);
-  static const Color primaryDark = Color(0xFFC73E1F);
+  // Primary: the orange in the Guzomy logo.
+  static const Color primary = Color(0xFFF99D36);
+  static const Color primaryLight = Color(0xFFFBB45E);
+  static const Color primaryDark = Color(0xFFE0821A);
+
+  /// Orange for text and icons on light surfaces: 5:1 on white, where the
+  /// logo orange is only 2.1:1. Use `context.primaryFg`, which switches back
+  /// to [primary] in dark mode.
+  static const Color primaryOnLight = Color(0xFFB45309);
+
+  /// Text and icons on primary fills. White on the logo orange is only
+  /// 2.1:1, dark navy is 7.7:1.
+  static const Color onPrimary = Color(0xFF1A202C);
 
   // Secondary
   static const Color secondary = Color(0xFF2D3748);
@@ -26,7 +35,8 @@ class AppColors {
 
   // Status
   static const Color success = Color(0xFF48BB78);
-  static const Color warning = Color(0xFFED8936);
+  // Amber, kept apart from the primary orange.
+  static const Color warning = Color(0xFFB7791F);
   static const Color error = Color(0xFFF56565);
   static const Color info = Color(0xFF4299E1);
 
@@ -75,4 +85,11 @@ class AppColors {
     end: Alignment.bottomCenter,
     colors: [background, surface],
   );
+}
+
+extension PrimaryForeground on BuildContext {
+  /// Orange for text and icons: darker in light mode, logo orange in dark.
+  Color get primaryFg => Theme.of(this).brightness == Brightness.dark
+      ? AppColors.primary
+      : AppColors.primaryOnLight;
 }

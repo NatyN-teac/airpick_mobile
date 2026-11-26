@@ -170,8 +170,9 @@ class _DeliveryDetailScreenState extends State<DeliveryDetailScreen> {
 
   // Sender confirms the carrier's delivery, completing the match.
   Future<void> _confirmDelivery() async {
-    final ok =
-        await _runAction(() => widget.repository.confirmDelivery(_match.id));
+    final ok = await _runAction(
+      () => widget.repository.confirmDelivery(_match.id),
+    );
     if (ok && mounted) _snack('Delivery confirmed');
   }
 
@@ -210,14 +211,18 @@ class _DeliveryDetailScreenState extends State<DeliveryDetailScreen> {
               children: [
                 ListTile(
                   leading: const Icon(Icons.photo_library_outlined),
-                  title: const Text('Photo library',
-                      style: TextStyle(fontFamily: 'Manrope')),
+                  title: const Text(
+                    'Photo library',
+                    style: TextStyle(fontFamily: 'Manrope'),
+                  ),
                   onTap: () => Navigator.pop(ctx, ImageSource.gallery),
                 ),
                 ListTile(
                   leading: const Icon(Icons.camera_alt_outlined),
-                  title: const Text('Camera',
-                      style: TextStyle(fontFamily: 'Manrope')),
+                  title: const Text(
+                    'Camera',
+                    style: TextStyle(fontFamily: 'Manrope'),
+                  ),
                   onTap: () => Navigator.pop(ctx, ImageSource.camera),
                 ),
               ],
@@ -242,10 +247,12 @@ class _DeliveryDetailScreenState extends State<DeliveryDetailScreen> {
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final bg = isDark ? AppColors.darkBackground : AppColors.background;
-    final textPrimary =
-        isDark ? AppColors.darkTextPrimary : AppColors.textPrimary;
-    final textSecondary =
-        isDark ? AppColors.darkTextSecondary : AppColors.textSecondary;
+    final textPrimary = isDark
+        ? AppColors.darkTextPrimary
+        : AppColors.textPrimary;
+    final textSecondary = isDark
+        ? AppColors.darkTextSecondary
+        : AppColors.textSecondary;
 
     return Scaffold(
       backgroundColor: bg,
@@ -299,20 +306,24 @@ class _DeliveryDetailScreenState extends State<DeliveryDetailScreen> {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text('Total',
-                  style: TextStyle(
-                    fontFamily: 'Manrope',
-                    fontSize: 13,
-                    fontWeight: FontWeight.w700,
-                    color: textSecondary,
-                  )),
-              Text('\$${_match.totalPrice.toStringAsFixed(2)}',
-                  style: TextStyle(
-                    fontFamily: 'Manrope',
-                    fontSize: 16,
-                    fontWeight: FontWeight.w800,
-                    color: textPrimary,
-                  )),
+              Text(
+                'Total',
+                style: TextStyle(
+                  fontFamily: 'Manrope',
+                  fontSize: 13,
+                  fontWeight: FontWeight.w700,
+                  color: textSecondary,
+                ),
+              ),
+              Text(
+                '\$${_match.totalPrice.toStringAsFixed(2)}',
+                style: TextStyle(
+                  fontFamily: 'Manrope',
+                  fontSize: 16,
+                  fontWeight: FontWeight.w800,
+                  color: textPrimary,
+                ),
+              ),
             ],
           ),
           // Receiver ID check — only for the carrier, only while delivering
@@ -358,41 +369,41 @@ class _DeliveryDetailScreenState extends State<DeliveryDetailScreen> {
     }
     return switch (_stage) {
       0 => _ActionButton(
-          label: 'Confirm pickup',
-          busy: _busy,
-          onPressed: _confirmPickup,
-        ),
+        label: 'Confirm pickup',
+        busy: _busy,
+        onPressed: _confirmPickup,
+      ),
       1 => _ActionButton(
-          label: 'Start delivery',
-          busy: _busy,
-          onPressed: _startDelivery,
-        ),
+        label: 'Start delivery',
+        busy: _busy,
+        onPressed: _startDelivery,
+      ),
       2 when !_match.hasDeliveryPhoto => _ActionButton(
-          label: 'Add delivery photo',
-          busy: _busy,
-          onPressed: _addDeliveryPhoto,
-        ),
+        label: 'Add delivery photo',
+        busy: _busy,
+        onPressed: _addDeliveryPhoto,
+      ),
       2 => Column(
-          children: [
-            _ActionButton(
-              label: 'Mark as delivered',
-              busy: _busy,
-              onPressed: _markDelivered,
-            ),
-            const SizedBox(height: 6),
-            TextButton(
-              onPressed: _busy ? null : _addDeliveryPhoto,
-              child: const Text(
-                'Retake photo',
-                style: TextStyle(
-                  fontFamily: 'Manrope',
-                  fontWeight: FontWeight.w700,
-                  color: AppColors.primary,
-                ),
+        children: [
+          _ActionButton(
+            label: 'Mark as delivered',
+            busy: _busy,
+            onPressed: _markDelivered,
+          ),
+          const SizedBox(height: 6),
+          TextButton(
+            onPressed: _busy ? null : _addDeliveryPhoto,
+            child: Text(
+              'Retake photo',
+              style: TextStyle(
+                fontFamily: 'Manrope',
+                fontWeight: FontWeight.w700,
+                color: context.primaryFg,
               ),
             ),
-          ],
-        ),
+          ),
+        ],
+      ),
       _ => _ReadOnlyNote(stage: _stage, isDark: isDark),
     };
   }
@@ -408,8 +419,9 @@ class _StageTracker extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final track = isDark ? AppColors.darkBorder : const Color(0xFFEEF0F3);
-    final textSecondary =
-        isDark ? AppColors.darkTextSecondary : AppColors.textSecondary;
+    final textSecondary = isDark
+        ? AppColors.darkTextSecondary
+        : AppColors.textSecondary;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -441,15 +453,15 @@ class _StageTracker extends StatelessWidget {
                 textAlign: i == 0
                     ? TextAlign.left
                     : (i == deliveryStageLabels.length - 1
-                        ? TextAlign.right
-                        : TextAlign.center),
+                          ? TextAlign.right
+                          : TextAlign.center),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(
                   fontFamily: 'Manrope',
                   fontSize: 9,
                   fontWeight: isActive ? FontWeight.w700 : FontWeight.w500,
-                  color: isActive ? AppColors.primary : textSecondary,
+                  color: isActive ? context.primaryFg : textSecondary,
                 ),
               ),
             );
@@ -479,21 +491,28 @@ class _ActionButton extends StatelessWidget {
         onPressed: busy ? null : onPressed,
         style: ElevatedButton.styleFrom(
           backgroundColor: AppColors.primary,
-          foregroundColor: Colors.white,
+          foregroundColor: AppColors.onPrimary,
           elevation: 0,
-          shape:
-              RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(14),
+          ),
         ),
         child: busy
             ? const SizedBox(
                 width: 22,
                 height: 22,
                 child: CircularProgressIndicator(
-                    strokeWidth: 2, color: Colors.white),
+                  strokeWidth: 2,
+                  color: AppColors.onPrimary,
+                ),
               )
-            : Text(label,
+            : Text(
+                label,
                 style: const TextStyle(
-                    fontFamily: 'Manrope', fontWeight: FontWeight.w700)),
+                  fontFamily: 'Manrope',
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
       ),
     );
   }
@@ -517,23 +536,28 @@ class _ViewPhotoButton extends StatelessWidget {
       child: OutlinedButton.icon(
         onPressed: loading ? null : onPressed,
         style: OutlinedButton.styleFrom(
-          foregroundColor: AppColors.primary,
+          foregroundColor: context.primaryFg,
           side: BorderSide(color: AppColors.primary.withValues(alpha: 0.5)),
-          shape:
-              RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(12),
+          ),
         ),
         icon: loading
             ? const SizedBox(
                 width: 16,
                 height: 16,
                 child: CircularProgressIndicator(
-                    strokeWidth: 2, color: AppColors.primary),
+                  strokeWidth: 2,
+                  color: AppColors.primary,
+                ),
               )
             : const Icon(Icons.photo_outlined, size: 18),
         label: Text(
           label,
           style: const TextStyle(
-              fontFamily: 'Manrope', fontWeight: FontWeight.w700),
+            fontFamily: 'Manrope',
+            fontWeight: FontWeight.w700,
+          ),
         ),
       ),
     );
@@ -547,8 +571,9 @@ class _ReadOnlyNote extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final textSecondary =
-        isDark ? AppColors.darkTextSecondary : AppColors.textSecondary;
+    final textSecondary = isDark
+        ? AppColors.darkTextSecondary
+        : AppColors.textSecondary;
     final msg = switch (stage) {
       0 => 'Waiting for the carrier to confirm pickup.',
       1 => 'The carrier has picked up your items.',
@@ -593,10 +618,12 @@ class _ReceiverVerifyCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final textPrimary =
-        isDark ? AppColors.darkTextPrimary : AppColors.textPrimary;
-    final textSecondary =
-        isDark ? AppColors.darkTextSecondary : AppColors.textSecondary;
+    final textPrimary = isDark
+        ? AppColors.darkTextPrimary
+        : AppColors.textPrimary;
+    final textSecondary = isDark
+        ? AppColors.darkTextSecondary
+        : AppColors.textSecondary;
     final name = receiver?.fullName ?? '';
     final phone = receiver?.phone ?? '';
 
@@ -613,8 +640,11 @@ class _ReceiverVerifyCard extends StatelessWidget {
         children: [
           Row(
             children: [
-              const Icon(Icons.badge_outlined,
-                  size: 18, color: AppColors.warning),
+              const Icon(
+                Icons.badge_outlined,
+                size: 18,
+                color: AppColors.warning,
+              ),
               const SizedBox(width: 8),
               Text(
                 'Verify receiver',
@@ -641,8 +671,12 @@ class _ReceiverVerifyCard extends StatelessWidget {
           if (name.isNotEmpty || phone.isNotEmpty) ...[
             const SizedBox(height: 12),
             if (name.isNotEmpty)
-              _kv(Icons.person_outline_rounded, name, textPrimary,
-                  textSecondary),
+              _kv(
+                Icons.person_outline_rounded,
+                name,
+                textPrimary,
+                textSecondary,
+              ),
             if (phone.isNotEmpty)
               _kv(Icons.phone_outlined, phone, textPrimary, textSecondary),
           ],
@@ -655,22 +689,28 @@ class _ReceiverVerifyCard extends StatelessWidget {
               style: OutlinedButton.styleFrom(
                 foregroundColor: AppColors.warning,
                 side: BorderSide(
-                    color: AppColors.warning.withValues(alpha: 0.6)),
+                  color: AppColors.warning.withValues(alpha: 0.6),
+                ),
                 shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12)),
+                  borderRadius: BorderRadius.circular(12),
+                ),
               ),
               icon: loading
                   ? const SizedBox(
                       width: 16,
                       height: 16,
                       child: CircularProgressIndicator(
-                          strokeWidth: 2, color: AppColors.warning),
+                        strokeWidth: 2,
+                        color: AppColors.warning,
+                      ),
                     )
                   : const Icon(Icons.image_outlined, size: 18),
               label: const Text(
                 'View ID photo',
                 style: TextStyle(
-                    fontFamily: 'Manrope', fontWeight: FontWeight.w700),
+                  fontFamily: 'Manrope',
+                  fontWeight: FontWeight.w700,
+                ),
               ),
             ),
           ),
@@ -716,7 +756,8 @@ Future<void> showReceiverIdViewer(
     context,
     url,
     title: title,
-    errorText: 'Could not load the ID photo. The link may have expired — '
+    errorText:
+        'Could not load the ID photo. The link may have expired — '
         'close and try again.',
   );
 }
@@ -726,7 +767,8 @@ Future<void> showSignedPhotoViewer(
   BuildContext context,
   String url, {
   required String title,
-  String errorText = 'Could not load the photo. The link may have expired — '
+  String errorText =
+      'Could not load the photo. The link may have expired — '
       'close and try again.',
 }) {
   return Navigator.of(context).push(
@@ -774,7 +816,10 @@ Future<void> showSignedPhotoViewer(
                   errorText,
                   textAlign: TextAlign.center,
                   style: const TextStyle(
-                      fontFamily: 'Manrope', color: Colors.white70, height: 1.4),
+                    fontFamily: 'Manrope',
+                    color: Colors.white70,
+                    height: 1.4,
+                  ),
                 ),
               ),
             ),
@@ -792,15 +837,15 @@ class _SectionLabel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Text(
-        text.toUpperCase(),
-        style: TextStyle(
-          fontFamily: 'Manrope',
-          fontSize: 11,
-          fontWeight: FontWeight.w800,
-          letterSpacing: 0.6,
-          color: textSecondary,
-        ),
-      );
+    text.toUpperCase(),
+    style: TextStyle(
+      fontFamily: 'Manrope',
+      fontSize: 11,
+      fontWeight: FontWeight.w800,
+      letterSpacing: 0.6,
+      color: textSecondary,
+    ),
+  );
 }
 
 class _ItemRow extends StatelessWidget {
@@ -815,10 +860,12 @@ class _ItemRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final textPrimary =
-        isDark ? AppColors.darkTextPrimary : AppColors.textPrimary;
-    final textSecondary =
-        isDark ? AppColors.darkTextSecondary : AppColors.textSecondary;
+    final textPrimary = isDark
+        ? AppColors.darkTextPrimary
+        : AppColors.textPrimary;
+    final textSecondary = isDark
+        ? AppColors.darkTextSecondary
+        : AppColors.textSecondary;
     return Padding(
       padding: const EdgeInsets.only(bottom: 8),
       child: Container(
@@ -830,20 +877,24 @@ class _ItemRow extends StatelessWidget {
         child: Row(
           children: [
             Expanded(
-              child: Text(name,
-                  style: TextStyle(
-                    fontFamily: 'Manrope',
-                    fontSize: 12.5,
-                    fontWeight: FontWeight.w700,
-                    color: textPrimary,
-                  )),
-            ),
-            Text(trailing,
+              child: Text(
+                name,
                 style: TextStyle(
                   fontFamily: 'Manrope',
-                  fontSize: 11,
-                  color: textSecondary,
-                )),
+                  fontSize: 12.5,
+                  fontWeight: FontWeight.w700,
+                  color: textPrimary,
+                ),
+              ),
+            ),
+            Text(
+              trailing,
+              style: TextStyle(
+                fontFamily: 'Manrope',
+                fontSize: 11,
+                color: textSecondary,
+              ),
+            ),
           ],
         ),
       ),

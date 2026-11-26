@@ -17,10 +17,12 @@ class CancelledDialog {
       builder: (dialogContext) {
         final isDark = Theme.of(dialogContext).brightness == Brightness.dark;
         final bg = isDark ? AppColors.darkSurface : Colors.white;
-        final textPrimary =
-            isDark ? AppColors.darkTextPrimary : AppColors.textPrimary;
-        final textSecondary =
-            isDark ? AppColors.darkTextSecondary : AppColors.textSecondary;
+        final textPrimary = isDark
+            ? AppColors.darkTextPrimary
+            : AppColors.textPrimary;
+        final textSecondary = isDark
+            ? AppColors.darkTextSecondary
+            : AppColors.textSecondary;
 
         return Dialog(
           backgroundColor: bg,
@@ -125,7 +127,7 @@ class CancelledDialog {
                     },
                     style: ElevatedButton.styleFrom(
                       backgroundColor: AppColors.primary,
-                      foregroundColor: Colors.white,
+                      foregroundColor: AppColors.onPrimary,
                       elevation: 0,
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(14),
@@ -135,7 +137,10 @@ class CancelledDialog {
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         _ProviderIcon(
-                            isGoogle: isGoogle, size: 16, onPrimary: true),
+                          isGoogle: isGoogle,
+                          size: 16,
+                          onPrimary: true,
+                        ),
                         const SizedBox(width: 8),
                         Text(
                           'Try $providerName again',
@@ -208,8 +213,8 @@ class _ProviderIcon extends StatelessWidget {
       color: onPrimary
           ? Colors.white
           : (Theme.of(context).brightness == Brightness.dark
-              ? Colors.white
-              : Colors.black),
+                ? Colors.white
+                : Colors.black),
     );
   }
 }

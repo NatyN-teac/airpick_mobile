@@ -91,10 +91,8 @@ class _OffersScreenState extends State<OffersScreen> {
             behavior: HitTestBehavior.opaque,
             onTap: () => Navigator.of(context).push(
               MaterialPageRoute(
-                builder: (_) => OfferDetailScreen(
-                  offer: offer,
-                  showMatches: true,
-                ),
+                builder: (_) =>
+                    OfferDetailScreen(offer: offer, showMatches: true),
               ),
             ),
             child: _MyOfferCard(
@@ -200,8 +198,9 @@ class _StatusFilterBar extends StatelessWidget {
         itemBuilder: (_, i) {
           final s = options[i];
           final active = s == selected;
-          final label =
-              s == null ? l10n(context).statusAll : offerStatusLabel(s, l10n(context));
+          final label = s == null
+              ? l10n(context).statusAll
+              : offerStatusLabel(s, l10n(context));
           return GestureDetector(
             onTap: () => onSelect(s),
             child: AnimatedContainer(
@@ -236,7 +235,7 @@ class _StatusFilterBar extends StatelessWidget {
                     fontSize: 12,
                     fontWeight: FontWeight.w700,
                     color: active
-                        ? Colors.white
+                        ? AppColors.onPrimary
                         : (isDark
                               ? AppColors.darkTextSecondary
                               : AppColors.textSecondary),
@@ -342,10 +341,10 @@ class _MyOfferCardState extends State<_MyOfferCard>
                         color: AppColors.primary.withValues(alpha: 0.1),
                         borderRadius: BorderRadius.circular(12),
                       ),
-                      child: const Icon(
+                      child: Icon(
                         Icons.flight_takeoff_rounded,
                         size: 20,
-                        color: AppColors.primary,
+                        color: context.primaryFg,
                       ),
                     ),
                     const SizedBox(width: 12),
@@ -409,10 +408,10 @@ class _MyOfferCardState extends State<_MyOfferCard>
                             color: AppColors.primary.withValues(alpha: 0.08),
                             borderRadius: BorderRadius.circular(8),
                           ),
-                          child: const Icon(
+                          child: Icon(
                             Icons.edit_outlined,
                             size: 15,
-                            color: AppColors.primary,
+                            color: context.primaryFg,
                           ),
                         ),
                       ),
@@ -438,19 +437,19 @@ class _MyOfferCardState extends State<_MyOfferCard>
                       ),
                       child: Row(
                         children: [
-                          const Icon(
+                          Icon(
                             Icons.category_rounded,
                             size: 11,
-                            color: AppColors.primary,
+                            color: context.primaryFg,
                           ),
                           const SizedBox(width: 4),
                           Text(
                             l10n(context).itemsCount(o.items.length),
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontFamily: 'Manrope',
                               fontSize: 11,
                               fontWeight: FontWeight.w600,
-                              color: AppColors.primary,
+                              color: context.primaryFg,
                             ),
                           ),
                         ],
@@ -507,11 +506,7 @@ class _MatchCountBadge extends StatelessWidget {
       ),
       child: Row(
         children: [
-          const Icon(
-            Icons.handshake_rounded,
-            size: 11,
-            color: AppColors.info,
-          ),
+          const Icon(Icons.handshake_rounded, size: 11, color: AppColors.info),
           const SizedBox(width: 4),
           Text(
             count > 99 ? '99+' : '$count',

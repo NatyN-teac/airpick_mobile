@@ -82,28 +82,33 @@ class OfferFormStep extends StatelessWidget {
                         child: AnimatedContainer(
                           duration: const Duration(milliseconds: 180),
                           padding: const EdgeInsets.symmetric(
-                              horizontal: 14, vertical: 7),
+                            horizontal: 14,
+                            vertical: 7,
+                          ),
                           decoration: BoxDecoration(
                             color: active
                                 ? AppColors.primary.withValues(alpha: 0.1)
                                 : (isDark
-                                    ? AppColors.darkBackground
-                                    : AppColors.surface),
+                                      ? AppColors.darkBackground
+                                      : AppColors.surface),
                             borderRadius: BorderRadius.circular(10),
                             border: Border.all(
                               color: active
                                   ? AppColors.primary
                                   : (isDark
-                                      ? AppColors.darkBorder
-                                      : AppColors.border),
+                                        ? AppColors.darkBorder
+                                        : AppColors.border),
                             ),
                           ),
                           child: Row(
                             mainAxisSize: MainAxisSize.min,
                             children: [
                               if (active) ...[
-                                const Icon(Icons.check_rounded,
-                                    size: 12, color: AppColors.primary),
+                                Icon(
+                                  Icons.check_rounded,
+                                  size: 12,
+                                  color: context.primaryFg,
+                                ),
                                 const SizedBox(width: 4),
                               ],
                               Text(
@@ -113,10 +118,10 @@ class OfferFormStep extends StatelessWidget {
                                   fontSize: 12,
                                   fontWeight: FontWeight.w600,
                                   color: active
-                                      ? AppColors.primary
+                                      ? context.primaryFg
                                       : (isDark
-                                          ? AppColors.darkTextSecondary
-                                          : AppColors.textSecondary),
+                                            ? AppColors.darkTextSecondary
+                                            : AppColors.textSecondary),
                                 ),
                               ),
                             ],
@@ -166,16 +171,19 @@ class OfferFormStep extends StatelessWidget {
                     },
                     child: Row(
                       children: [
-                        const Icon(Icons.add_circle_outline_rounded,
-                            size: 14, color: AppColors.primary),
+                        Icon(
+                          Icons.add_circle_outline_rounded,
+                          size: 14,
+                          color: context.primaryFg,
+                        ),
                         const SizedBox(width: 4),
                         Text(
                           l.addItem,
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontFamily: 'Manrope',
                             fontSize: 12,
                             fontWeight: FontWeight.w600,
-                            color: AppColors.primary,
+                            color: context.primaryFg,
                           ),
                         ),
                       ],
@@ -208,10 +216,11 @@ class OfferFormStep extends StatelessWidget {
                   Padding(
                     padding: const EdgeInsets.only(bottom: 8),
                     child: _ItemRow(
-                        key: ValueKey(item.id),
-                        item: item,
-                        isDark: isDark,
-                        cubit: cubit),
+                      key: ValueKey(item.id),
+                      item: item,
+                      isDark: isDark,
+                      cubit: cubit,
+                    ),
                   ),
               ],
               const SizedBox(height: 16),
@@ -222,8 +231,9 @@ class OfferFormStep extends StatelessWidget {
               FormTextField(
                 isDark: isDark,
                 hint: '0',
-                keyboardType:
-                    const TextInputType.numberWithOptions(decimal: true),
+                keyboardType: const TextInputType.numberWithOptions(
+                  decimal: true,
+                ),
                 onChanged: (v) => cubit.setDiscount(double.tryParse(v)),
               ),
               const SizedBox(height: 12),
@@ -246,9 +256,10 @@ class OfferFormStep extends StatelessWidget {
                   child: Text(
                     state.offerError!,
                     style: const TextStyle(
-                        fontFamily: 'Manrope',
-                        fontSize: 12,
-                        color: AppColors.error),
+                      fontFamily: 'Manrope',
+                      fontSize: 12,
+                      color: AppColors.error,
+                    ),
                   ),
                 ),
               SizedBox(
@@ -262,7 +273,9 @@ class OfferFormStep extends StatelessWidget {
                           } else {
                             cubit.markErrors();
                             showMissingFields(
-                                context, state.offerMissingFields);
+                              context,
+                              state.offerMissingFields,
+                            );
                           }
                         },
                   child: Container(
@@ -274,8 +287,8 @@ class OfferFormStep extends StatelessWidget {
                       color: state.offerFormValid
                           ? null
                           : (isDark
-                              ? AppColors.darkBorder
-                              : const Color(0xFFE2E8F0)),
+                                ? AppColors.darkBorder
+                                : const Color(0xFFE2E8F0)),
                       borderRadius: BorderRadius.circular(14),
                     ),
                     child: state.creatingOffer
@@ -284,7 +297,9 @@ class OfferFormStep extends StatelessWidget {
                               width: 18,
                               height: 18,
                               child: CircularProgressIndicator(
-                                  strokeWidth: 2, color: Colors.white),
+                                strokeWidth: 2,
+                                color: AppColors.onPrimary,
+                              ),
                             ),
                           )
                         : Text(
@@ -295,7 +310,7 @@ class OfferFormStep extends StatelessWidget {
                               fontSize: 14,
                               fontWeight: FontWeight.w700,
                               color: state.offerFormValid
-                                  ? Colors.white
+                                  ? AppColors.onPrimary
                                   : AppColors.textDisabled,
                             ),
                           ),
@@ -321,7 +336,9 @@ class _TotalPriceBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final allComplete = state.items.every((d) => d.quantity > 0 && d.pricePerItem > 0);
+    final allComplete = state.items.every(
+      (d) => d.quantity > 0 && d.pricePerItem > 0,
+    );
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
       decoration: BoxDecoration(
@@ -330,27 +347,26 @@ class _TotalPriceBar extends StatelessWidget {
       ),
       child: Row(
         children: [
-          const Icon(Icons.receipt_long_rounded,
-              size: 14, color: AppColors.primary),
+          Icon(Icons.receipt_long_rounded, size: 14, color: context.primaryFg),
           const SizedBox(width: 8),
           Expanded(
             child: Text(
               '${state.items.length} item${state.items.length == 1 ? '' : 's'} selected',
-              style: const TextStyle(
+              style: TextStyle(
                 fontFamily: 'Manrope',
                 fontSize: 11,
-                color: AppColors.primary,
+                color: context.primaryFg,
               ),
             ),
           ),
           if (allComplete)
             Text(
               'Total  ${state.currency.symbol}${state.totalPrice.toStringAsFixed(2)} ${state.currency.apiValue}',
-              style: const TextStyle(
+              style: TextStyle(
                 fontFamily: 'Manrope',
                 fontSize: 12,
                 fontWeight: FontWeight.w700,
-                color: AppColors.primary,
+                color: context.primaryFg,
               ),
             )
           else
@@ -389,24 +405,30 @@ class _FormDropdown<T> extends StatelessWidget {
   Widget build(BuildContext context) {
     final surface = isDark ? AppColors.darkBackground : AppColors.surface;
     final border = isDark ? AppColors.darkBorder : AppColors.border;
-    final textPrimary =
-        isDark ? AppColors.darkTextPrimary : AppColors.textPrimary;
-    final textSecondary =
-        isDark ? AppColors.darkTextSecondary : AppColors.textSecondary;
+    final textPrimary = isDark
+        ? AppColors.darkTextPrimary
+        : AppColors.textPrimary;
+    final textSecondary = isDark
+        ? AppColors.darkTextSecondary
+        : AppColors.textSecondary;
 
     return DropdownButtonFormField<T>(
       key: ValueKey(value),
       initialValue: value,
-      style: TextStyle(
-          fontFamily: 'Manrope', fontSize: 13, color: textPrimary),
+      style: TextStyle(fontFamily: 'Manrope', fontSize: 13, color: textPrimary),
       dropdownColor: isDark ? AppColors.darkSurface : Colors.white,
-      icon: Icon(Icons.keyboard_arrow_down_rounded,
-          size: 18, color: textSecondary),
+      icon: Icon(
+        Icons.keyboard_arrow_down_rounded,
+        size: 18,
+        color: textSecondary,
+      ),
       decoration: InputDecoration(
         filled: true,
         fillColor: surface,
-        contentPadding:
-            const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+        contentPadding: const EdgeInsets.symmetric(
+          horizontal: 12,
+          vertical: 10,
+        ),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(10),
           borderSide: BorderSide(color: border),
@@ -421,14 +443,19 @@ class _FormDropdown<T> extends StatelessWidget {
         ),
       ),
       items: options
-          .map((o) => DropdownMenuItem<T>(
-                value: o,
-                child: Text(label(o),
-                    style: TextStyle(
-                        fontFamily: 'Manrope',
-                        fontSize: 13,
-                        color: textPrimary)),
-              ))
+          .map(
+            (o) => DropdownMenuItem<T>(
+              value: o,
+              child: Text(
+                label(o),
+                style: TextStyle(
+                  fontFamily: 'Manrope',
+                  fontSize: 13,
+                  color: textPrimary,
+                ),
+              ),
+            ),
+          )
           .toList(),
       onChanged: (v) {
         if (v != null) onChanged(v);
@@ -485,31 +512,37 @@ class _MeetupSection extends StatelessWidget {
             runSpacing: 6,
             children: state.meetupPlaces.asMap().entries.map((e) {
               return Container(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 10,
+                  vertical: 6,
+                ),
                 decoration: BoxDecoration(
                   color: AppColors.primary.withValues(alpha: 0.08),
                   borderRadius: BorderRadius.circular(8),
                   border: Border.all(
-                      color: AppColors.primary.withValues(alpha: 0.3)),
+                    color: AppColors.primary.withValues(alpha: 0.3),
+                  ),
                 ),
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     Text(
                       e.value,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontFamily: 'Manrope',
                         fontSize: 12,
                         fontWeight: FontWeight.w600,
-                        color: AppColors.primary,
+                        color: context.primaryFg,
                       ),
                     ),
                     const SizedBox(width: 6),
                     GestureDetector(
                       onTap: () => cubit.removeMeetupPlace(e.key),
-                      child: const Icon(Icons.close_rounded,
-                          size: 12, color: AppColors.primary),
+                      child: Icon(
+                        Icons.close_rounded,
+                        size: 12,
+                        color: context.primaryFg,
+                      ),
                     ),
                   ],
                 ),
@@ -530,8 +563,11 @@ class _MeetupSection extends StatelessWidget {
             ),
             child: Row(
               children: [
-                const Icon(Icons.add_location_alt_outlined,
-                    size: 15, color: AppColors.primary),
+                Icon(
+                  Icons.add_location_alt_outlined,
+                  size: 15,
+                  color: context.primaryFg,
+                ),
                 const SizedBox(width: 8),
                 Text(
                   'Add meetup place',
@@ -544,11 +580,13 @@ class _MeetupSection extends StatelessWidget {
                   ),
                 ),
                 const Spacer(),
-                Icon(Icons.keyboard_arrow_down_rounded,
-                    size: 16,
-                    color: isDark
-                        ? AppColors.darkTextSecondary
-                        : AppColors.textSecondary),
+                Icon(
+                  Icons.keyboard_arrow_down_rounded,
+                  size: 16,
+                  color: isDark
+                      ? AppColors.darkTextSecondary
+                      : AppColors.textSecondary,
+                ),
               ],
             ),
           ),
@@ -583,33 +621,40 @@ class _MeetupPickerDialog extends StatelessWidget {
                   fontFamily: 'Manrope',
                   fontSize: 14,
                   fontWeight: FontWeight.w700,
-                  color: isDark ? AppColors.darkTextPrimary : AppColors.textPrimary,
+                  color: isDark
+                      ? AppColors.darkTextPrimary
+                      : AppColors.textPrimary,
                 ),
               ),
             ),
-            ...MeetupPlace.values.map((p) => InkWell(
-                  onTap: () => Navigator.of(context).pop(p),
-                  child: Container(
-                    width: double.infinity,
-                    padding: const EdgeInsets.symmetric(
-                        horizontal: 18, vertical: 12),
-                    decoration: BoxDecoration(
-                      border: Border(
-                          top: BorderSide(color: border, width: 0.5)),
-                    ),
-                    child: Text(
-                      p.label,
-                      style: TextStyle(
-                        fontFamily: 'Manrope',
-                        fontSize: 13,
-                        fontWeight: FontWeight.w500,
-                        color: p == MeetupPlace.other
-                            ? AppColors.primary
-                            : (isDark ? AppColors.darkTextPrimary : AppColors.textPrimary),
-                      ),
+            ...MeetupPlace.values.map(
+              (p) => InkWell(
+                onTap: () => Navigator.of(context).pop(p),
+                child: Container(
+                  width: double.infinity,
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 18,
+                    vertical: 12,
+                  ),
+                  decoration: BoxDecoration(
+                    border: Border(top: BorderSide(color: border, width: 0.5)),
+                  ),
+                  child: Text(
+                    p.label,
+                    style: TextStyle(
+                      fontFamily: 'Manrope',
+                      fontSize: 13,
+                      fontWeight: FontWeight.w500,
+                      color: p == MeetupPlace.other
+                          ? context.primaryFg
+                          : (isDark
+                                ? AppColors.darkTextPrimary
+                                : AppColors.textPrimary),
                     ),
                   ),
-                )),
+                ),
+              ),
+            ),
           ],
         ),
       ),
@@ -637,10 +682,12 @@ class _CustomMeetupDialogState extends State<_CustomMeetupDialog> {
   @override
   Widget build(BuildContext context) {
     final bg = widget.isDark ? AppColors.darkSurface : Colors.white;
-    final textPrimary =
-        widget.isDark ? AppColors.darkTextPrimary : AppColors.textPrimary;
-    final surface =
-        widget.isDark ? AppColors.darkBackground : AppColors.surface;
+    final textPrimary = widget.isDark
+        ? AppColors.darkTextPrimary
+        : AppColors.textPrimary;
+    final surface = widget.isDark
+        ? AppColors.darkBackground
+        : AppColors.surface;
     final border = widget.isDark ? AppColors.darkBorder : AppColors.border;
 
     return Dialog(
@@ -666,29 +713,40 @@ class _CustomMeetupDialogState extends State<_CustomMeetupDialog> {
               controller: _ctrl,
               autofocus: true,
               style: TextStyle(
-                  fontFamily: 'Manrope', fontSize: 13, color: textPrimary),
+                fontFamily: 'Manrope',
+                fontSize: 13,
+                color: textPrimary,
+              ),
               decoration: InputDecoration(
                 hintText: 'e.g. Starbucks on 5th Ave',
                 hintStyle: TextStyle(
-                    fontFamily: 'Manrope',
-                    fontSize: 13,
-                    color: widget.isDark
-                        ? AppColors.darkTextTertiary
-                        : AppColors.textTertiary),
+                  fontFamily: 'Manrope',
+                  fontSize: 13,
+                  color: widget.isDark
+                      ? AppColors.darkTextTertiary
+                      : AppColors.textTertiary,
+                ),
                 filled: true,
                 fillColor: surface,
                 contentPadding: const EdgeInsets.symmetric(
-                    horizontal: 12, vertical: 10),
+                  horizontal: 12,
+                  vertical: 10,
+                ),
                 border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(10),
-                    borderSide: BorderSide(color: border)),
+                  borderRadius: BorderRadius.circular(10),
+                  borderSide: BorderSide(color: border),
+                ),
                 enabledBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(10),
-                    borderSide: BorderSide(color: border)),
+                  borderRadius: BorderRadius.circular(10),
+                  borderSide: BorderSide(color: border),
+                ),
                 focusedBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(10),
-                    borderSide:
-                        const BorderSide(color: AppColors.primary, width: 1.5)),
+                  borderRadius: BorderRadius.circular(10),
+                  borderSide: const BorderSide(
+                    color: AppColors.primary,
+                    width: 1.5,
+                  ),
+                ),
               ),
             ),
             const SizedBox(height: 14),
@@ -699,30 +757,36 @@ class _CustomMeetupDialogState extends State<_CustomMeetupDialog> {
                   onTap: () => Navigator.of(context).pop(),
                   child: const Padding(
                     padding: EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-                    child: Text('Cancel',
-                        style: TextStyle(
-                          fontFamily: 'Manrope',
-                          fontSize: 13,
-                          color: AppColors.textDisabled,
-                        )),
+                    child: Text(
+                      'Cancel',
+                      style: TextStyle(
+                        fontFamily: 'Manrope',
+                        fontSize: 13,
+                        color: AppColors.textDisabled,
+                      ),
+                    ),
                   ),
                 ),
                 GestureDetector(
                   onTap: () => Navigator.of(context).pop(_ctrl.text),
                   child: Container(
                     padding: const EdgeInsets.symmetric(
-                        horizontal: 16, vertical: 8),
+                      horizontal: 16,
+                      vertical: 8,
+                    ),
                     decoration: BoxDecoration(
                       gradient: AppColors.primaryGradient,
                       borderRadius: BorderRadius.circular(10),
                     ),
-                    child: const Text('Add',
-                        style: TextStyle(
-                          fontFamily: 'Manrope',
-                          fontSize: 13,
-                          fontWeight: FontWeight.w700,
-                          color: Colors.white,
-                        )),
+                    child: const Text(
+                      'Add',
+                      style: TextStyle(
+                        fontFamily: 'Manrope',
+                        fontSize: 13,
+                        fontWeight: FontWeight.w700,
+                        color: AppColors.onPrimary,
+                      ),
+                    ),
                   ),
                 ),
               ],
@@ -752,10 +816,12 @@ class _ItemRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final surface = isDark ? AppColors.darkBackground : AppColors.surface;
     final border = isDark ? AppColors.darkBorder : AppColors.border;
-    final textPrimary =
-        isDark ? AppColors.darkTextPrimary : AppColors.textPrimary;
-    final textSecondary =
-        isDark ? AppColors.darkTextSecondary : AppColors.textSecondary;
+    final textPrimary = isDark
+        ? AppColors.darkTextPrimary
+        : AppColors.textPrimary;
+    final textSecondary = isDark
+        ? AppColors.darkTextSecondary
+        : AppColors.textSecondary;
     final isComplete = item.quantity > 0 && item.pricePerItem > 0;
 
     return Container(
@@ -795,8 +861,11 @@ class _ItemRow extends StatelessWidget {
               const SizedBox(width: 8),
               GestureDetector(
                 onTap: () => cubit.removeItem(item.id),
-                child: const Icon(Icons.close_rounded,
-                    size: 16, color: AppColors.error),
+                child: const Icon(
+                  Icons.close_rounded,
+                  size: 16,
+                  color: AppColors.error,
+                ),
               ),
             ],
           ),
@@ -821,10 +890,13 @@ class _ItemRow extends StatelessWidget {
                 child: _MiniField(
                   isDark: isDark,
                   hint: 'Price per item',
-                  keyboardType:
-                      const TextInputType.numberWithOptions(decimal: true),
-                  onChanged: (v) => cubit.updateItem(item.id,
-                      pricePerItem: double.tryParse(v) ?? 0),
+                  keyboardType: const TextInputType.numberWithOptions(
+                    decimal: true,
+                  ),
+                  onChanged: (v) => cubit.updateItem(
+                    item.id,
+                    pricePerItem: double.tryParse(v) ?? 0,
+                  ),
                 ),
               ),
             ],
@@ -900,13 +972,13 @@ class _MiniFieldState extends State<_MiniField> with WidgetsBindingObserver {
                 children: [
                   TextButton(
                     onPressed: () => _focusNode.unfocus(),
-                    child: const Text(
+                    child: Text(
                       'Done',
                       style: TextStyle(
                         fontFamily: 'Manrope',
                         fontSize: 15,
                         fontWeight: FontWeight.w700,
-                        color: AppColors.primary,
+                        color: context.primaryFg,
                       ),
                     ),
                   ),
@@ -940,38 +1012,39 @@ class _MiniFieldState extends State<_MiniField> with WidgetsBindingObserver {
     final isDark = widget.isDark;
     final surface = isDark ? AppColors.darkSurface : Colors.white;
     final border = isDark ? AppColors.darkBorder : AppColors.border;
-    final textPrimary =
-        isDark ? AppColors.darkTextPrimary : AppColors.textPrimary;
+    final textPrimary = isDark
+        ? AppColors.darkTextPrimary
+        : AppColors.textPrimary;
 
     return TextFormField(
-        focusNode: _focusNode,
-        initialValue: widget.initialValue,
-        onChanged: widget.onChanged,
-        keyboardType: widget.keyboardType,
-        style: TextStyle(
-            fontFamily: 'Manrope', fontSize: 12, color: textPrimary),
-        decoration: InputDecoration(
+      focusNode: _focusNode,
+      initialValue: widget.initialValue,
+      onChanged: widget.onChanged,
+      keyboardType: widget.keyboardType,
+      style: TextStyle(fontFamily: 'Manrope', fontSize: 12, color: textPrimary),
+      decoration: InputDecoration(
         hintText: widget.hint,
         hintStyle: TextStyle(
-            fontFamily: 'Manrope',
-            fontSize: 12,
-            color:
-                isDark ? AppColors.darkTextTertiary : AppColors.textTertiary),
+          fontFamily: 'Manrope',
+          fontSize: 12,
+          color: isDark ? AppColors.darkTextTertiary : AppColors.textTertiary,
+        ),
         filled: true,
         fillColor: surface,
         isDense: true,
-        contentPadding:
-            const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+        contentPadding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
         border: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(8),
-            borderSide: BorderSide(color: border)),
+          borderRadius: BorderRadius.circular(8),
+          borderSide: BorderSide(color: border),
+        ),
         enabledBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(8),
-            borderSide: BorderSide(color: border)),
+          borderRadius: BorderRadius.circular(8),
+          borderSide: BorderSide(color: border),
+        ),
         focusedBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(8),
-            borderSide:
-                const BorderSide(color: AppColors.primary, width: 1.5)),
+          borderRadius: BorderRadius.circular(8),
+          borderSide: const BorderSide(color: AppColors.primary, width: 1.5),
+        ),
       ),
     );
   }

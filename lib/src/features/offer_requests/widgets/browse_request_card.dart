@@ -41,8 +41,7 @@ class ShipperAvatar extends StatelessWidget {
                   )
                 : null,
             image: (url != null && url.isNotEmpty)
-                ? DecorationImage(
-                    image: NetworkImage(url), fit: BoxFit.cover)
+                ? DecorationImage(image: NetworkImage(url), fit: BoxFit.cover)
                 : null,
             borderRadius: BorderRadius.circular(13),
           ),
@@ -101,10 +100,12 @@ class BrowseRequestCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final surface = isDark ? AppColors.darkSurface : Colors.white;
-    final textPrimary =
-        isDark ? AppColors.darkTextPrimary : AppColors.textPrimary;
-    final textTertiary =
-        isDark ? AppColors.darkTextTertiary : AppColors.textTertiary;
+    final textPrimary = isDark
+        ? AppColors.darkTextPrimary
+        : AppColors.textPrimary;
+    final textTertiary = isDark
+        ? AppColors.darkTextTertiary
+        : AppColors.textTertiary;
 
     final name = request.shipper?.fullName.isNotEmpty == true
         ? request.shipper!.fullName
@@ -180,23 +181,28 @@ class BrowseRequestCard extends StatelessWidget {
                 children: [
                   Container(
                     padding: const EdgeInsets.symmetric(
-                        horizontal: 8, vertical: 4),
+                      horizontal: 8,
+                      vertical: 4,
+                    ),
                     decoration: BoxDecoration(
                       color: AppColors.primary.withValues(alpha: 0.08),
                       borderRadius: BorderRadius.circular(8),
                     ),
                     child: Row(
                       children: [
-                        const Icon(Icons.category_rounded,
-                            size: 11, color: AppColors.primary),
+                        Icon(
+                          Icons.category_rounded,
+                          size: 11,
+                          color: context.primaryFg,
+                        ),
                         const SizedBox(width: 4),
                         Text(
                           '${request.items.length} item${request.items.length == 1 ? '' : 's'}',
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontFamily: 'Manrope',
                             fontSize: 11,
                             fontWeight: FontWeight.w600,
-                            color: AppColors.primary,
+                            color: context.primaryFg,
                           ),
                         ),
                       ],
@@ -206,7 +212,9 @@ class BrowseRequestCard extends StatelessWidget {
                     const SizedBox(width: 6),
                     Container(
                       padding: const EdgeInsets.symmetric(
-                          horizontal: 8, vertical: 4),
+                        horizontal: 8,
+                        vertical: 4,
+                      ),
                       decoration: BoxDecoration(
                         color: AppColors.info.withValues(alpha: 0.08),
                         borderRadius: BorderRadius.circular(8),
@@ -227,18 +235,20 @@ class BrowseRequestCard extends StatelessWidget {
                     onTap: onSendProposal,
                     child: Container(
                       padding: const EdgeInsets.symmetric(
-                          horizontal: 18, vertical: 9),
+                        horizontal: 18,
+                        vertical: 9,
+                      ),
                       decoration: BoxDecoration(
                         color: AppColors.primary.withValues(alpha: 0.14),
                         borderRadius: BorderRadius.circular(12),
                       ),
-                      child: const Text(
+                      child: Text(
                         'Send Proposal',
                         style: TextStyle(
                           fontFamily: 'Manrope',
                           fontSize: 13,
                           fontWeight: FontWeight.w700,
-                          color: AppColors.primary,
+                          color: context.primaryFg,
                           letterSpacing: -0.1,
                         ),
                       ),
@@ -286,10 +296,12 @@ class _RouteRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final textSecondary =
-        isDark ? AppColors.darkTextSecondary : AppColors.textSecondary;
-    final textTertiary =
-        isDark ? AppColors.darkTextTertiary : AppColors.textTertiary;
+    final textSecondary = isDark
+        ? AppColors.darkTextSecondary
+        : AppColors.textSecondary;
+    final textTertiary = isDark
+        ? AppColors.darkTextTertiary
+        : AppColors.textTertiary;
     return Row(
       children: [
         Flexible(
@@ -306,8 +318,11 @@ class _RouteRow extends StatelessWidget {
         ),
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 5),
-          child: Icon(Icons.arrow_forward_rounded,
-              size: 12, color: textTertiary),
+          child: Icon(
+            Icons.arrow_forward_rounded,
+            size: 12,
+            color: textTertiary,
+          ),
         ),
         Flexible(
           child: Text(
@@ -331,28 +346,28 @@ class _UrgencyBadge extends StatelessWidget {
   const _UrgencyBadge({required this.label});
 
   Color get _color => switch (label) {
-        'Urgent' => AppColors.error,
-        'Flexible' => AppColors.info,
-        _ => AppColors.textSecondary,
-      };
+    'Urgent' => AppColors.error,
+    'Flexible' => AppColors.info,
+    _ => AppColors.textSecondary,
+  };
 
   @override
   Widget build(BuildContext context) => Container(
-        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-        decoration: BoxDecoration(
-          color: _color.withValues(alpha: 0.1),
-          borderRadius: BorderRadius.circular(8),
-        ),
-        child: Text(
-          label,
-          style: TextStyle(
-            fontFamily: 'Manrope',
-            fontSize: 10,
-            fontWeight: FontWeight.w600,
-            color: _color,
-          ),
-        ),
-      );
+    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+    decoration: BoxDecoration(
+      color: _color.withValues(alpha: 0.1),
+      borderRadius: BorderRadius.circular(8),
+    ),
+    child: Text(
+      label,
+      style: TextStyle(
+        fontFamily: 'Manrope',
+        fontSize: 10,
+        fontWeight: FontWeight.w600,
+        color: _color,
+      ),
+    ),
+  );
 }
 
 // ── Detail popup (carrier viewing a request) ──────────────────────────────────
@@ -389,10 +404,12 @@ class _BrowseRequestDetailSheet extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final bg = isDark ? AppColors.darkSurface : Colors.white;
-    final textPrimary =
-        isDark ? AppColors.darkTextPrimary : AppColors.textPrimary;
-    final textSecondary =
-        isDark ? AppColors.darkTextSecondary : AppColors.textSecondary;
+    final textPrimary = isDark
+        ? AppColors.darkTextPrimary
+        : AppColors.textPrimary;
+    final textSecondary = isDark
+        ? AppColors.darkTextSecondary
+        : AppColors.textSecondary;
     final name = request.shipper?.fullName.isNotEmpty == true
         ? request.shipper!.fullName
         : 'Sender';
@@ -457,11 +474,12 @@ class _BrowseRequestDetailSheet extends StatelessWidget {
                   _kv('Preferred date', request.preferredDate, isDark),
                   _kv('Urgency', request.urgencyLabel, isDark),
                   _kv(
-                      'Partial proposals',
-                      request.partialProposalAccepted
-                          ? 'Accepted'
-                          : 'Not accepted',
-                      isDark),
+                    'Partial proposals',
+                    request.partialProposalAccepted
+                        ? 'Accepted'
+                        : 'Not accepted',
+                    isDark,
+                  ),
                   if (request.specialNote?.isNotEmpty == true)
                     _kv('Note', request.specialNote!, isDark),
                   const SizedBox(height: 16),
@@ -475,45 +493,49 @@ class _BrowseRequestDetailSheet extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(height: 8),
-                  ...request.items.map((it) => Padding(
-                        padding: const EdgeInsets.only(bottom: 8),
-                        child: Row(
-                          children: [
-                            Container(
-                              width: 32,
-                              height: 32,
-                              decoration: BoxDecoration(
-                                color:
-                                    AppColors.primary.withValues(alpha: 0.08),
-                                borderRadius: BorderRadius.circular(9),
-                              ),
-                              child: const Icon(Icons.category_rounded,
-                                  size: 15, color: AppColors.primary),
+                  ...request.items.map(
+                    (it) => Padding(
+                      padding: const EdgeInsets.only(bottom: 8),
+                      child: Row(
+                        children: [
+                          Container(
+                            width: 32,
+                            height: 32,
+                            decoration: BoxDecoration(
+                              color: AppColors.primary.withValues(alpha: 0.08),
+                              borderRadius: BorderRadius.circular(9),
                             ),
-                            const SizedBox(width: 10),
-                            Expanded(
-                              child: Text(
-                                it.name,
-                                style: TextStyle(
-                                  fontFamily: 'Manrope',
-                                  fontSize: 13,
-                                  fontWeight: FontWeight.w600,
-                                  color: textPrimary,
-                                ),
-                              ),
+                            child: Icon(
+                              Icons.category_rounded,
+                              size: 15,
+                              color: context.primaryFg,
                             ),
-                            Text(
-                              '× ${it.quantity}${it.measurementUnit != null ? '  ${it.measurementUnit}' : ''}',
+                          ),
+                          const SizedBox(width: 10),
+                          Expanded(
+                            child: Text(
+                              it.name,
                               style: TextStyle(
                                 fontFamily: 'Manrope',
-                                fontSize: 12,
-                                fontWeight: FontWeight.w700,
-                                color: textSecondary,
+                                fontSize: 13,
+                                fontWeight: FontWeight.w600,
+                                color: textPrimary,
                               ),
                             ),
-                          ],
-                        ),
-                      )),
+                          ),
+                          Text(
+                            '× ${it.quantity}${it.measurementUnit != null ? '  ${it.measurementUnit}' : ''}',
+                            style: TextStyle(
+                              fontFamily: 'Manrope',
+                              fontSize: 12,
+                              fontWeight: FontWeight.w700,
+                              color: textSecondary,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
                   const SizedBox(height: 8),
                   Text(
                     'Requested ${request.createdAgo}',
@@ -530,7 +552,11 @@ class _BrowseRequestDetailSheet extends StatelessWidget {
           // Sticky CTA
           Padding(
             padding: EdgeInsets.fromLTRB(
-                20, 8, 20, MediaQuery.of(context).padding.bottom + 16),
+              20,
+              8,
+              20,
+              MediaQuery.of(context).padding.bottom + 16,
+            ),
             child: SizedBox(
               width: double.infinity,
               child: GestureDetector(
@@ -551,7 +577,7 @@ class _BrowseRequestDetailSheet extends StatelessWidget {
                       fontFamily: 'Manrope',
                       fontSize: 14,
                       fontWeight: FontWeight.w700,
-                      color: Colors.white,
+                      color: AppColors.onPrimary,
                     ),
                   ),
                 ),
@@ -564,10 +590,12 @@ class _BrowseRequestDetailSheet extends StatelessWidget {
   }
 
   Widget _kv(String k, String v, bool isDark) {
-    final textPrimary =
-        isDark ? AppColors.darkTextPrimary : AppColors.textPrimary;
-    final textSecondary =
-        isDark ? AppColors.darkTextSecondary : AppColors.textSecondary;
+    final textPrimary = isDark
+        ? AppColors.darkTextPrimary
+        : AppColors.textPrimary;
+    final textSecondary = isDark
+        ? AppColors.darkTextSecondary
+        : AppColors.textSecondary;
     return Padding(
       padding: const EdgeInsets.only(bottom: 10),
       child: Row(
@@ -578,7 +606,10 @@ class _BrowseRequestDetailSheet extends StatelessWidget {
             child: Text(
               k,
               style: TextStyle(
-                  fontFamily: 'Manrope', fontSize: 12, color: textSecondary),
+                fontFamily: 'Manrope',
+                fontSize: 12,
+                color: textSecondary,
+              ),
             ),
           ),
           Expanded(

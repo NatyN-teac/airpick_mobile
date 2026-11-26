@@ -203,8 +203,7 @@ class _AccountVerificationViewState extends State<_AccountVerificationView>
                                         VerificationStepTimeline(
                                           activeStep: step,
                                           isDark: isDark,
-                                          allComplete:
-                                              verification.isApproved,
+                                          allComplete: verification.isApproved,
                                         ),
                                         const SizedBox(height: 24),
                                         VerificationChecklistCard(
@@ -336,7 +335,7 @@ class _VerificationActionBar extends StatelessWidget {
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          Icon(icon, color: Colors.white, size: 20),
+                          Icon(icon, color: AppColors.onPrimary, size: 20),
                           const SizedBox(width: 8),
                           Text(
                             label,
@@ -344,7 +343,7 @@ class _VerificationActionBar extends StatelessWidget {
                               fontFamily: 'Manrope',
                               fontSize: 15,
                               fontWeight: FontWeight.w800,
-                              color: Colors.white,
+                              color: AppColors.onPrimary,
                               letterSpacing: -0.2,
                             ),
                           ),

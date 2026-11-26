@@ -128,7 +128,7 @@ void _showVerificationRequired(BuildContext context, {String? action}) {
                     fontFamily: 'Manrope',
                     fontSize: 14,
                     fontWeight: FontWeight.w700,
-                    color: Colors.white,
+                    color: AppColors.onPrimary,
                   ),
                 ),
               ),

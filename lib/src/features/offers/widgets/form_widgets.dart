@@ -13,15 +13,15 @@ class FormLabel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Text(
-        text,
-        style: TextStyle(
-          fontFamily: 'Manrope',
-          fontSize: 11,
-          fontWeight: FontWeight.w700,
-          letterSpacing: 0.3,
-          color: isDark ? AppColors.darkTextSecondary : AppColors.textSecondary,
-        ),
-      );
+    text,
+    style: TextStyle(
+      fontFamily: 'Manrope',
+      fontSize: 11,
+      fontWeight: FontWeight.w700,
+      letterSpacing: 0.3,
+      color: isDark ? AppColors.darkTextSecondary : AppColors.textSecondary,
+    ),
+  );
 }
 
 // ── Text field ────────────────────────────────────────────────────────────────
@@ -49,14 +49,14 @@ class FormTextField extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final surface =
-        isDark ? AppColors.darkBackground : AppColors.surface;
-    final border =
-        isDark ? AppColors.darkBorder : AppColors.border;
-    final textPrimary =
-        isDark ? AppColors.darkTextPrimary : AppColors.textPrimary;
-    final placeholder =
-        isDark ? AppColors.darkTextTertiary : AppColors.textTertiary;
+    final surface = isDark ? AppColors.darkBackground : AppColors.surface;
+    final border = isDark ? AppColors.darkBorder : AppColors.border;
+    final textPrimary = isDark
+        ? AppColors.darkTextPrimary
+        : AppColors.textPrimary;
+    final placeholder = isDark
+        ? AppColors.darkTextTertiary
+        : AppColors.textTertiary;
     final hasError = errorText != null && errorText!.isNotEmpty;
     final baseBorder = hasError ? AppColors.error : border;
 
@@ -65,11 +65,7 @@ class FormTextField extends StatelessWidget {
       onChanged: onChanged,
       keyboardType: keyboardType,
       maxLines: maxLines,
-      style: TextStyle(
-        fontFamily: 'Manrope',
-        fontSize: 13,
-        color: textPrimary,
-      ),
+      style: TextStyle(fontFamily: 'Manrope', fontSize: 13, color: textPrimary),
       decoration: InputDecoration(
         hintText: hint,
         hintStyle: TextStyle(
@@ -85,8 +81,10 @@ class FormTextField extends StatelessWidget {
         ),
         filled: true,
         fillColor: surface,
-        contentPadding:
-            const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+        contentPadding: const EdgeInsets.symmetric(
+          horizontal: 12,
+          vertical: 10,
+        ),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(10),
           borderSide: BorderSide(color: baseBorder),
@@ -181,26 +179,29 @@ class _AirportPickerState extends State<AirportPicker> {
     final q = query.trim().toLowerCase();
     setState(() {
       _open = q.isNotEmpty;
-      _filtered = widget.airports
-          .where((a) =>
-              a.iataCode.toLowerCase().contains(q) ||
-              a.city.toLowerCase().contains(q) ||
-              a.name.toLowerCase().contains(q) ||
-              a.country.toLowerCase().contains(q))
-          // Rank exact / prefix IATA-code matches first so typing a code like
-          // "JFK" surfaces that airport at the top of the list.
-          .toList()
-        ..sort((a, b) {
-          int rank(Airport x) {
-            final code = x.iataCode.toLowerCase();
-            if (code == q) return 0;
-            if (code.startsWith(q)) return 1;
-            if (code.contains(q)) return 2;
-            return 3;
-          }
+      _filtered =
+          widget.airports
+              .where(
+                (a) =>
+                    a.iataCode.toLowerCase().contains(q) ||
+                    a.city.toLowerCase().contains(q) ||
+                    a.name.toLowerCase().contains(q) ||
+                    a.country.toLowerCase().contains(q),
+              )
+              // Rank exact / prefix IATA-code matches first so typing a code like
+              // "JFK" surfaces that airport at the top of the list.
+              .toList()
+            ..sort((a, b) {
+              int rank(Airport x) {
+                final code = x.iataCode.toLowerCase();
+                if (code == q) return 0;
+                if (code.startsWith(q)) return 1;
+                if (code.contains(q)) return 2;
+                return 3;
+              }
 
-          return rank(a).compareTo(rank(b));
-        });
+              return rank(a).compareTo(rank(b));
+            });
       _filtered = _filtered.take(6).toList();
     });
   }
@@ -214,12 +215,11 @@ class _AirportPickerState extends State<AirportPicker> {
 
   @override
   Widget build(BuildContext context) {
-    final surface =
-        widget.isDark ? AppColors.darkBackground : AppColors.surface;
-    final dropdownBg =
-        widget.isDark ? AppColors.darkSurface : Colors.white;
-    final border =
-        widget.isDark ? AppColors.darkBorder : AppColors.border;
+    final surface = widget.isDark
+        ? AppColors.darkBackground
+        : AppColors.surface;
+    final dropdownBg = widget.isDark ? AppColors.darkSurface : Colors.white;
+    final border = widget.isDark ? AppColors.darkBorder : AppColors.border;
     final textPrimary = widget.isDark
         ? AppColors.darkTextPrimary
         : AppColors.textPrimary;
@@ -249,15 +249,19 @@ class _AirportPickerState extends State<AirportPicker> {
                   ? AppColors.darkTextTertiary
                   : AppColors.textTertiary,
             ),
-            prefixIcon: Icon(Icons.flight_rounded,
-                size: 16,
-                color: widget.isDark
-                    ? AppColors.darkTextTertiary
-                    : AppColors.textTertiary),
+            prefixIcon: Icon(
+              Icons.flight_rounded,
+              size: 16,
+              color: widget.isDark
+                  ? AppColors.darkTextTertiary
+                  : AppColors.textTertiary,
+            ),
             filled: true,
             fillColor: surface,
-            contentPadding:
-                const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+            contentPadding: const EdgeInsets.symmetric(
+              horizontal: 12,
+              vertical: 10,
+            ),
             border: OutlineInputBorder(
               borderRadius: BorderRadius.circular(10),
               borderSide: BorderSide(color: border),
@@ -269,7 +273,9 @@ class _AirportPickerState extends State<AirportPicker> {
             focusedBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(10),
               borderSide: const BorderSide(
-                  color: AppColors.primary, width: 1.5),
+                color: AppColors.primary,
+                width: 1.5,
+              ),
             ),
           ),
         ),
@@ -287,16 +293,18 @@ class _AirportPickerState extends State<AirportPicker> {
                   onTap: () => _select(airport),
                   child: Container(
                     padding: const EdgeInsets.symmetric(
-                        horizontal: 12, vertical: 10),
+                      horizontal: 12,
+                      vertical: 10,
+                    ),
                     child: Row(
                       children: [
                         Text(
                           airport.iataCode,
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontFamily: 'Manrope',
                             fontSize: 12,
                             fontWeight: FontWeight.w800,
-                            color: AppColors.primary,
+                            color: context.primaryFg,
                             letterSpacing: 0.5,
                           ),
                         ),
@@ -370,20 +378,20 @@ class DateTimeTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final surface =
-        isDark ? AppColors.darkBackground : AppColors.surface;
+    final surface = isDark ? AppColors.darkBackground : AppColors.surface;
     final border = isDark ? AppColors.darkBorder : AppColors.border;
-    final textPrimary =
-        isDark ? AppColors.darkTextPrimary : AppColors.textPrimary;
-    final textTertiary =
-        isDark ? AppColors.darkTextTertiary : AppColors.textTertiary;
+    final textPrimary = isDark
+        ? AppColors.darkTextPrimary
+        : AppColors.textPrimary;
+    final textTertiary = isDark
+        ? AppColors.darkTextTertiary
+        : AppColors.textTertiary;
     final hasValue = isTime ? timeValue != null : value != null;
 
     return GestureDetector(
       onTap: onTap,
       child: Container(
-        padding:
-            const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
         decoration: BoxDecoration(
           color: surface,
           borderRadius: BorderRadius.circular(10),
@@ -392,9 +400,11 @@ class DateTimeTile extends StatelessWidget {
         child: Row(
           children: [
             Icon(
-              isTime ? Icons.access_time_rounded : Icons.calendar_today_outlined,
+              isTime
+                  ? Icons.access_time_rounded
+                  : Icons.calendar_today_outlined,
               size: 13,
-              color: hasValue ? AppColors.primary : textTertiary,
+              color: hasValue ? context.primaryFg : textTertiary,
             ),
             const SizedBox(width: 6),
             Expanded(
@@ -450,24 +460,30 @@ class FormDropdown<T> extends StatelessWidget {
   Widget build(BuildContext context) {
     final surface = isDark ? AppColors.darkBackground : AppColors.surface;
     final border = isDark ? AppColors.darkBorder : AppColors.border;
-    final textPrimary =
-        isDark ? AppColors.darkTextPrimary : AppColors.textPrimary;
-    final textSecondary =
-        isDark ? AppColors.darkTextSecondary : AppColors.textSecondary;
+    final textPrimary = isDark
+        ? AppColors.darkTextPrimary
+        : AppColors.textPrimary;
+    final textSecondary = isDark
+        ? AppColors.darkTextSecondary
+        : AppColors.textSecondary;
 
     return DropdownButtonFormField<T>(
       key: ValueKey(value),
       initialValue: value,
-      style: TextStyle(
-          fontFamily: 'Manrope', fontSize: 13, color: textPrimary),
+      style: TextStyle(fontFamily: 'Manrope', fontSize: 13, color: textPrimary),
       dropdownColor: isDark ? AppColors.darkSurface : Colors.white,
-      icon: Icon(Icons.keyboard_arrow_down_rounded,
-          size: 18, color: textSecondary),
+      icon: Icon(
+        Icons.keyboard_arrow_down_rounded,
+        size: 18,
+        color: textSecondary,
+      ),
       decoration: InputDecoration(
         filled: true,
         fillColor: surface,
-        contentPadding:
-            const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+        contentPadding: const EdgeInsets.symmetric(
+          horizontal: 12,
+          vertical: 10,
+        ),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(10),
           borderSide: BorderSide(color: border),
@@ -482,14 +498,19 @@ class FormDropdown<T> extends StatelessWidget {
         ),
       ),
       items: options
-          .map((o) => DropdownMenuItem<T>(
-                value: o,
-                child: Text(label(o),
-                    style: TextStyle(
-                        fontFamily: 'Manrope',
-                        fontSize: 13,
-                        color: textPrimary)),
-              ))
+          .map(
+            (o) => DropdownMenuItem<T>(
+              value: o,
+              child: Text(
+                label(o),
+                style: TextStyle(
+                  fontFamily: 'Manrope',
+                  fontSize: 13,
+                  color: textPrimary,
+                ),
+              ),
+            ),
+          )
           .toList(),
       onChanged: (v) {
         if (v != null) onChanged(v);

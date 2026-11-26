@@ -159,9 +159,9 @@ class _ChatScreenState extends State<ChatScreen> {
             actions: [
               IconButton(
                 tooltip: 'Match details',
-                icon: const Icon(
+                icon: Icon(
                   Icons.inventory_2_outlined,
-                  color: AppColors.primary,
+                  color: context.primaryFg,
                   size: 20,
                 ),
                 onPressed: () => _showMatchSheet(context, state),
@@ -176,13 +176,13 @@ class _ChatScreenState extends State<ChatScreen> {
                 isDark: isDark,
                 onTap: () => _showMatchSheet(context, state),
               ),
-              // Hidden while typing so the thread keeps room on small phones.
-              if (state.status == ChatStatus.ready &&
-                  !state.isReadOnly &&
-                  MediaQuery.of(context).viewInsets.bottom == 0)
+              // Shrinks to one row while typing so the thread keeps room on
+              // small phones.
+              if (state.status == ChatStatus.ready && !state.isReadOnly)
                 PriceAgreementCard(
                   state: state,
                   isDark: isDark,
+                  compact: MediaQuery.viewInsetsOf(context).bottom > 0,
                   onAgree: () => _agreeToPrice(context),
                   onRetryReveal: () =>
                       context.read<ChatCubit>().retryContactReveal(),
@@ -456,10 +456,10 @@ class _MatchBanner extends StatelessWidget {
                 color: AppColors.primary.withValues(alpha: 0.1),
                 borderRadius: BorderRadius.circular(10),
               ),
-              child: const Icon(
+              child: Icon(
                 Icons.local_shipping_rounded,
                 size: 17,
-                color: AppColors.primary,
+                color: ctx.primaryFg,
               ),
             ),
             const SizedBox(width: 10),
@@ -507,7 +507,7 @@ class _MatchBanner extends StatelessWidget {
                 ],
               ),
             ),
-            const Row(
+            Row(
               children: [
                 Text(
                   'Match',
@@ -515,13 +515,13 @@ class _MatchBanner extends StatelessWidget {
                     fontFamily: 'Manrope',
                     fontSize: 11,
                     fontWeight: FontWeight.w700,
-                    color: AppColors.primary,
+                    color: ctx.primaryFg,
                   ),
                 ),
                 Icon(
                   Icons.keyboard_arrow_down_rounded,
                   size: 16,
-                  color: AppColors.primary,
+                  color: ctx.primaryFg,
                 ),
               ],
             ),
@@ -643,7 +643,7 @@ class _PickupBar extends StatelessWidget {
                       height: 18,
                       child: CircularProgressIndicator(
                         strokeWidth: 2,
-                        color: Colors.white,
+                        color: AppColors.onPrimary,
                       ),
                     )
                   : const Row(
@@ -652,7 +652,7 @@ class _PickupBar extends StatelessWidget {
                         Icon(
                           Icons.camera_alt_outlined,
                           size: 16,
-                          color: Colors.white,
+                          color: AppColors.onPrimary,
                         ),
                         SizedBox(width: 6),
                         Text(
@@ -661,7 +661,7 @@ class _PickupBar extends StatelessWidget {
                             fontFamily: 'Manrope',
                             fontSize: 13,
                             fontWeight: FontWeight.w800,
-                            color: Colors.white,
+                            color: AppColors.onPrimary,
                           ),
                         ),
                       ],
@@ -866,10 +866,10 @@ class _MatchItemRow extends StatelessWidget {
               color: AppColors.primary.withValues(alpha: 0.1),
               borderRadius: BorderRadius.circular(10),
             ),
-            child: const Icon(
+            child: Icon(
               Icons.inventory_2_outlined,
               size: 18,
-              color: AppColors.primary,
+              color: context.primaryFg,
             ),
           ),
           const SizedBox(width: 10),
@@ -1036,8 +1036,9 @@ class _ReadOnlyNotice extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final textSecondary =
-        isDark ? AppColors.darkTextSecondary : AppColors.textSecondary;
+    final textSecondary = isDark
+        ? AppColors.darkTextSecondary
+        : AppColors.textSecondary;
     final s = (status ?? '').toUpperCase();
     final message = s == 'CANCELLED'
         ? 'This match was cancelled. You can view the conversation but can’t send new messages.'
@@ -1156,7 +1157,7 @@ class _Composer extends StatelessWidget {
               ),
               child: const Icon(
                 Icons.arrow_upward_rounded,
-                color: Colors.white,
+                color: AppColors.onPrimary,
                 size: 20,
               ),
             ),
@@ -1211,7 +1212,7 @@ class _Avatar extends StatelessWidget {
               fontFamily: 'Manrope',
               fontSize: size * 0.4,
               fontWeight: FontWeight.w800,
-              color: Colors.white,
+              color: AppColors.onPrimary,
             ),
           ),
         ),
