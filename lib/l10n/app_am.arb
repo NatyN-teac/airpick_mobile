@@ -232,6 +232,8 @@
   "offerMeetup": "መገናኛ",
   "offerNote": "ማስታወሻ",
   "offerTotalValue": "ጠቅላላ ዋጋ",
+  "offerPriceHint": "ዋጋዎቹ በአንድ አሃድ ናቸው። የሚከፍሉት ለመረጡት ብቻ ነው።",
+  "offerPriceFrom": "ከ{price} ጀምሮ",
   "offerMatchThis": "ይህን አቅርቦት አዛምድ",
   "offerNoFlight": "የተያያዘ በረራ የለም",
   "offerCreatedAgo": "የተፈጠረው {ago}",

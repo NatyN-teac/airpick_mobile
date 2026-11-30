@@ -7,6 +7,7 @@ import '../../chat/screens/chat_screen.dart';
 import '../../matches/models/match_models.dart';
 import '../../matches/repository/match_repository.dart';
 import '../cubit/offers_cubit.dart';
+import '../models/offer_models.dart';
 import '../models/offer_response.dart';
 import '../widgets/offer_match_row.dart';
 
@@ -182,7 +183,7 @@ class _OfferDetailScreenState extends State<OfferDetailScreen> {
                       ),
                       const SizedBox(width: 6),
                       Text(
-                        '· ${offer.totalQuantity} total',
+                        '· ${offer.items.length}',
                         style: TextStyle(
                           fontFamily: 'Manrope',
                           fontSize: 12,
@@ -193,7 +194,11 @@ class _OfferDetailScreenState extends State<OfferDetailScreen> {
                   ),
                   const SizedBox(height: 10),
                   ...offer.items.map(
-                    (it) => _ItemRow(item: it, isDark: isDark),
+                    (it) => _ItemRow(
+                      item: it,
+                      isDark: isDark,
+                      currency: offer.currencyEnum.symbol,
+                    ),
                   ),
                   const SizedBox(height: 8),
                   Container(
@@ -207,20 +212,31 @@ class _OfferDetailScreenState extends State<OfferDetailScreen> {
                     ),
                     child: Row(
                       children: [
-                        Text(
-                          l.offerTotalValue,
-                          style: TextStyle(
-                            fontFamily: 'Manrope',
-                            fontSize: 12,
-                            color: textSecondary,
+                        Icon(
+                          Icons.info_outline_rounded,
+                          size: 16,
+                          color: context.primaryFg,
+                        ),
+                        const SizedBox(width: 8),
+                        Expanded(
+                          child: Text(
+                            l.offerPriceHint,
+                            style: TextStyle(
+                              fontFamily: 'Manrope',
+                              fontSize: 12,
+                              color: textSecondary,
+                              height: 1.35,
+                            ),
                           ),
                         ),
-                        const Spacer(),
+                        const SizedBox(width: 10),
                         Text(
-                          '${offer.currency} ${offer.totalValue.toStringAsFixed(2)}',
+                          l.offerPriceFrom(
+                            '${offer.currencyEnum.symbol}${offer.startingPrice.toStringAsFixed(2)}',
+                          ),
                           style: TextStyle(
                             fontFamily: 'Manrope',
-                            fontSize: 14,
+                            fontSize: 13,
                             fontWeight: FontWeight.w800,
                             color: context.primaryFg,
                           ),
@@ -642,7 +658,12 @@ class _Tile extends StatelessWidget {
 class _ItemRow extends StatelessWidget {
   final OfferItemResponse item;
   final bool isDark;
-  const _ItemRow({required this.item, required this.isDark});
+  final String currency;
+  const _ItemRow({
+    required this.item,
+    required this.isDark,
+    required this.currency,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -654,6 +675,7 @@ class _ItemRow extends StatelessWidget {
     final textSecondary = isDark
         ? AppColors.darkTextSecondary
         : AppColors.textSecondary;
+    final qty = OfferResponse.formatQuantity(item.remainingQuantity);
 
     return Container(
       margin: const EdgeInsets.only(bottom: 8),
@@ -693,7 +715,42 @@ class _ItemRow extends StatelessWidget {
                   ),
                 ),
                 Text(
-                  '× ${item.quantity}',
+                  '$currency${item.pricePerItem.toStringAsFixed(2)} / ${item.unitLabel}  ·  $qty available',
+                  style: TextStyle(
+                    fontFamily: 'Manrope',
+                    fontSize: 11,
+                    color: textSecondary,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(width: 8),
+          if (item.remainingQuantity <= 0)
+            Text(
+              'Fully booked',
+              style: TextStyle(
+                fontFamily: 'Manrope',
+                fontSize: 12,
+                fontWeight: FontWeight.w600,
+                color: textSecondary,
+              ),
+            )
+          else
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.end,
+              children: [
+                Text(
+                  '$currency${(item.pricePerItem * item.remainingQuantity).toStringAsFixed(2)}',
+                  style: TextStyle(
+                    fontFamily: 'Manrope',
+                    fontSize: 13,
+                    fontWeight: FontWeight.w700,
+                    color: textPrimary,
+                  ),
+                ),
+                Text(
+                  'for all $qty',
                   style: TextStyle(
                     fontFamily: 'Manrope',
                     fontSize: 10,
@@ -702,16 +759,6 @@ class _ItemRow extends StatelessWidget {
                 ),
               ],
             ),
-          ),
-          Text(
-            item.pricePerItem.toStringAsFixed(2),
-            style: TextStyle(
-              fontFamily: 'Manrope',
-              fontSize: 13,
-              fontWeight: FontWeight.w700,
-              color: textPrimary,
-            ),
-          ),
         ],
       ),
     );

@@ -1,1 +1,1 @@
-courier,package,parcel,shipping,carrier,luggage,flight,crowdshipping,abroad,diaspora,gift,trip
+courier,parcel,package,shipping,cargo,luggage,baggage,flight,ethiopia,addis,habesha,earn,overseas

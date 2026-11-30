@@ -745,6 +745,14 @@ class AppLocalizationsAm extends AppLocalizations {
   String get offerTotalValue => 'ጠቅላላ ዋጋ';
 
   @override
+  String get offerPriceHint => 'ዋጋዎቹ በአንድ አሃድ ናቸው። የሚከፍሉት ለመረጡት ብቻ ነው።';
+
+  @override
+  String offerPriceFrom(String price) {
+    return 'ከ$price ጀምሮ';
+  }
+
+  @override
   String get offerMatchThis => 'ይህን አቅርቦት አዛምድ';
 
   @override

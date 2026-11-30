@@ -750,6 +750,14 @@ class AppLocalizationsAr extends AppLocalizations {
   String get offerTotalValue => 'القيمة الإجمالية';
 
   @override
+  String get offerPriceHint => 'الأسعار لكل وحدة. تدفع فقط مقابل ما تختاره.';
+
+  @override
+  String offerPriceFrom(String price) {
+    return 'من $price';
+  }
+
+  @override
   String get offerMatchThis => 'طابِق هذا العرض';
 
   @override

@@ -1,0 +1,2 @@
+Clearer pricing: each item shows its price per unit and what all of it costs.
+While matching an offer, you see how your total adds up, and the available quantity counts down as you pick.

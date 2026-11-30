@@ -774,6 +774,15 @@ class AppLocalizationsFr extends AppLocalizations {
   String get offerTotalValue => 'Valeur totale';
 
   @override
+  String get offerPriceHint =>
+      'Les prix sont par unité. Vous ne payez que ce que vous choisissez.';
+
+  @override
+  String offerPriceFrom(String price) {
+    return 'Dès $price';
+  }
+
+  @override
   String get offerMatchThis => 'Associer cette offre';
 
   @override

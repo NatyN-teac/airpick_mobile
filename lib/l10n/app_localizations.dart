@@ -1494,6 +1494,18 @@ abstract class AppLocalizations {
   /// **'Total value'**
   String get offerTotalValue;
 
+  /// No description provided for @offerPriceHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Prices are per unit. You pay only for what you pick.'**
+  String get offerPriceHint;
+
+  /// No description provided for @offerPriceFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'From {price}'**
+  String offerPriceFrom(String price);
+
   /// No description provided for @offerMatchThis.
   ///
   /// In en, this message translates to:

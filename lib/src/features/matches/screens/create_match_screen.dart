@@ -277,6 +277,13 @@ class _CreateMatchScreenState extends State<CreateMatchScreen> {
                       _StickyFooter(
                         isDark: isDark,
                         total: state.totalPrice,
+                        breakdown: state.items
+                            .where((d) => d.selected && d.quantity > 0)
+                            .map(
+                              (d) =>
+                                  '${d.item.name} ×${OfferResponse.formatQuantity(d.quantity)}',
+                            )
+                            .join(', '),
                         currency: offer.currencyEnum.symbol,
                         canSubmit: state.canSubmit,
                         busy: state.isBusy,
@@ -523,6 +530,13 @@ class _MatchItemRow extends StatelessWidget {
     final selected = draft.selected && draft.quantity > 0;
     final step = item.quantityStep;
     final max = item.remainingQuantity;
+    // What is still free after this selection, so the label counts down as
+    // the sender adds quantity.
+    final left = selected
+        ? (((max - draft.quantity) * 1000).round() / 1000)
+              .clamp(0.0, max)
+              .toDouble()
+        : max;
 
     return Container(
       margin: const EdgeInsets.only(bottom: 10),
@@ -575,7 +589,7 @@ class _MatchItemRow extends StatelessWidget {
                       ),
                     ),
                     Text(
-                      '$currency${item.pricePerItem.toStringAsFixed(2)} / ${item.unitLabel}  ·  ${OfferResponse.formatQuantity(max)} available',
+                      '${OfferResponse.formatQuantity(left)} available',
                       style: TextStyle(
                         fontFamily: 'Manrope',
                         fontSize: 11,
@@ -585,16 +599,35 @@ class _MatchItemRow extends StatelessWidget {
                   ],
                 ),
               ),
-              if (selected)
-                Text(
-                  '$currency${draft.lineTotal.toStringAsFixed(2)}',
-                  style: TextStyle(
-                    fontFamily: 'Manrope',
-                    fontSize: 13,
-                    fontWeight: FontWeight.w800,
-                    color: context.primaryFg,
+              const SizedBox(width: 8),
+              // Before selection: the price for one unit. After: the line
+              // total, with the multiplication spelled out under it.
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.end,
+                children: [
+                  Text(
+                    selected
+                        ? '$currency${draft.lineTotal.toStringAsFixed(2)}'
+                        : '$currency${item.pricePerItem.toStringAsFixed(2)}',
+                    style: TextStyle(
+                      fontFamily: 'Manrope',
+                      fontSize: 13,
+                      fontWeight: FontWeight.w800,
+                      color: selected ? context.primaryFg : textPrimary,
+                    ),
                   ),
-                ),
+                  Text(
+                    selected
+                        ? '${OfferResponse.formatQuantity(draft.quantity)} × $currency${item.pricePerItem.toStringAsFixed(2)}'
+                        : 'per ${item.unitLabel}',
+                    style: TextStyle(
+                      fontFamily: 'Manrope',
+                      fontSize: 10,
+                      color: textSecondary,
+                    ),
+                  ),
+                ],
+              ),
             ],
           ),
           if (selected) ...[
@@ -951,6 +984,7 @@ class _ReceiverForm extends StatelessWidget {
 class _StickyFooter extends StatelessWidget {
   final bool isDark;
   final double total;
+  final String breakdown;
   final String currency;
   final bool canSubmit;
   final bool busy;
@@ -960,6 +994,7 @@ class _StickyFooter extends StatelessWidget {
   const _StickyFooter({
     required this.isDark,
     required this.total,
+    required this.breakdown,
     required this.currency,
     required this.canSubmit,
     required this.busy,
@@ -1016,6 +1051,18 @@ class _StickyFooter extends StatelessWidget {
                       fontWeight: FontWeight.w800,
                       color: textPrimary,
                       letterSpacing: -0.5,
+                    ),
+                  ),
+                  Text(
+                    breakdown.isEmpty ? 'Select items above' : breakdown,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      fontFamily: 'Manrope',
+                      fontSize: 11,
+                      color: isDark
+                          ? AppColors.darkTextSecondary
+                          : AppColors.textSecondary,
                     ),
                   ),
                 ],

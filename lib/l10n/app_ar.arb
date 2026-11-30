@@ -232,6 +232,8 @@
   "offerMeetup": "اللقاء",
   "offerNote": "ملاحظة",
   "offerTotalValue": "القيمة الإجمالية",
+  "offerPriceHint": "الأسعار لكل وحدة. تدفع فقط مقابل ما تختاره.",
+  "offerPriceFrom": "من {price}",
   "offerMatchThis": "طابِق هذا العرض",
   "offerNoFlight": "لا توجد رحلة مرفقة",
   "offerCreatedAgo": "تم الإنشاء {ago}",

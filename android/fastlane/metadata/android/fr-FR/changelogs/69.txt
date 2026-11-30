@@ -1,0 +1,2 @@
+Des prix plus clairs : chaque article affiche son prix à l'unité et le coût de la quantité entière.
+Lors d'une mise en relation, vous voyez comment votre total est calculé, et la quantité disponible diminue au fur et à mesure de votre choix.

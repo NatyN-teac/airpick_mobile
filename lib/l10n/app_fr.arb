@@ -232,6 +232,8 @@
   "offerMeetup": "Rencontre",
   "offerNote": "Note",
   "offerTotalValue": "Valeur totale",
+  "offerPriceHint": "Les prix sont par unité. Vous ne payez que ce que vous choisissez.",
+  "offerPriceFrom": "Dès {price}",
   "offerMatchThis": "Associer cette offre",
   "offerNoFlight": "Aucun vol attaché",
   "offerCreatedAgo": "Créé {ago}",

@@ -1,3 +1,2 @@
-Un nouveau look aux couleurs orange de GuzoMy.
-Mettez-vous d'accord sur le prix final directement dans le chat ; les numéros de téléphone sont partagés une fois que vous êtes tous les deux d'accord.
-Le prix reste visible pendant que vous écrivez.
+Des prix plus clairs : chaque article affiche son prix à l'unité et le coût de la quantité entière.
+Lors d'une mise en relation, vous voyez comment votre total est calculé, et la quantité disponible diminue au fur et à mesure de votre choix.
