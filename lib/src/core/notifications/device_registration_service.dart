@@ -126,8 +126,12 @@ class DeviceRegistrationService {
     });
   }
 
-  static bool _isVerificationPush(Map<String, dynamic> data) =>
-      (data['type']?.toString().toUpperCase() ?? '').startsWith('VERIFICATION_');
+  /// A push that reports a verification decision, so the status should be
+  /// re-read. VERIFICATION_REMINDER is only a nudge and changes nothing.
+  static bool _isVerificationPush(Map<String, dynamic> data) {
+    final type = data['type']?.toString().toUpperCase() ?? '';
+    return type.startsWith('VERIFICATION_') && type != 'VERIFICATION_REMINDER';
+  }
 
   /// Obtains the FCM token and registers it with the backend. Best-effort:
   /// failures are logged but never surfaced, so a registration hiccup can't

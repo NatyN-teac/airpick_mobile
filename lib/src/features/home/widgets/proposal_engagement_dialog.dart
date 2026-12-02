@@ -14,6 +14,8 @@ import '../../chat/navigation/match_chat_flow.dart';
 import '../cubit/engagement_cubit.dart';
 import '../cubit/nav_cubit.dart';
 import '../models/engagement_models.dart';
+import '../../../core/network/api_exception.dart';
+import '../../../core/l10n/l10n.dart';
 
 class ProposalEngagementDialog {
   ProposalEngagementDialog._();
@@ -184,7 +186,13 @@ class _ProposalEngagementDialogBodyState
   }
 
   Future<void> _accept() async {
-    if (!await requireVerified(context) || !mounted) return;
+    if (!await requireVerified(
+          context,
+          action: l10n(context).verifyActionAcceptProposal,
+        ) ||
+        !mounted) {
+      return;
+    }
     if (!_hasValidReceiver) {
       _snack(
         _receiverNeeded
@@ -238,6 +246,8 @@ class _ProposalEngagementDialogBodyState
     } catch (e) {
       if (!mounted) return;
       setState(() => _busyAction = null);
+      // BIZ_021: the app-wide verify prompt is already up.
+      if (isVerificationRequiredError(e)) return;
       _snack(_message(e), isError: true);
     }
   }

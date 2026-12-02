@@ -450,6 +450,54 @@ class AppLocalizationsAr extends AppLocalizations {
   String get verifyActionCreateRequest => 'إنشاء طلب';
 
   @override
+  String get verifyActionSendProposal => 'إرسال مقترح';
+
+  @override
+  String get verifyActionAcceptProposal => 'قبول مقترح';
+
+  @override
+  String get verifyActionCreateMatch => 'المطابقة مع هذا العرض';
+
+  @override
+  String get verifyActionAcceptMatch => 'قبول مطابقة';
+
+  @override
+  String get verifyActionSendMessage => 'إرسال الرسائل';
+
+  @override
+  String get verifyRequiredReactiveTitle => 'تحقق من حسابك للقيام بذلك';
+
+  @override
+  String get verifyRequiredReactiveBody =>
+      'لم يتم التحقق من حسابك بعد. تحقق من هويتك لإرسال المقترحات وقبول المطابقات ونشر العروض أو الطلبات والدردشة. لا يستغرق ذلك سوى بضع دقائق.';
+
+  @override
+  String get chatVerifyToSend =>
+      'تحقق من هويتك لإرسال الرسائل. لا يزال بإمكانك قراءة هذه المحادثة.';
+
+  @override
+  String get chatVerifyButton => 'تحقق';
+
+  @override
+  String get chatLinkTitle => 'فتح هذا الرابط؟';
+
+  @override
+  String get chatLinkWarning =>
+      'قد تكون الروابط المرسلة من أشخاص آخرين غير آمنة. لا تفتحه إلا إذا كنت تثق في وجهته. لن يطلب منك GuzoMy أبدًا كلمة المرور أو بيانات بطاقتك في الدردشة.';
+
+  @override
+  String get chatLinkOpen => 'فتح الرابط';
+
+  @override
+  String get chatLinkCopy => 'نسخ الرابط';
+
+  @override
+  String get chatLinkCopied => 'تم نسخ الرابط';
+
+  @override
+  String get chatLinkOpenFailed => 'تعذّر فتح هذا الرابط.';
+
+  @override
   String get udErrorRefresh =>
       'تعذّر التحديث من الخادم. يتم عرض المعلومات المحفوظة — لا يزال بإمكانك التعديل والحفظ.';
 

@@ -454,6 +454,54 @@ class AppLocalizationsEn extends AppLocalizations {
   String get verifyActionCreateRequest => 'create a request';
 
   @override
+  String get verifyActionSendProposal => 'send a proposal';
+
+  @override
+  String get verifyActionAcceptProposal => 'accept a proposal';
+
+  @override
+  String get verifyActionCreateMatch => 'match with this offer';
+
+  @override
+  String get verifyActionAcceptMatch => 'accept a match';
+
+  @override
+  String get verifyActionSendMessage => 'send messages';
+
+  @override
+  String get verifyRequiredReactiveTitle => 'Verify your account to do this';
+
+  @override
+  String get verifyRequiredReactiveBody =>
+      'Your account isn\'t verified yet. Verify your identity to send proposals, accept matches, post offers or requests, and chat. It only takes a few minutes.';
+
+  @override
+  String get chatVerifyToSend =>
+      'Verify your identity to send messages. You can still read this conversation.';
+
+  @override
+  String get chatVerifyButton => 'Verify';
+
+  @override
+  String get chatLinkTitle => 'Open this link?';
+
+  @override
+  String get chatLinkWarning =>
+      'Links from other people can be unsafe. Only open it if you trust where it goes. GuzoMy will never ask for your password or card details in chat.';
+
+  @override
+  String get chatLinkOpen => 'Open link';
+
+  @override
+  String get chatLinkCopy => 'Copy link';
+
+  @override
+  String get chatLinkCopied => 'Link copied';
+
+  @override
+  String get chatLinkOpenFailed => 'Couldn\'t open this link.';
+
+  @override
   String get udErrorRefresh =>
       'Could not refresh from server. Showing saved info — you can still edit and save.';
 

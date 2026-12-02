@@ -10,6 +10,7 @@ import '../models/offer_request_models.dart';
 import '../models/proposal_models.dart';
 import '../repository/offer_request_repository.dart';
 import 'create_proposal_state.dart';
+import '../../../core/network/api_exception.dart';
 
 class CreateProposalCubit extends Cubit<CreateProposalState> {
   final AirportRepository _airports;
@@ -147,9 +148,12 @@ class CreateProposalCubit extends Cubit<CreateProposalState> {
       AppNotifications.proposalSent();
       emit(state.copyWith(submitting: false, created: true));
     } catch (e) {
+      // BIZ_021: the app-wide verify prompt is already up — no inline error.
       emit(state.copyWith(
           submitting: false,
-          error: e.toString().replaceFirst('Exception: ', '')));
+          error: isVerificationRequiredError(e)
+              ? null
+              : e.toString().replaceFirst('Exception: ', '')));
     }
   }
 

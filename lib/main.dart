@@ -10,6 +10,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'firebase_options.dart';
 import 'src/app/bloc/app_bloc.dart';
 import 'src/app/view/app_router.dart';
+import 'src/core/analytics/app_analytics.dart';
 import 'src/core/l10n/l10n.dart';
 import 'src/core/config/app_config.dart';
 import 'src/core/network/api_client.dart';
@@ -48,6 +49,7 @@ void main() async {
 
   // Firebase
   await _initializeFirebase();
+  await AppAnalytics.init();
 
   // Present FCM messages that arrive while the app is backgrounded/terminated.
   // Must be registered before runApp and reference a top-level handler.
@@ -202,6 +204,7 @@ class AirpickApp extends StatelessWidget {
                   title: 'GuzoMy',
                   debugShowCheckedModeBanner: false,
                   navigatorKey: appNavigatorKey,
+                  navigatorObservers: AppAnalytics.navigatorObservers,
                   theme: AppTheme.light,
                   darkTheme: AppTheme.dark,
                   themeMode: themeMode,

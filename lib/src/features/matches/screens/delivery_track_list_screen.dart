@@ -11,6 +11,7 @@ import 'delivery_detail_screen.dart';
 void openDeliveryTrackList(BuildContext context) {
   Navigator.of(context).push(
     MaterialPageRoute(
+      settings: const RouteSettings(name: 'delivery_track_list'),
       builder: (_) => BlocProvider.value(
         value: context.read<DeliveryTrackCubit>(),
         child: const DeliveryTrackListScreen(),

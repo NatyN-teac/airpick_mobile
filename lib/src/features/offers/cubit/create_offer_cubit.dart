@@ -12,6 +12,7 @@ import '../../items/repository/item_repository.dart';
 import '../models/offer_models.dart';
 import '../repository/offer_repository.dart';
 import 'create_offer_state.dart';
+import '../../../core/network/api_exception.dart';
 
 class CreateOfferCubit extends Cubit<CreateOfferState> {
   final AirportRepository _airports;
@@ -254,8 +255,12 @@ class CreateOfferCubit extends Cubit<CreateOfferState> {
           creatingOffer: false, offerCreated: true, createdOffer: created));
     } catch (e, st) {
       appLogger.e("Something is wrong", e, st);
+      // BIZ_021: the app-wide verify prompt is already up — no inline error.
       emit(state.copyWith(
-          creatingOffer: false, offerError: e.toString().replaceFirst('Exception: ', '')));
+          creatingOffer: false,
+          offerError: isVerificationRequiredError(e)
+              ? null
+              : e.toString().replaceFirst('Exception: ', '')));
     }
   }
 

@@ -77,6 +77,7 @@ class _AccountVerificationViewState extends State<_AccountVerificationView>
     final cubit = context.read<AccountVerificationCubit>();
     final submitted = await Navigator.of(context).push<bool>(
       MaterialPageRoute(
+        settings: const RouteSettings(name: 'verification_capture'),
         builder: (_) => BlocProvider.value(
           value: cubit,
           child: const VerificationCaptureScreen(),

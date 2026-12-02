@@ -2,6 +2,7 @@ import '../models/offer_models.dart';
 import '../models/offer_response.dart';
 import '../../../core/network/api_client.dart';
 import '../../../core/utils/app_logger.dart';
+import '../../../core/analytics/app_analytics.dart';
 
 class OfferRepository {
   final ApiClient _client;
@@ -10,6 +11,7 @@ class OfferRepository {
 
   Future<OfferResponse?> createOffer(CreateOfferRequest request) async {
     final response = await _client.post('/offers', request.toJson());
+    AppAnalytics.offerCreated();
     final data = (response['content'] ?? response['data']);
     return data is Map<String, dynamic> ? OfferResponse.fromJson(data) : null;
   }

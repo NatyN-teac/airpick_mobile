@@ -9,6 +9,7 @@ import '../../offers/models/offer_models.dart';
 import '../models/offer_request_models.dart';
 import '../repository/offer_request_repository.dart';
 import 'create_offer_request_state.dart';
+import '../../../core/network/api_exception.dart';
 
 class CreateOfferRequestCubit extends Cubit<CreateOfferRequestState> {
   final ItemRepository _items;
@@ -236,7 +237,12 @@ class CreateOfferRequestCubit extends Cubit<CreateOfferRequestState> {
       emit(state.copyWith(submitting: false, created: true, result: result));
     } catch (e, st) {
       appLogger.e('[CreateOfferRequestCubit] submit error', e, st);
-      emit(state.copyWith(submitting: false, error: e.toString().replaceFirst('Exception: ', '')));
+      // BIZ_021: the app-wide verify prompt is already up — no inline error.
+      emit(state.copyWith(
+          submitting: false,
+          error: isVerificationRequiredError(e)
+              ? null
+              : e.toString().replaceFirst('Exception: ', '')));
     }
   }
 }

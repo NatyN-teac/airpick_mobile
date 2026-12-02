@@ -7,12 +7,19 @@ bool isUserBlockedResponse(DioException err) =>
     err.response?.statusCode == 403 &&
     ApiException.errorCodeFrom(err.response?.data) == 'AUTH_003';
 
+/// `403 BIZ_021 VERIFICATION_REQUIRED` — the user isn't verified yet. A
+/// business rule, never a reason to sign out.
+bool isVerificationRequiredResponse(DioException err) =>
+    ApiException.errorCodeFrom(err.response?.data) ==
+    ApiException.verificationRequiredCode;
+
 /// Detects responses that mean the JWT/session is no longer valid.
 bool isSessionExpiredResponse(DioException err) {
   final status = err.response?.statusCode;
   if (status == 401) return true;
   if (status != 403) return false;
   if (isUserBlockedResponse(err)) return false;
+  if (isVerificationRequiredResponse(err)) return false;
 
   final message = _responseMessage(err.response?.data);
   if (message == null || message.isEmpty) {

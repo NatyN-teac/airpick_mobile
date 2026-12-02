@@ -33,6 +33,8 @@ import '../../profile/screens/account_verification_screen.dart';
 ///   PROPOSAL                                    → the proposal's offer request
 ///   OFFER                                       → offer detail
 ///   VERIFICATION_* (no ref needed)              → account verification
+///     (incl. VERIFICATION_REMINDER, whose ref is the USER themself, not a
+///      submission — it must not fall through to the USER case)
 ///   USER / none                                 → no navigation
 Future<void> routeNotification(
   BuildContext ctx, {
@@ -43,7 +45,10 @@ Future<void> routeNotification(
   final t = (type ?? '').toUpperCase();
   if (t.startsWith('VERIFICATION_')) {
     Navigator.of(ctx).push(
-      MaterialPageRoute(builder: (_) => const AccountVerificationScreen()),
+      MaterialPageRoute(
+        settings: const RouteSettings(name: 'account_verification'),
+        builder: (_) => const AccountVerificationScreen(),
+      ),
     );
     return;
   }
@@ -119,6 +124,7 @@ void _openEngagementActivity(BuildContext ctx) {
 
   Navigator.of(ctx).push(
     MaterialPageRoute(
+      settings: const RouteSettings(name: 'engagement_activity'),
       builder: (_) => existing != null
           ? BlocProvider.value(
               value: existing,
@@ -157,6 +163,7 @@ void _openDeliveryTracking(BuildContext ctx) {
 
   Navigator.of(ctx).push(
     MaterialPageRoute(
+      settings: const RouteSettings(name: 'delivery_track_list'),
       builder: (_) => BlocProvider(
         create: (_) =>
             DeliveryTrackCubit(ctx.read<MatchRepository>())..load(mode: mode),
@@ -203,7 +210,10 @@ Future<void> _openOffer(BuildContext ctx, String id) async {
     final offer = await ctx.read<OfferRepository>().fetchOfferById(id);
     if (ctx.mounted) {
       Navigator.of(ctx).push(
-        MaterialPageRoute(builder: (_) => OfferDetailScreen(offer: offer)),
+        MaterialPageRoute(
+          settings: const RouteSettings(name: 'offer_detail'),
+          builder: (_) => OfferDetailScreen(offer: offer),
+        ),
       );
     }
   } catch (_) {/* offer may have been removed — nothing to open */}

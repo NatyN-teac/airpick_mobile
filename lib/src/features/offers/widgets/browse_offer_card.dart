@@ -112,6 +112,7 @@ class BrowseOfferCard extends StatelessWidget {
   void _openDetails(BuildContext context) {
     Navigator.of(context).push(
       MaterialPageRoute(
+        settings: const RouteSettings(name: 'offer_detail'),
         builder: (_) => OfferDetailScreen(
           offer: offer,
           showMatchAction: true,

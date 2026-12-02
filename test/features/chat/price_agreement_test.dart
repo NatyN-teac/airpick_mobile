@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:guzomy/l10n/app_localizations.dart';
 import 'package:guzomy/src/features/chat/widgets/price_agreement_card.dart';
+import 'package:guzomy/src/core/session/app_session.dart';
 import 'package:guzomy/src/core/storage/token_storage.dart';
 import 'package:guzomy/src/features/chat/cubit/chat_cubit.dart';
 import 'package:guzomy/src/features/chat/cubit/chat_state.dart';
@@ -31,6 +32,8 @@ class _MockUserRepository extends Mock implements UserRepository {}
 class _FakeSocket extends Fake implements ChatSocket {
   void Function(Map<String, dynamic>)? onPriceEvent;
   void Function(ChatConnState)? onState;
+  void Function(String)? onUserError;
+  final sent = <String>[];
 
   @override
   Future<void> connect({
@@ -38,11 +41,16 @@ class _FakeSocket extends Fake implements ChatSocket {
     required void Function(ChatMessage) onMessage,
     required void Function(ChatConnState) onState,
     void Function(Map<String, dynamic>)? onPriceEvent,
+    void Function(String)? onUserError,
   }) async {
     this.onPriceEvent = onPriceEvent;
     this.onState = onState;
+    this.onUserError = onUserError;
     onState(ChatConnState.connected);
   }
+
+  @override
+  void send(String content) => sent.add(content);
 
   @override
   Future<void> disconnect() async {}
@@ -319,6 +327,52 @@ void main() {
 
       expect(cubit.state.priceAgreed, isTrue);
       expect(cubit.state.agreeingPrice, isFalse);
+      await cubit.close();
+    });
+
+    test('a WS verification error drops the pending message and asks the '
+        'app to show the verify prompt, without re-sending', () async {
+      when(
+        () => chats.getChatByMatch('match-1'),
+      ).thenAnswer((_) async => _chat());
+      final cubit = build();
+      await cubit.open();
+      var prompts = 0;
+      final sub = AppSession.onVerificationRequired.listen((_) => prompts++);
+
+      cubit.send('hello');
+      expect(cubit.state.messages.single.pending, isTrue);
+
+      socket.onUserError!(
+        'Account verification is required to send a chat message.',
+      );
+      await Future<void>.delayed(Duration.zero);
+
+      expect(cubit.state.messages, isEmpty);
+      expect(cubit.state.error, isNull);
+      expect(prompts, 1);
+      expect(socket.sent, ['hello']);
+      await sub.cancel();
+      await cubit.close();
+    });
+
+    test('any other WS error is shown inline and does not prompt', () async {
+      when(
+        () => chats.getChatByMatch('match-1'),
+      ).thenAnswer((_) async => _chat());
+      final cubit = build();
+      await cubit.open();
+      var prompts = 0;
+      final sub = AppSession.onVerificationRequired.listen((_) => prompts++);
+
+      cubit.send('hello');
+      socket.onUserError!('Chat is closed.');
+      await Future<void>.delayed(Duration.zero);
+
+      expect(cubit.state.messages, isEmpty);
+      expect(cubit.state.error, 'Chat is closed.');
+      expect(prompts, 0);
+      await sub.cancel();
       await cubit.close();
     });
   });

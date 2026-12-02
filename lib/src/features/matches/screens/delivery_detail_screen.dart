@@ -22,6 +22,7 @@ Future<void> openDeliveryDetail(
   final repo = context.read<MatchRepository>();
   return Navigator.of(context).push(
     MaterialPageRoute(
+      settings: const RouteSettings(name: 'delivery_detail'),
       builder: (_) => DeliveryDetailScreen(
         match: match,
         viewerIsCarrier: viewerIsCarrier,
@@ -773,6 +774,7 @@ Future<void> showSignedPhotoViewer(
 }) {
   return Navigator.of(context).push(
     MaterialPageRoute(
+      settings: const RouteSettings(name: 'proof_photo_viewer'),
       fullscreenDialog: true,
       builder: (viewerContext) => Scaffold(
         backgroundColor: Colors.black,

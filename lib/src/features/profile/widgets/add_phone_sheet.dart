@@ -163,7 +163,10 @@ class _AddPhoneSheetState extends State<_AddPhoneSheet> {
                 onPressed: () {
                   Navigator.of(context).pop(false);
                   Navigator.of(context).push(
-                    MaterialPageRoute(builder: (_) => const UserDetailScreen()),
+                    MaterialPageRoute(
+                      settings: const RouteSettings(name: 'user_detail'),
+                      builder: (_) => const UserDetailScreen(),
+                    ),
                   );
                 },
                 child: Text(l.profileUserDetails),

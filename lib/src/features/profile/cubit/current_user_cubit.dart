@@ -6,6 +6,7 @@ import '../../settings/repository/settings_repository.dart';
 import '../models/profile_snapshot.dart';
 import '../models/user_profile_detail.dart';
 import '../repository/user_repository.dart';
+import '../../../core/analytics/app_analytics.dart';
 
 // Holds the signed-in user's profile snapshot (persisted, so it survives
 // restarts without a /users/me endpoint).
@@ -23,7 +24,13 @@ class CurrentUserCubit extends Cubit<ProfileSnapshot?> {
     // Fire a one-off local notification the moment the user becomes verified
     // (false -> true), regardless of which path flipped it (Veriff result or a
     // server refresh).
-    final wasVerified = state?.isVerified ?? false;
+    final previous = state;
+    final wasVerified = previous?.isVerified ?? false;
+    // Only a known unverified profile turning verified counts — not signing
+    // in as an already-verified user (previous == null).
+    if (previous != null && !wasVerified && profile.isVerified) {
+      AppAnalytics.verificationApproved();
+    }
     //TODO: Local notification should not be there because verification notification should be pushed.
     // if (!wasVerified && profile.isVerified) {
     //   AppNotifications.verified();
@@ -86,6 +93,14 @@ class CurrentUserCubit extends Cubit<ProfileSnapshot?> {
     updateProfile(
       current.copyWith(isVerified: isVerified, verificationStatus: status),
     );
+  }
+
+  /// The server refused an action with `BIZ_021`, so the saved verified flag
+  /// was stale. Drop it so the pre-emptive gates kick in from now on.
+  void markUnverified() {
+    final current = state;
+    if (current == null || !current.isVerified) return;
+    updateProfile(current.copyWith(isVerified: false));
   }
 
   /// Re-reads GET /users/verification/status and stores the result, so an

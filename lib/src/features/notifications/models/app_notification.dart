@@ -10,6 +10,9 @@ enum NotificationType {
   delivery,
   payment,
   verification,
+  /// "Verify your ID" nudge (backend `VERIFICATION_REMINDER`, day 1/3/5 after
+  /// signup for users who never submitted verification).
+  verificationReminder,
   system,
 }
 
@@ -21,6 +24,7 @@ extension NotificationTypeX on NotificationType {
         NotificationType.delivery => Icons.local_shipping_rounded,
         NotificationType.payment => Icons.payments_rounded,
         NotificationType.verification => Icons.verified_rounded,
+        NotificationType.verificationReminder => Icons.verified_user_outlined,
         NotificationType.system => Icons.bolt_rounded,
       };
 
@@ -31,6 +35,7 @@ extension NotificationTypeX on NotificationType {
         NotificationType.delivery => const Color(0xFF9F7AEA),
         NotificationType.payment => const Color(0xFF38B2AC),
         NotificationType.verification => AppColors.success,
+        NotificationType.verificationReminder => AppColors.warning,
         NotificationType.system => AppColors.warning,
       };
 }
@@ -134,6 +139,8 @@ NotificationType _displayTypeFrom(String backendType) {
     case 'VERIFICATION_DECLINED':
     case 'VERIFICATION_RESUBMISSION_REQUESTED':
       return NotificationType.verification;
+    case 'VERIFICATION_REMINDER':
+      return NotificationType.verificationReminder;
     case 'WELCOME':
     case 'ADMIN_BROADCAST':
     default:

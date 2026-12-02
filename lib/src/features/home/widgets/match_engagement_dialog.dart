@@ -3,6 +3,9 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../core/theme/app_colors.dart';
 import '../cubit/engagement_cubit.dart';
 import '../models/engagement_models.dart';
+import '../../../core/network/api_exception.dart';
+import '../../../core/l10n/l10n.dart';
+import '../../../core/utils/verification_gate.dart';
 
 class MatchEngagementDialog {
   MatchEngagementDialog._();
@@ -60,6 +63,13 @@ class _MatchEngagementDialogBodyState
       widget.isCarrier && _isPending && widget.match != null;
 
   Future<void> _accept() async {
+    if (!await requireVerified(
+          context,
+          action: l10n(context).verifyActionAcceptMatch,
+        ) ||
+        !mounted) {
+      return;
+    }
     final confirmed = await _confirm(
       title: 'Accept match?',
       message:
@@ -77,6 +87,8 @@ class _MatchEngagementDialogBodyState
     } catch (e) {
       if (!mounted) return;
       setState(() => _busyAction = null);
+      // BIZ_021: the app-wide verify prompt is already up.
+      if (isVerificationRequiredError(e)) return;
       _snack(_message(e), isError: true);
     }
   }

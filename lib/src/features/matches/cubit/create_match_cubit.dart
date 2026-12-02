@@ -7,6 +7,7 @@ import '../../../core/media/upload_repository.dart';
 import '../../offers/models/offer_response.dart';
 import '../models/match_models.dart';
 import '../repository/match_repository.dart';
+import '../../../core/network/api_exception.dart';
 
 part 'create_match_state.dart';
 
@@ -171,6 +172,12 @@ class CreateMatchCubit extends Cubit<CreateMatchState> {
         photoIdUrl: photoUrl,
       ));
     } catch (e) {
+      // BIZ_021: the app-wide verify prompt is already up — back to editing
+      // without an inline error.
+      if (isVerificationRequiredError(e)) {
+        emit(state.copyWith(status: CreateMatchStatus.editing, error: null));
+        return;
+      }
       emit(state.copyWith(
         status: CreateMatchStatus.failure,
         error: e.toString().replaceFirst('Exception: ', ''),

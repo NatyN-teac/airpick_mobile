@@ -26,6 +26,7 @@ Future<void> showCreateOfferRequestBubble(
 }) async {
   await showAirpickSheet(
     context,
+    name: existing == null ? 'create_offer_request' : 'edit_offer_request',
     contentBuilder: (dismiss) => BlocProvider(
       create: (_) => CreateOfferRequestCubit(
         items: items,

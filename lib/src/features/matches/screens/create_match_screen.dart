@@ -16,14 +16,24 @@ import '../../offers/widgets/form_widgets.dart';
 import '../cubit/create_match_cubit.dart';
 import '../models/match_models.dart';
 import '../repository/match_repository.dart';
+import '../../../core/utils/verification_gate.dart';
+import '../../../core/l10n/l10n.dart';
 
-void openCreateMatch(
+Future<void> openCreateMatch(
   BuildContext context,
   OfferResponse offer, {
   required void Function(MatchResponse response) onMatched,
-}) {
+}) async {
+  if (!await requireVerified(
+        context,
+        action: l10n(context).verifyActionCreateMatch,
+      ) ||
+      !context.mounted) {
+    return;
+  }
   Navigator.of(context).push(
     MaterialPageRoute(
+      settings: const RouteSettings(name: 'create_match'),
       builder: (_) => BlocProvider(
         create: (ctx) => CreateMatchCubit(
           matches: ctx.read<MatchRepository>(),

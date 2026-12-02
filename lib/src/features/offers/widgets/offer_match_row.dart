@@ -4,6 +4,9 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../matches/models/match_models.dart';
 import '../../matches/repository/match_repository.dart';
+import '../../../core/network/api_exception.dart';
+import '../../../core/l10n/l10n.dart';
+import '../../../core/utils/verification_gate.dart';
 
 /// A single match on the carrier's own offer, in the offer-detail matches list.
 /// Eligible (chat-ready) matches route to chat; PENDING ones open accept/reject.
@@ -206,6 +209,13 @@ class _OfferMatchActionsSheetState extends State<_OfferMatchActionsSheet> {
   MatchRepository get _repo => context.read<MatchRepository>();
 
   Future<void> _accept() async {
+    if (!await requireVerified(
+          context,
+          action: l10n(context).verifyActionAcceptMatch,
+        ) ||
+        !mounted) {
+      return;
+    }
     setState(() => _busy = 'accept');
     try {
       await _repo.acceptMatch(widget.match.id);
@@ -215,6 +225,8 @@ class _OfferMatchActionsSheetState extends State<_OfferMatchActionsSheet> {
     } catch (e) {
       if (!mounted) return;
       setState(() => _busy = null);
+      // BIZ_021: the app-wide verify prompt is already up.
+      if (isVerificationRequiredError(e)) return;
       _snack(_message(e), isError: true);
     }
   }

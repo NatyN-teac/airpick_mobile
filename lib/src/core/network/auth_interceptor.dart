@@ -39,6 +39,8 @@ class AuthInterceptor extends Interceptor {
     if (!_isPublic(err.requestOptions)) {
       if (isUserBlockedResponse(err)) {
         AppSession.notifyBlocked();
+      } else if (isVerificationRequiredResponse(err)) {
+        AppSession.notifyVerificationRequired();
       } else if (isSessionExpiredResponse(err)) {
         await AppSession.expireSession(_tokenStorage);
       }

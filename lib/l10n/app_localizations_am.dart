@@ -447,6 +447,54 @@ class AppLocalizationsAm extends AppLocalizations {
   String get verifyActionCreateRequest => 'ጥያቄ መፍጠር';
 
   @override
+  String get verifyActionSendProposal => 'ሀሳብ መላክ';
+
+  @override
+  String get verifyActionAcceptProposal => 'ሀሳብ መቀበል';
+
+  @override
+  String get verifyActionCreateMatch => 'ከዚህ አቅርቦት ጋር መዛመድ';
+
+  @override
+  String get verifyActionAcceptMatch => 'ማዛመጃ መቀበል';
+
+  @override
+  String get verifyActionSendMessage => 'መልዕክቶችን መላክ';
+
+  @override
+  String get verifyRequiredReactiveTitle => 'ይህን ለማድረግ መለያዎን ያረጋግጡ';
+
+  @override
+  String get verifyRequiredReactiveBody =>
+      'መለያዎ ገና አልተረጋገጠም። ሀሳቦችን ለመላክ፣ ማዛመጃዎችን ለመቀበል፣ አቅርቦቶችን ወይም ጥያቄዎችን ለመለጠፍ እና ለመወያየት ማንነትዎን ያረጋግጡ። ጥቂት ደቂቃዎችን ብቻ ይወስዳል።';
+
+  @override
+  String get chatVerifyToSend =>
+      'መልዕክት ለመላክ ማንነትዎን ያረጋግጡ። ይህን ውይይት አሁንም ማንበብ ይችላሉ።';
+
+  @override
+  String get chatVerifyButton => 'አረጋግጥ';
+
+  @override
+  String get chatLinkTitle => 'ይህን ሊንክ ይክፈቱ?';
+
+  @override
+  String get chatLinkWarning =>
+      'ከሌሎች ሰዎች የሚላኩ ሊንኮች አደገኛ ሊሆኑ ይችላሉ። የሚወስድበትን ቦታ ካመኑ ብቻ ይክፈቱት። GuzoMy በውይይት ውስጥ የይለፍ ቃልዎን ወይም የካርድ መረጃዎን በፍጹም አይጠይቅም።';
+
+  @override
+  String get chatLinkOpen => 'ሊንኩን ክፈት';
+
+  @override
+  String get chatLinkCopy => 'ሊንኩን ቅዳ';
+
+  @override
+  String get chatLinkCopied => 'ሊንኩ ተቀድቷል';
+
+  @override
+  String get chatLinkOpenFailed => 'ይህን ሊንክ መክፈት አልተቻለም።';
+
+  @override
   String get udErrorRefresh =>
       'ከአገልጋዩ ማደስ አልተቻለም። የተቀመጠ መረጃ እየታየ ነው — አሁንም አርትዖት አድርገው ማስቀመጥ ይችላሉ።';
 

@@ -93,6 +93,7 @@ void openBrowseSeeAll(BuildContext context) {
   final repo = context.read<OfferRequestRepository>();
   Navigator.of(context).push(
     MaterialPageRoute(
+      settings: const RouteSettings(name: 'browse_offer_requests'),
       builder: (_) => BlocProvider(
         create: (_) => BrowseOfferRequestsCubit(repo)..load(),
         child: const BrowseOfferRequestsScreen(),

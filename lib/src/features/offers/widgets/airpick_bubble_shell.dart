@@ -14,6 +14,8 @@ import '../../../core/theme/app_colors.dart';
 Future<void> showAirpickSheet(
   BuildContext context, {
   required Widget Function(VoidCallback onDismiss) contentBuilder,
+  // Analytics screen name for the sheet.
+  String? name,
 }) {
   final locale = resolveAppLocale(Localizations.localeOf(context));
   return showModalBottomSheet<void>(
@@ -22,6 +24,7 @@ Future<void> showAirpickSheet(
     useSafeArea: true,
     backgroundColor: Colors.transparent,
     barrierColor: Colors.black.withValues(alpha: 0.35),
+    routeSettings: name == null ? null : RouteSettings(name: name),
     builder: (sheetCtx) {
       void dismiss() => Navigator.of(sheetCtx).pop();
       return Localizations(

@@ -178,9 +178,12 @@ class _DocumentStepState extends State<_DocumentStep> {
           behavior: SnackBarBehavior.floating,
           action: SnackBarAction(
             label: l.profileUserDetails,
-            onPressed: () => Navigator.of(
-              context,
-            ).push(MaterialPageRoute(builder: (_) => const UserDetailScreen())),
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute(
+                settings: const RouteSettings(name: 'user_detail'),
+                builder: (_) => const UserDetailScreen(),
+              ),
+            ),
           ),
         ),
       );

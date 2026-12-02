@@ -5,6 +5,7 @@ import '../theme/app_colors.dart';
 import '../../features/profile/cubit/current_user_cubit.dart';
 import '../../features/profile/repository/user_repository.dart';
 import '../../features/profile/screens/account_verification_screen.dart';
+import '../analytics/app_analytics.dart';
 
 /// Returns true if the user is verified and the action can proceed.
 /// If not verified, shows a bottom sheet explaining the requirement and
@@ -25,13 +26,26 @@ Future<bool> requireVerified(BuildContext context, {String? action}) async {
   );
   if (verified) return true;
 
-  if (context.mounted) _showVerificationRequired(context, action: action);
+  if (context.mounted) showVerificationRequired(context, action: action);
   return false;
 }
 
-void _showVerificationRequired(BuildContext context, {String? action}) {
+/// The "verify your identity" sheet with a shortcut into the verification
+/// flow. [action] is folded into the default body; [reactive] uses the
+/// shorter "verify your account to do this" wording shown after the server
+/// refused an action (`BIZ_021`), where the exact action isn't known.
+Future<void> showVerificationRequired(
+  BuildContext context, {
+  String? action,
+  bool reactive = false,
+}) {
+  AppAnalytics.verificationPromptShown(
+    source: reactive ? 'server' : 'preemptive',
+  );
   final l = l10n(context);
-  final actionText = action ?? l.verifyActionDefault;
+  final body = reactive
+      ? l.verifyRequiredReactiveBody
+      : l.verifyRequiredBody(action ?? l.verifyActionDefault);
   final isDark = Theme.of(context).brightness == Brightness.dark;
   final bg = isDark ? AppColors.darkSurface : Colors.white;
   final textPrimary = isDark
@@ -41,7 +55,7 @@ void _showVerificationRequired(BuildContext context, {String? action}) {
       ? AppColors.darkTextSecondary
       : AppColors.textSecondary;
 
-  showModalBottomSheet<void>(
+  return showModalBottomSheet<void>(
     context: context,
     backgroundColor: bg,
     shape: const RoundedRectangleBorder(
@@ -76,7 +90,7 @@ void _showVerificationRequired(BuildContext context, {String? action}) {
           ),
           const SizedBox(height: 16),
           Text(
-            l.verifyRequiredTitle,
+            reactive ? l.verifyRequiredReactiveTitle : l.verifyRequiredTitle,
             style: TextStyle(
               fontFamily: 'Manrope',
               fontSize: 18,
@@ -87,7 +101,7 @@ void _showVerificationRequired(BuildContext context, {String? action}) {
           ),
           const SizedBox(height: 8),
           Text(
-            l.verifyRequiredBody(actionText),
+            body,
             textAlign: TextAlign.center,
             style: TextStyle(
               fontFamily: 'Manrope',
@@ -104,6 +118,7 @@ void _showVerificationRequired(BuildContext context, {String? action}) {
                 Navigator.of(context).pop();
                 Navigator.of(context).push(
                   MaterialPageRoute(
+                    settings: const RouteSettings(name: 'account_verification'),
                     builder: (_) => const AccountVerificationScreen(),
                   ),
                 );

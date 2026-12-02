@@ -2,11 +2,13 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../bloc/app_bloc.dart';
+import '../../core/analytics/app_analytics.dart';
 import '../../core/notifications/app_notifications.dart';
 import '../../core/notifications/device_registration_service.dart';
 import '../../core/navigation/app_navigator.dart';
 import '../../core/session/app_session.dart';
 import '../../core/utils/app_refresh_bus.dart';
+import '../../core/utils/verification_gate.dart';
 import '../../core/theme/app_colors.dart';
 import '../../features/auth/bloc/auth_bloc.dart';
 import '../../features/auth/screens/auth_screen.dart';
@@ -31,19 +33,26 @@ class _AppRouterState extends State<AppRouter>
   StreamSubscription<void>? _unauthorizedSub;
   StreamSubscription<void>? _blockedSub;
   StreamSubscription<void>? _verificationSub;
+  StreamSubscription<void>? _verificationRequiredSub;
   bool _blockedShown = false;
+  bool _verificationRequiredShown = false;
 
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
+    // Already signed in from a previous launch: tie events to that user.
+    context.read<TokenStorage>().getUserId().then(AppAnalytics.setUserId);
     _unauthorizedSub = AppSession.onUnauthorized.listen((_) {
+      AppAnalytics.setUserId(null);
       if (mounted) {
         context.read<CurrentUserCubit>().clear();
         context.read<AppBloc>().add(const AppLoggedOut());
       }
     });
     _blockedSub = AppSession.onBlocked.listen((_) => _showBlocked());
+    _verificationRequiredSub = AppSession.onVerificationRequired
+        .listen((_) => _showVerificationRequired());
     // Keep the profile's verified flag (used by requireVerified) current when
     // a reviewer decides while the verification screen isn't open.
     _verificationSub =
@@ -65,8 +74,28 @@ class _AppRouterState extends State<AppRouter>
     _blockedShown = true;
     navigator.popUntil((route) => route.isFirst);
     navigator
-        .push(MaterialPageRoute(builder: (_) => const BlockedAccountScreen()))
+        .push(
+          MaterialPageRoute(
+            settings: const RouteSettings(name: 'blocked_account'),
+            builder: (_) => const BlockedAccountScreen(),
+          ),
+        )
         .whenComplete(() => _blockedShown = false);
+  }
+
+  /// The server refused an engagement action with `BIZ_021` (or the chat
+  /// socket's verification error): the saved verified flag was stale. Mark
+  /// the user unverified and show the verify prompt once, whichever screen
+  /// made the call. The request itself is never retried.
+  void _showVerificationRequired() {
+    if (!mounted) return;
+    context.read<CurrentUserCubit>().markUnverified();
+    if (_verificationRequiredShown) return;
+    final navContext = appNavigatorKey.currentContext;
+    if (navContext == null) return;
+    _verificationRequiredShown = true;
+    showVerificationRequired(navContext, reactive: true)
+        .whenComplete(() => _verificationRequiredShown = false);
   }
 
   // A reviewer may approve the user while the app sits in the background and
@@ -87,6 +116,7 @@ class _AppRouterState extends State<AppRouter>
     _unauthorizedSub?.cancel();
     _blockedSub?.cancel();
     _verificationSub?.cancel();
+    _verificationRequiredSub?.cancel();
     super.dispose();
   }
 
@@ -121,6 +151,11 @@ class _AppRouterState extends State<AppRouter>
               if (isNewUser) {
                 AppNotifications.welcome();
               }
+              AppAnalytics.setUserId(state.user.id);
+              AppAnalytics.login(
+                method: state.user.providerId,
+                isNewUser: isNewUser,
+              );
 
               // A freshly signed-in user who isn't verified yet is taken
               // straight to account verification (on top of Home) so they can
@@ -130,6 +165,7 @@ class _AppRouterState extends State<AppRouter>
                   final navigator = Navigator.of(context, rootNavigator: true);
                   navigator.push(
                     MaterialPageRoute(
+                      settings: const RouteSettings(name: 'account_verification'),
                       builder: (_) => const AccountVerificationScreen(),
                     ),
                   );
@@ -139,7 +175,21 @@ class _AppRouterState extends State<AppRouter>
           },
         ),
       ],
-      child: BlocBuilder<AppBloc, AppState>(
+      child: BlocConsumer<AppBloc, AppState>(
+        // The root route swaps these without a push, so log them by hand.
+        // Home starts on its first tab; HomeScreen logs later tab changes.
+        listener: (context, state) {
+          switch (state) {
+            case ShowOnboarding():
+              AppAnalytics.rootScreen('onboarding');
+            case ShowAuth():
+              AppAnalytics.rootScreen('sign_in');
+            case ShowHome():
+              AppAnalytics.rootScreen('home');
+            default:
+              break;
+          }
+        },
         builder: (context, state) {
           return switch (state) {
             AppLoading() => const _LoadingView(),

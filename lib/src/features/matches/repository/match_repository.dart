@@ -7,6 +7,7 @@ import '../../../core/network/api_client.dart';
 import '../../../core/network/api_response.dart';
 import '../models/match_models.dart';
 import '../models/delivery_track_models.dart';
+import '../../../core/analytics/app_analytics.dart';
 
 class MatchRepository {
   final ApiClient _client;
@@ -29,13 +30,17 @@ class MatchRepository {
 
   Future<MatchResponse> createMatch(CreateMatchRequest request) async {
     final response = await _client.post('/matches', request.toJson());
-    return MatchResponse.fromJson(_payload(response));
+    final match = MatchResponse.fromJson(_payload(response));
+    AppAnalytics.matchCreated();
+    return match;
   }
 
   // PATCH /api/v1/matches/{matchId}/accept — carrier accepts a PENDING match.
   Future<MatchResponse> acceptMatch(String matchId) async {
     final response = await _client.patch('/matches/$matchId/accept', const {});
-    return MatchResponse.fromJson(_payload(response));
+    final match = MatchResponse.fromJson(_payload(response));
+    AppAnalytics.matchAccepted();
+    return match;
   }
 
   // PATCH /api/v1/matches/{matchId}/agree-price — the caller agrees to the
@@ -70,7 +75,9 @@ class MatchRepository {
       '/matches/$matchId/complete',
       const {},
     );
-    return MatchResponse.fromJson(_payload(response));
+    final match = MatchResponse.fromJson(_payload(response));
+    AppAnalytics.deliveryCompleted(role: 'carrier');
+    return match;
   }
 
   // PATCH /api/v1/matches/{matchId}/confirm-delivery — sender confirms receipt
@@ -80,7 +87,9 @@ class MatchRepository {
       '/matches/$matchId/confirm-delivery',
       const {},
     );
-    return MatchResponse.fromJson(_payload(response));
+    final match = MatchResponse.fromJson(_payload(response));
+    AppAnalytics.deliveryCompleted(role: 'sender');
+    return match;
   }
 
   // GET /api/v1/matches/offer/{offerId} — all matches on an offer the caller owns.

@@ -461,6 +461,55 @@ class AppLocalizationsFr extends AppLocalizations {
   String get verifyActionCreateRequest => 'créer une demande';
 
   @override
+  String get verifyActionSendProposal => 'envoyer une proposition';
+
+  @override
+  String get verifyActionAcceptProposal => 'accepter une proposition';
+
+  @override
+  String get verifyActionCreateMatch => 'associer cette offre';
+
+  @override
+  String get verifyActionAcceptMatch => 'accepter une association';
+
+  @override
+  String get verifyActionSendMessage => 'envoyer des messages';
+
+  @override
+  String get verifyRequiredReactiveTitle =>
+      'Vérifiez votre compte pour continuer';
+
+  @override
+  String get verifyRequiredReactiveBody =>
+      'Votre compte n’est pas encore vérifié. Vérifiez votre identité pour envoyer des propositions, accepter des associations, publier des offres ou des demandes et discuter. Cela ne prend que quelques minutes.';
+
+  @override
+  String get chatVerifyToSend =>
+      'Vérifiez votre identité pour envoyer des messages. Vous pouvez toujours lire cette conversation.';
+
+  @override
+  String get chatVerifyButton => 'Vérifier';
+
+  @override
+  String get chatLinkTitle => 'Ouvrir ce lien ?';
+
+  @override
+  String get chatLinkWarning =>
+      'Les liens envoyés par d’autres personnes peuvent être dangereux. Ne l’ouvrez que si vous faites confiance à sa destination. GuzoMy ne vous demandera jamais votre mot de passe ou vos données bancaires dans le chat.';
+
+  @override
+  String get chatLinkOpen => 'Ouvrir le lien';
+
+  @override
+  String get chatLinkCopy => 'Copier le lien';
+
+  @override
+  String get chatLinkCopied => 'Lien copié';
+
+  @override
+  String get chatLinkOpenFailed => 'Impossible d’ouvrir ce lien.';
+
+  @override
   String get udErrorRefresh =>
       'Impossible d’actualiser depuis le serveur. Affichage des informations enregistrées — vous pouvez toujours modifier et enregistrer.';
 

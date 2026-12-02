@@ -91,6 +91,7 @@ class _OffersScreenState extends State<OffersScreen> {
             behavior: HitTestBehavior.opaque,
             onTap: () => Navigator.of(context).push(
               MaterialPageRoute(
+                settings: const RouteSettings(name: 'offer_detail'),
                 builder: (_) =>
                     OfferDetailScreen(offer: offer, showMatches: true),
               ),

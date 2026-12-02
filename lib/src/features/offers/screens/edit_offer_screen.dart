@@ -9,9 +9,12 @@ import '../models/offer_response.dart';
 import '../repository/offer_repository.dart';
 
 void openEditOffer(BuildContext context, OfferResponse offer) {
-  Navigator.of(
-    context,
-  ).push(MaterialPageRoute(builder: (_) => EditOfferScreen(offer: offer)));
+  Navigator.of(context).push(
+    MaterialPageRoute(
+      settings: const RouteSettings(name: 'edit_offer'),
+      builder: (_) => EditOfferScreen(offer: offer),
+    ),
+  );
 }
 
 class EditOfferScreen extends StatefulWidget {

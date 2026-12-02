@@ -14,13 +14,27 @@ class ApiException implements Exception {
     this.details,
   });
 
-  /// Reads `errors.errorCode` from an `ApiResponseDto` error body.
+  /// `403 BIZ_021 VERIFICATION_REQUIRED`: an unverified user tried to engage
+  /// (send/accept a proposal, create/accept a match, post an offer or request,
+  /// send a chat message).
+  static const verificationRequiredCode = 'BIZ_021';
+
+  bool get isVerificationRequired => errorCode == verificationRequiredCode;
+
+  /// Reads the error code from an `ApiResponseDto` error body. The backend
+  /// sends `errors.errorCode`; the `error.code` shape some guides show is read
+  /// too so either one works.
   static String? errorCodeFrom(Object? body) {
     if (body is! Map) return null;
-    final errors = body['errors'];
-    if (errors is! Map) return null;
-    final code = errors['errorCode'];
-    return code is String && code.isNotEmpty ? code : null;
+    for (final key in const ['errors', 'error']) {
+      final errors = body[key];
+      if (errors is! Map) continue;
+      for (final field in const ['errorCode', 'code']) {
+        final code = errors[field];
+        if (code is String && code.isNotEmpty) return code;
+      }
+    }
+    return null;
   }
 
   /// Reads `errors.details` from an `ApiResponseDto` error body.
@@ -37,3 +51,9 @@ class ApiException implements Exception {
   @override
   String toString() => 'Exception: $message';
 }
+
+/// True when [error] is the server's `BIZ_021` verification wall. The app-wide
+/// verification sheet is already shown for it (see [AppSession]), so callers
+/// skip their own error toast.
+bool isVerificationRequiredError(Object? error) =>
+    error is ApiException && error.isVerificationRequired;

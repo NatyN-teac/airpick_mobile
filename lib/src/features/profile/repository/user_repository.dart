@@ -10,6 +10,7 @@ import '../models/account_verification.dart';
 import '../models/user_profile_detail.dart';
 
 import '../../../core/utils/app_logger.dart';
+import '../../../core/analytics/app_analytics.dart';
 
 class UserRepository {
   final ApiClient _client;
@@ -137,7 +138,9 @@ class UserRepository {
         'consentVersion': consentVersion,
       });
       logApi(tag: 'Verification', method: 'POST', path: path, body: response);
-      return _parseStatus(response, 'Could not submit verification.');
+      final status = _parseStatus(response, 'Could not submit verification.');
+      AppAnalytics.verificationSubmitted();
+      return status;
     } catch (e, st) {
       logApi(tag: 'Verification', method: 'POST', path: path, error: '$e\n$st');
       rethrow;

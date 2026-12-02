@@ -3,6 +3,7 @@ import '../../home/models/engagement_models.dart';
 import '../../matches/models/match_models.dart';
 import '../models/offer_request_models.dart';
 import '../models/proposal_models.dart';
+import '../../../core/analytics/app_analytics.dart';
 
 class OfferRequestRepository {
   final ApiClient _client;
@@ -13,7 +14,9 @@ class OfferRequestRepository {
     CreateOfferRequestRequest request,
   ) async {
     final response = await _client.post('/offer-requests', request.toJson());
-    return OfferRequestResponse.fromJson(_payload(response));
+    final created = OfferRequestResponse.fromJson(_payload(response));
+    AppAnalytics.offerRequestCreated();
+    return created;
   }
 
   Future<OfferRequestResponse> updateOfferRequest(
@@ -92,6 +95,7 @@ class OfferRequestRepository {
       '/offer-requests/$requestId/proposals',
       request.toJson(),
     );
+    AppAnalytics.proposalSent();
   }
 
   // Carrier withdraws a sent proposal.
@@ -117,7 +121,9 @@ class OfferRequestRepository {
     if (data is! Map<String, dynamic>) {
       throw Exception('Accept response missing match data.');
     }
-    return MatchResponse.fromJson(data);
+    final match = MatchResponse.fromJson(data);
+    AppAnalytics.proposalAccepted();
+    return match;
   }
 
   // Backend wraps the object under `content`; spec also documents `data`.

@@ -108,6 +108,7 @@ class ProfileScreen extends StatelessWidget {
                     onTap: () => Navigator.push(
                       context,
                       MaterialPageRoute(
+                        settings: const RouteSettings(name: 'user_detail'),
                         builder: (_) => const UserDetailScreen(),
                       ),
                     ),
@@ -120,6 +121,7 @@ class ProfileScreen extends StatelessWidget {
                     onTap: () => Navigator.push(
                       context,
                       MaterialPageRoute(
+                        settings: const RouteSettings(name: 'account_verification'),
                         builder: (_) => const AccountVerificationScreen(),
                       ),
                     ),
@@ -132,6 +134,7 @@ class ProfileScreen extends StatelessWidget {
                     onTap: () => Navigator.push(
                       context,
                       MaterialPageRoute(
+                        settings: const RouteSettings(name: 'language'),
                         builder: (_) => const LanguageScreen(),
                       ),
                     ),
@@ -144,6 +147,7 @@ class ProfileScreen extends StatelessWidget {
                     onTap: () => Navigator.push(
                       context,
                       MaterialPageRoute(
+                        settings: const RouteSettings(name: 'mode_selection'),
                         builder: (_) => const ModeSelectionScreen(),
                       ),
                     ),
@@ -156,6 +160,7 @@ class ProfileScreen extends StatelessWidget {
                     onTap: () => Navigator.push(
                       context,
                       MaterialPageRoute(
+                        settings: const RouteSettings(name: 'about'),
                         builder: (_) => const AboutScreen(),
                       ),
                     ),
@@ -168,6 +173,7 @@ class ProfileScreen extends StatelessWidget {
                     onTap: () => Navigator.push(
                       context,
                       MaterialPageRoute(
+                        settings: const RouteSettings(name: 'close_account'),
                         builder: (_) => const CloseAccountScreen(),
                       ),
                     ),

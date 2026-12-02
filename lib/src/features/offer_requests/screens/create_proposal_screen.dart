@@ -23,10 +23,17 @@ Future<void> openCreateProposal(
   OfferRequestResponse request, {
   VoidCallback? onSent,
 }) async {
-  if (!await requireVerified(context) || !context.mounted) return;
+  if (!await requireVerified(
+        context,
+        action: l10n(context).verifyActionSendProposal,
+      ) ||
+      !context.mounted) {
+    return;
+  }
 
   Navigator.of(context).push(
     MaterialPageRoute(
+      settings: const RouteSettings(name: 'create_proposal'),
       builder: (_) => BlocProvider(
         create: (ctx) => CreateProposalCubit(
           airports: ctx.read<AirportRepository>(),

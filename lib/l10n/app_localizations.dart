@@ -936,6 +936,96 @@ abstract class AppLocalizations {
   /// **'create a request'**
   String get verifyActionCreateRequest;
 
+  /// No description provided for @verifyActionSendProposal.
+  ///
+  /// In en, this message translates to:
+  /// **'send a proposal'**
+  String get verifyActionSendProposal;
+
+  /// No description provided for @verifyActionAcceptProposal.
+  ///
+  /// In en, this message translates to:
+  /// **'accept a proposal'**
+  String get verifyActionAcceptProposal;
+
+  /// No description provided for @verifyActionCreateMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'match with this offer'**
+  String get verifyActionCreateMatch;
+
+  /// No description provided for @verifyActionAcceptMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'accept a match'**
+  String get verifyActionAcceptMatch;
+
+  /// No description provided for @verifyActionSendMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'send messages'**
+  String get verifyActionSendMessage;
+
+  /// No description provided for @verifyRequiredReactiveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify your account to do this'**
+  String get verifyRequiredReactiveTitle;
+
+  /// No description provided for @verifyRequiredReactiveBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account isn\'t verified yet. Verify your identity to send proposals, accept matches, post offers or requests, and chat. It only takes a few minutes.'**
+  String get verifyRequiredReactiveBody;
+
+  /// No description provided for @chatVerifyToSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify your identity to send messages. You can still read this conversation.'**
+  String get chatVerifyToSend;
+
+  /// No description provided for @chatVerifyButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify'**
+  String get chatVerifyButton;
+
+  /// No description provided for @chatLinkTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Open this link?'**
+  String get chatLinkTitle;
+
+  /// No description provided for @chatLinkWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'Links from other people can be unsafe. Only open it if you trust where it goes. GuzoMy will never ask for your password or card details in chat.'**
+  String get chatLinkWarning;
+
+  /// No description provided for @chatLinkOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open link'**
+  String get chatLinkOpen;
+
+  /// No description provided for @chatLinkCopy.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy link'**
+  String get chatLinkCopy;
+
+  /// No description provided for @chatLinkCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Link copied'**
+  String get chatLinkCopied;
+
+  /// No description provided for @chatLinkOpenFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t open this link.'**
+  String get chatLinkOpenFailed;
+
   /// No description provided for @udErrorRefresh.
   ///
   /// In en, this message translates to:

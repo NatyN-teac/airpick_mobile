@@ -47,6 +47,7 @@ class EngagementsListScreen extends StatelessWidget {
     final cubit = context.read<EngagementCubit>();
     Navigator.of(context).push(
       MaterialPageRoute(
+        settings: const RouteSettings(name: 'engagement_activity'),
         builder: (_) => BlocProvider.value(
           value: cubit,
           child: const EngagementActivityScreen(),

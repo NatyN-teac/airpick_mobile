@@ -212,9 +212,12 @@ Future<void> openOfferRequestDetail(
     showProposals: showProposals,
   );
   if (!showProposals) {
-    return Navigator.of(
-      context,
-    ).push(MaterialPageRoute(builder: (_) => screen));
+    return Navigator.of(context).push(
+      MaterialPageRoute(
+        settings: const RouteSettings(name: 'offer_request_detail'),
+        builder: (_) => screen,
+      ),
+    );
   }
   // The proposal accept/reject flow (ProposalEngagementDialog) reads EngagementCubit
   // and NavCubit from context; the pushed route sits above the home subtree that
@@ -236,6 +239,7 @@ Future<void> openOfferRequestDetail(
   final matchRepository = context.read<MatchRepository>();
   return Navigator.of(context).push(
     MaterialPageRoute(
+      settings: const RouteSettings(name: 'offer_request_detail'),
       builder: (_) => MultiBlocProvider(
         providers: [
           if (engagement != null)

@@ -3,6 +3,7 @@ import 'dart:io';
 import '../../../core/utils/app_logger.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:uuid/uuid.dart';
+import '../../../core/session/app_session.dart';
 import '../../../core/storage/token_storage.dart';
 import '../../../core/utils/app_refresh_bus.dart';
 import '../../matches/repository/match_repository.dart';
@@ -12,6 +13,7 @@ import '../models/chat_message.dart';
 import '../repository/chat_repository.dart';
 import '../service/chat_socket.dart';
 import 'chat_state.dart';
+import '../../../core/analytics/app_analytics.dart';
 
 class ChatCubit extends Cubit<ChatState> {
   final ChatRepository _repo;
@@ -98,6 +100,7 @@ class ChatCubit extends Cubit<ChatState> {
         onMessage: _onIncoming,
         onState: _onConnState,
         onPriceEvent: _onPriceEvent,
+        onUserError: _onUserError,
       );
       await _sendWelcomeIfNeeded();
     } catch (e) {
@@ -274,6 +277,26 @@ class ChatCubit extends Cubit<ChatState> {
     emit(state.copyWith(messages: updated));
   }
 
+  // The WS error queue carries plain text, not an error code, so this one
+  // case is matched on the message the backend sends for BIZ_021.
+  static const _verificationRequiredText = 'account verification is required';
+
+  /// A message sent over the socket was refused (see `/user/queue/errors`).
+  /// The refused message never comes back as an echo, so drop the pending
+  /// bubbles instead of leaving them spinning. Nothing is re-sent.
+  void _onUserError(String error) {
+    if (isClosed) return;
+    final kept = state.messages.where((m) => !m.pending).toList();
+    if (error.toLowerCase().contains(_verificationRequiredText)) {
+      emit(state.copyWith(messages: kept, clearError: true));
+      // Marks the user unverified (swapping the composer for the verify
+      // bar) and shows the verification prompt.
+      AppSession.notifyVerificationRequired();
+      return;
+    }
+    emit(state.copyWith(messages: kept, error: error));
+  }
+
   Future<void> _sendWelcomeIfNeeded() async {
     final text = welcomeMessage?.trim();
     if (text == null || text.isEmpty) return;
@@ -293,6 +316,11 @@ class ChatCubit extends Cubit<ChatState> {
         error: 'Still connecting to chat. Wait a moment and try again.',
       ));
       return;
+    }
+
+    // The user's first message in this conversation.
+    if (!state.messages.any((m) => state.isMine(m) && !m.isSystemNotice)) {
+      AppAnalytics.chatStarted();
     }
 
     final optimistic = ChatMessage(

@@ -19,7 +19,7 @@ String? apiResponseMessage(Map<String, dynamic> response) {
   if (top is String && top.isNotEmpty) return top;
   final resultReason = response['resultReason'];
   if (resultReason is String && resultReason.isNotEmpty) return resultReason;
-  final errors = response['errors'];
+  final errors = response['errors'] ?? response['error'];
   if (errors is Map<String, dynamic>) {
     final msg = errors['message'];
     final code = errors['code'];

@@ -1,15 +1,20 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:intl/intl.dart';
+import '../../../core/l10n/l10n.dart';
 import '../../../core/utils/time_format.dart';
+import '../../../core/utils/verification_gate.dart';
 import '../../../core/network/api_client.dart';
 import '../../../core/storage/token_storage.dart';
 import '../../../core/theme/app_colors.dart';
+import '../../../core/widgets/linkified_text.dart';
 import '../../../core/widgets/state_message.dart';
 import '../../matches/models/match_models.dart';
 import '../../matches/repository/match_repository.dart';
 import '../../matches/widgets/proof_photo_sheet.dart';
+import '../../profile/cubit/current_user_cubit.dart';
 import '../../profile/widgets/add_phone_sheet.dart';
+import '../widgets/chat_link_sheet.dart';
 import '../widgets/price_agreement_card.dart';
 import '../service/chat_socket.dart';
 import '../cubit/chat_cubit.dart';
@@ -36,6 +41,7 @@ Future<void> openChatScreen(
 
   await Navigator.of(context).push(
     MaterialPageRoute(
+      settings: const RouteSettings(name: 'chat'),
       builder: (_) => BlocProvider(
         create: (_) => ChatCubit(
           repo: ChatRepository(api),
@@ -96,6 +102,11 @@ class _ChatScreenState extends State<ChatScreen> {
     final textSecondary = isDark
         ? AppColors.darkTextSecondary
         : AppColors.textSecondary;
+    // Sending needs a verified identity (BIZ_021); reading never does. An
+    // unknown profile is let through — the server still enforces it.
+    final canSend = context.select(
+      (CurrentUserCubit c) => c.state?.isVerified != false,
+    );
 
     return BlocConsumer<ChatCubit, ChatState>(
       listenWhen: (p, c) => p.messages.length != c.messages.length,
@@ -215,6 +226,9 @@ class _ChatScreenState extends State<ChatScreen> {
                 LockedPickupBar(isDark: isDark),
               if (state.status == ChatStatus.ready && state.isReadOnly)
                 _ReadOnlyNotice(status: state.displayStatus, isDark: isDark)
+              else if (!canSend)
+                // Unverified: the thread stays readable, sending is gated.
+                _VerifyToSendBar(isDark: isDark)
               else
                 _Composer(
                   controller: _input,
@@ -958,7 +972,7 @@ class _Bubble extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.end,
           children: [
-            Text(
+            LinkifiedText(
               message.content,
               style: TextStyle(
                 fontFamily: 'Manrope',
@@ -966,6 +980,14 @@ class _Bubble extends StatelessWidget {
                 height: 1.3,
                 color: mine ? AppColors.primaryDark : textPrimary,
               ),
+              linkStyle: TextStyle(
+                color: mine ? AppColors.primaryOnLight : AppColors.info,
+                fontWeight: FontWeight.w600,
+                decoration: TextDecoration.underline,
+                decorationColor: mine ? AppColors.primaryOnLight : AppColors.info,
+              ),
+              onLinkTap: (link) =>
+                  openChatLink(context, link, fromOtherParty: !mine),
             ),
             const SizedBox(height: 2),
             Row(
@@ -1058,6 +1080,77 @@ class _ReadOnlyNotice extends StatelessWidget {
                 fontSize: 12,
                 height: 1.35,
                 color: textSecondary,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+// Shown in place of the composer for unverified users. Tapping re-checks the
+// server first (the saved flag can be stale), so a just-approved user gets the
+// composer back without the sheet.
+class _VerifyToSendBar extends StatelessWidget {
+  final bool isDark;
+  const _VerifyToSendBar({required this.isDark});
+
+  @override
+  Widget build(BuildContext context) {
+    final l = l10n(context);
+    final surface = isDark ? AppColors.darkSurface : Colors.white;
+    final textSecondary = isDark
+        ? AppColors.darkTextSecondary
+        : AppColors.textSecondary;
+    return Container(
+      width: double.infinity,
+      color: surface,
+      padding: EdgeInsets.fromLTRB(
+        16,
+        10,
+        12,
+        MediaQuery.of(context).padding.bottom + 10,
+      ),
+      child: Row(
+        children: [
+          const Icon(
+            Icons.verified_user_outlined,
+            size: 18,
+            color: AppColors.warning,
+          ),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Text(
+              l.chatVerifyToSend,
+              style: TextStyle(
+                fontFamily: 'Manrope',
+                fontSize: 12,
+                height: 1.35,
+                color: textSecondary,
+              ),
+            ),
+          ),
+          const SizedBox(width: 10),
+          GestureDetector(
+            onTap: () => requireVerified(
+              context,
+              action: l.verifyActionSendMessage,
+            ),
+            child: Container(
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+              decoration: BoxDecoration(
+                gradient: AppColors.primaryGradient,
+                borderRadius: BorderRadius.circular(20),
+              ),
+              child: Text(
+                l.chatVerifyButton,
+                style: const TextStyle(
+                  fontFamily: 'Manrope',
+                  fontSize: 13,
+                  fontWeight: FontWeight.w700,
+                  color: AppColors.onPrimary,
+                ),
               ),
             ),
           ),

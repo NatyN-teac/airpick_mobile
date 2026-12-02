@@ -18,6 +18,7 @@ class ChatSocket {
   void Function(ChatMessage)? _onMessage;
   void Function(ChatConnState)? _onState;
   void Function(Map<String, dynamic>)? _onPriceEvent;
+  void Function(String)? _onUserError;
   bool _closed = false;
   bool _reconnectScheduled = false;
   bool _connected = false;
@@ -41,11 +42,13 @@ class ChatSocket {
     required void Function(ChatMessage) onMessage,
     required void Function(ChatConnState) onState,
     void Function(Map<String, dynamic>)? onPriceEvent,
+    void Function(String)? onUserError,
   }) async {
     _matchId = matchId;
     _onMessage = onMessage;
     _onState = onState;
     _onPriceEvent = onPriceEvent;
+    _onUserError = onUserError;
     _closed = false;
     await _activate(waitForConnect: true);
   }
@@ -165,6 +168,35 @@ class ChatSocket {
         }
       },
     );
+    _subscribeUserErrors();
+  }
+
+  // A rejected SEND isn't answered on the send destination: the backend
+  // pushes `{"error": "<text>"}` to this user's private error queue instead.
+  void _subscribeUserErrors() {
+    _client!.subscribe(
+      destination: '/user/queue/errors',
+      callback: (frame) {
+        final body = frame.body;
+        appLogger.w('[Chat] ◀ user error frame: $body');
+        if (body == null || body.trim().isEmpty) return;
+        _onUserError?.call(_errorText(body));
+      },
+    );
+  }
+
+  static String _errorText(String body) {
+    try {
+      final decoded = jsonDecode(body);
+      if (decoded is Map) {
+        final text = decoded['error'] ?? decoded['message'];
+        if (text != null) return text.toString();
+      }
+      if (decoded is String) return decoded;
+    } catch (_) {
+      // Plain-text frame.
+    }
+    return body.trim();
   }
 
   void _failConnect(Object? detail) {

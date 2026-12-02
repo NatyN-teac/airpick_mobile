@@ -52,6 +52,7 @@ import '../../matches/widgets/delivery_track_card.dart';
 import '../../matches/screens/delivery_detail_screen.dart';
 import '../widgets/mode_picker_dialog.dart';
 import 'engagements_list_screen.dart';
+import '../../../core/analytics/app_analytics.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -205,6 +206,16 @@ class _HomeViewState extends State<_HomeView> {
               // tab alive, so without this they'd show stale data until a manual
               // pull-to-refresh.
               listener: (context, index) {
+                AppAnalytics.rootScreen(switch (index) {
+                  0 => 'home',
+                  1 => 'chats',
+                  2 =>
+                    context.read<UserModeCubit>().state == UserMode.carrier
+                        ? 'my_offers'
+                        : 'my_requests',
+                  3 => 'notifications',
+                  _ => 'profile',
+                });
                 switch (index) {
                   case 0: // Home
                     final mode = context.read<UserModeCubit>().state;
@@ -229,7 +240,10 @@ class _HomeViewState extends State<_HomeView> {
                 return Scaffold(
                   appBar: HomeAppBar(
                     onSearchTap: () => Navigator.of(context).push(
-                      MaterialPageRoute(builder: (_) => const SearchScreen()),
+                      MaterialPageRoute(
+                        settings: const RouteSettings(name: 'search'),
+                        builder: (_) => const SearchScreen(),
+                      ),
                     ),
                   ),
                   body: IndexedStack(
@@ -293,6 +307,7 @@ class _HomeTabState extends State<_HomeTab> {
     final navCubit = context.read<NavCubit>();
     Navigator.of(context).push(
       MaterialPageRoute(
+        settings: const RouteSettings(name: 'engagements_list'),
         builder: (_) => MultiBlocProvider(
           providers: [
             BlocProvider.value(value: engagementCubit),

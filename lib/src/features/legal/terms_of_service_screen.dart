@@ -9,7 +9,10 @@ class TermsOfServiceScreen extends StatelessWidget {
   const TermsOfServiceScreen({super.key});
 
   static Future<void> open(BuildContext context) => Navigator.of(context).push(
-        MaterialPageRoute(builder: (_) => const TermsOfServiceScreen()),
+        MaterialPageRoute(
+          settings: const RouteSettings(name: 'terms_of_service'),
+          builder: (_) => const TermsOfServiceScreen(),
+        ),
       );
 
   @override
