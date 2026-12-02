@@ -6,9 +6,10 @@ import '../utils/app_logger.dart';
 /// Thin wrapper over Firebase Analytics so screens and cubits log through one
 /// place, with event names kept in one list.
 ///
-/// - Collection is off in debug builds; release, TestFlight and Play builds
-///   send data. (A device can still be put into DebugView with
-///   `-FIRDebugEnabled` / `adb shell setprop debug.firebase.analytics.app`.)
+/// - Collection is off in debug builds unless built with
+///   `--dart-define=ANALYTICS_DEBUG=true`; release, TestFlight and Play
+///   builds send data. DebugView also needs `-FIRDebugEnabled` (iOS launch
+///   argument) or `adb shell setprop debug.firebase.analytics.app <id>`.
 /// - Every call is fire-and-forget and never throws, so analytics can't break
 ///   a user flow.
 /// - Until [init] runs (tests, desktop) every call is a no-op.
@@ -18,6 +19,10 @@ class AppAnalytics {
   AppAnalytics._();
 
   static FirebaseAnalytics? _analytics;
+
+  /// Opt-in for testing a debug build against DebugView:
+  /// `--dart-define=ANALYTICS_DEBUG=true` (plus `-FIRDebugEnabled` on iOS).
+  static const _debugCollection = bool.fromEnvironment('ANALYTICS_DEBUG');
 
   /// Screen shown on the root route ('/'), which swaps between onboarding,
   /// sign-in and the home tabs without a push. Kept current by [rootScreen]
@@ -34,7 +39,9 @@ class AppAnalytics {
     if (!_supported) return;
     try {
       final analytics = FirebaseAnalytics.instance;
-      await analytics.setAnalyticsCollectionEnabled(!kDebugMode);
+      await analytics.setAnalyticsCollectionEnabled(
+        !kDebugMode || _debugCollection,
+      );
       _analytics = analytics;
     } catch (e, st) {
       appLogger.e('[Analytics] init failed', e, st);
